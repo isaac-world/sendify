@@ -1,0 +1,657 @@
+# Sendify — Project Instructions
+
+> This file governs how the AI assistant behaves across the entire Sendify project. Read it fully before making any suggestion, generating any code, or proposing any architecture decision.
+
+---
+
+## 1. Project Overview
+
+**Sendify** is a peer-to-peer parcel-delivery matchmaking platform. It connects **Senders** (people who need to ship a parcel) with **Travelers** (people already making a trip who have spare carrying capacity). The platform does **not** handle payments or logistics — it only facilitates the match and hands off communication to existing channels.
+
+### Core value proposition
+
+- Zero courier fees for senders (negotiated directly with travelers)
+- Extra income / goodwill for travelers
+- Community-driven, low-cost, volunteer-friendly infrastructure
+
+---
+
+## 2. Roles & Dual-Mode Users
+
+A single registered account can act as **both** a Sender and a Traveler simultaneously. The UI must make role-switching effortless and always make it obvious which mode the user is currently operating in.
+
+|Role|Primary action|Dashboard shows|
+|---|---|---|
+|**Traveler**|Post a trip (route, date, capacity, price)|Matching sender requests|
+|**Sender**|Post a send request (route, deadline, parcel details)|Matching traveler trips|
+
+---
+
+## 3. Domain Language (Ubiquitous Language)
+
+Always use these exact terms in code, tests, docs, and conversations:
+
+|Term|Meaning|
+|---|---|
+|`Trip`|A traveler's posted journey|
+|`SendRequest`|A sender's posted parcel need|
+|`Match`|A pairing of a Trip and a SendRequest that satisfies routing/date/weight constraints|
+|`Contact`|The act of a sender initiating communication with a traveler|
+|`ContactChannel`|One of: SMS, Call, WhatsApp, Telegram, Email|
+|`Traveler`|User acting in traveler mode|
+|`Sender`|User acting in sender mode|
+|`ParcelType`|Category of item (e.g. Documents, Electronics, Clothing, Food, Fragile)|
+|`TripStatus`|`Active`|
+|`SendRequestStatus`|`Open`|
+
+---
+
+## 4. Functional Requirements
+
+### 4.1 Registration & Auth
+
+- Mobile number is the primary identity (OTP-based verification)
+- No password required at MVP; add social login later
+- JWT-based session tokens; refresh token rotation
+
+### 4.2 Trip Posting (Traveler)
+
+Required fields:
+
+- Departure location (city/country)
+- Destination location (city/country)
+- Travel date (single date at MVP)
+- Accepted parcel types (multi-select from `ParcelType`)
+- Max weight the traveler can carry (kg)
+- Asking price (currency + amount, or "negotiable")
+- Contact channels the traveler is reachable on
+
+Optional:
+
+- Notes / restrictions
+
+### 4.3 Send Request Posting (Sender)
+
+Required fields:
+
+- From location
+- To location
+- Latest delivery deadline (date)
+- Parcel type
+- Parcel weight (kg)
+
+Optional:
+
+- Parcel dimensions
+- Notes
+
+### 4.4 Matching Logic
+
+A Trip matches a SendRequest when **all** of the following are true:
+
+1. Trip departure city == SendRequest from city (case-insensitive, normalised)
+2. Trip destination city == SendRequest to city
+3. Trip travel date <= SendRequest deadline
+4. Trip accepted parcel types includes SendRequest parcel type
+5. Trip max weight >= SendRequest weight
+6. `TripStatus == Active`
+7. `SendRequestStatus == Open`
+
+Matching is **bidirectional**: both dashboards query the same logic.
+
+### 4.5 Contact Flow
+
+1. Sender clicks **Contact** on a matching trip card
+2. System displays the traveler's available `ContactChannel` list
+3. Each channel deeplinks to the appropriate native app or protocol (e.g. `https://wa.me/...`, `tel:...`, `mailto:...`, `https://t.me/...`)
+4. System logs a `ContactEvent` (sender id, traveler id, trip id, send-request id, channel chosen, timestamp) — no PII beyond what's already stored
+
+### 4.6 Trip Deactivation (Traveler)
+
+- Traveler can toggle `TripStatus` between `Active` and `Occupied` with a single tap
+- When `Occupied`, the trip is hidden from all sender dashboards
+- Traveler can reactivate at any time
+- Trip auto-expires 24 h after the travel date
+
+---
+
+## 5. Technical Stack
+
+### 5.1 Backend
+
+- **Language / Framework:** C# · ASP.NET Core (latest LTS)
+- **Architecture:** Clean Architecture (Domain → Application → Infrastructure → API layers)
+- **API style:** RESTful JSON; versioned under `/api/v1/`
+- **Auth:** ASP.NET Core Identity + custom OTP flow; JWT + Refresh tokens
+- **Background jobs:** Hangfire (free tier, SQLite-backed at MVP)
+- **Real-time (future):** SignalR for live match notifications
+
+### 5.2 Frontend — Web
+
+- **Framework:** React + TypeScript
+- **Styling:** Tailwind CSS
+- **State:** Zustand (lightweight, no boilerplate)
+- **Routing:** React Router v6
+- **API client:** TanStack Query (React Query)
+- **Build tool:** Vite
+
+### 5.3 Frontend — Mobile (iOS & Android)
+
+- **Two native apps** — no cross-platform framework; native look, feel and platform APIs on each OS
+  - **Android:** Kotlin + Jetpack Compose
+  - **iOS:** Swift + SwiftUI
+- Both apps consume the same REST API (`/api/v1/`); request/response models mirror the `Sendify.Shared` DTOs (the NuGet package is C#-only, so each app keeps its own Kotlin / Swift models)
+- Deeplink handling for contact channels built-in
+
+### 5.4 Telegram Bot
+
+- **Library:** Telegram.Bot (C#)
+- Hosted as a hosted service inside the backend solution
+- Supports: registration, posting trips, posting send requests, viewing matches
+- Webhook-based (no polling in prod)
+
+### 5.5 Persistence (recommended, open to revision)
+
+- **Primary DB:** PostgreSQL (free tier: Supabase or Railway at MVP)
+- **ORM:** Entity Framework Core with code-first migrations
+- **Cache:** None at MVP; add Redis if query times degrade
+- **File storage:** None at MVP (no parcel photos required initially)
+
+### 5.6 Cost Philosophy
+
+Every infrastructure choice must have a **free tier** or near-zero cost path at MVP. Before suggesting any paid service, state its free-tier limits and the point at which cost kicks in.
+
+---
+
+## 6. Repository Structure
+
+```
+sendify/
+├── .github/
+│   ├── workflows/          # CI/CD pipelines
+│   └── ISSUE_TEMPLATE/
+├── docs/
+│   ├── architecture/       # Mermaid diagrams, ADRs
+│   ├── api/                # OpenAPI specs, endpoint docs
+│   └── guides/             # Dev setup, deployment, runbooks
+├── src/
+│   ├── Sendify.Domain/             # Entities, value objects, domain events
+│   ├── Sendify.Application/        # Use cases, interfaces, BDD specs
+│   ├── Sendify.Infrastructure/     # EF Core, external services, OTP provider
+│   ├── Sendify.Api/                # ASP.NET Core Web API
+│   ├── Sendify.Bot/                # Telegram bot hosted service
+│   ├── Sendify.Shared/             # Shared DTOs / contracts (NuGet publishable)
+│   ├── sendify-web/                # React web app
+│   ├── sendify-android/            # Native Android app (Kotlin + Jetpack Compose)
+│   └── sendify-ios/                # Native iOS app (Swift + SwiftUI)
+├── tests/
+│   ├── Sendify.Domain.Tests/
+│   ├── Sendify.Application.Tests/
+│   ├── Sendify.Api.Tests/          # Integration tests
+│   └── Sendify.E2E.Tests/          # Playwright (web); native mobile UI tests live in each app project
+├── .editorconfig
+├── .gitignore
+├── docker-compose.yml              # Local dev environment
+├── docker-compose.override.yml
+└── README.md
+```
+
+---
+
+## 7. BDD & Testing Standards
+
+### 7.1 BDD Approach
+
+- Use **SpecFlow** (C#) for all business-facing behaviour specs
+- Feature files live in `tests/Sendify.Application.Tests/Features/`
+- Every use case must have at least one `.feature` file before implementation begins
+- Follow the **Given / When / Then** format strictly; no "And" chains longer than 3 steps
+
+Example feature file skeleton:
+
+```gherkin
+Feature: Matching trips to send requests
+
+  Scenario: Traveler trip matches sender request on same route and date
+    Given a traveler has posted a trip from "Tbilisi" to "Istanbul" on "2025-06-15"
+    And the trip accepts "Documents" up to 5 kg at 20 GEL
+    And a sender has posted a request from "Tbilisi" to "Istanbul" by "2025-06-20"
+    And the request is for "Documents" weighing 2 kg
+    When the matching engine runs
+    Then the trip appears in the sender's dashboard
+    And the send request appears in the traveler's dashboard
+```
+
+### 7.2 Unit Tests
+
+- **Framework:** xUnit
+- **Mocking:** NSubstitute
+- **Assertion:** FluentAssertions
+- Target: Domain layer 100% coverage; Application layer ≥ 90%
+
+### 7.3 Integration Tests
+
+- Use `WebApplicationFactory<Program>` with a real PostgreSQL test container (`Testcontainers.PostgreSQL`)
+- Every API endpoint must have at least one happy-path and one error-path integration test
+
+### 7.4 E2E Tests
+
+- Web: Playwright + TypeScript
+- Mobile: Compose UI Test / Espresso (Android) and XCUITest (iOS), or Appium (decided per platform capacity)
+- E2E tests run only on the `main` branch pipeline, not on PRs
+
+### 7.5 Test Naming Convention
+
+```
+MethodName_StateUnderTest_ExpectedBehavior
+// e.g.
+Match_WhenTripWeightLessThanParcel_ReturnsNoMatch
+```
+
+---
+
+## 8. Documentation Standards
+
+- All docs live in `/docs/` as Markdown (`.md`)
+- Every architectural decision is recorded as an **ADR** (`docs/architecture/adr-NNNN-title.md`)
+- Diagrams use **Mermaid** syntax embedded in Markdown; no external image files for diagrams
+
+### Required diagrams (create before coding begins)
+
+1. **System Context** (C4 Level 1) — `docs/architecture/c4-context.md`
+2. **Container Diagram** (C4 Level 2) — `docs/architecture/c4-containers.md`
+3. **Entity-Relationship Diagram** — `docs/architecture/erd.md`
+4. **Matching Algorithm Flowchart** — `docs/architecture/matching-flow.md`
+5. **User Journey — Sender contacts Traveler** — `docs/architecture/user-journey-contact.md`
+6. **CI/CD Pipeline Diagram** — `docs/architecture/cicd-pipeline.md`
+
+### Mermaid example (ERD starter)
+
+```mermaid
+erDiagram
+    USER {
+        uuid id PK
+        string phoneNumber
+        string displayName
+        datetime createdAt
+    }
+    TRIP {
+        uuid id PK
+        uuid travelerId FK
+        string fromCity
+        string toCity
+        date travelDate
+        decimal maxWeightKg
+        decimal price
+        string currency
+        string status
+    }
+    SEND_REQUEST {
+        uuid id PK
+        uuid senderId FK
+        string fromCity
+        string toCity
+        date deadline
+        string parcelType
+        decimal weightKg
+        string status
+    }
+    CONTACT_EVENT {
+        uuid id PK
+        uuid senderId FK
+        uuid travelerId FK
+        uuid tripId FK
+        uuid sendRequestId FK
+        string channel
+        datetime occurredAt
+    }
+    USER ||--o{ TRIP : "posts as traveler"
+    USER ||--o{ SEND_REQUEST : "posts as sender"
+    USER ||--o{ CONTACT_EVENT : "initiates"
+```
+
+---
+
+## 9. CI/CD Strategy
+
+### 9.1 Platform
+
+**GitHub Actions** — free for public repos; generous free minutes for private repos.
+
+### 9.2 Pipeline Structure
+
+```
+PR → [lint + build + unit tests + integration tests]
+         ↓ (merge to main)
+     [all above + BDD specs + E2E tests]
+         ↓ (tag vX.Y.Z)
+     [build Docker image → push to registry → deploy to staging]
+         ↓ (manual approval)
+     [deploy to production]
+```
+
+### 9.3 Environments
+
+|Environment|Hosting (free/cheap)|Purpose|
+|---|---|---|
+|`dev`|Docker Compose (local)|Daily development|
+|`staging`|Railway or Render (free tier)|QA, demo|
+|`production`|Railway / Fly.io ($5–10/mo)|Live users|
+
+### 9.4 Secrets Management
+
+- GitHub Actions Secrets for CI
+- `.env` files (never committed) for local dev
+- Provide `.env.example` with all required keys (no values)
+
+### 9.5 Docker
+
+- Every service ships as a Docker image
+- `docker-compose.yml` covers: API, Bot, PostgreSQL, (optional) pgAdmin
+- Multi-stage Dockerfiles to keep image sizes small
+
+---
+
+## 10. Git & Branching Strategy
+
+### Branch model: **GitHub Flow** (simple, suits small team)
+
+```
+main          ← always deployable
+feature/xxx   ← one branch per feature/fix, short-lived
+```
+
+### Commit message format (Conventional Commits)
+
+```
+<type>(<scope>): <short description>
+
+Types: feat | fix | docs | test | refactor | chore | ci
+Scope: domain | api | web | mobile | bot | infra | matching
+
+Examples:
+feat(matching): implement route-based trip matching algorithm
+test(api): add integration tests for POST /trips
+docs(arch): add C4 container diagram
+```
+
+### PR Rules
+
+- PRs must reference an issue (`Closes #N`)
+- At least 1 reviewer approval required
+- All CI checks green before merge
+- Squash merge to keep `main` history clean
+
+---
+
+## 11. Zero-to-Production Roadmap
+
+Follow this sequence. Do not skip phases.
+
+### Phase 0 — Foundation (Week 1)
+
+- [ ] Create GitHub org/repo `sendify-app/sendify`
+- [ ] Set up branch protection on `main`
+- [ ] Initialise solution structure per Section 6
+- [ ] Write all required architecture docs + Mermaid diagrams
+- [ ] Set up `docker-compose.yml` for local PostgreSQL
+- [ ] Configure `.editorconfig`, `.gitignore`, `global.json`
+- [ ] GitHub Actions: PR pipeline (build + lint only)
+
+### Phase 1 — Domain & Core BDD (Week 2)
+
+- [ ] Implement domain entities: `User`, `Trip`, `SendRequest`, `ContactEvent`
+- [ ] Write SpecFlow feature files for all core scenarios
+- [ ] Implement matching domain logic with 100% unit test coverage
+- [ ] EF Core migrations for initial schema
+
+### Phase 2 — API MVP (Weeks 3–4)
+
+- [ ] OTP registration endpoint (`POST /api/v1/auth/otp/send`, `/verify`)
+- [ ] Trip CRUD endpoints
+- [ ] SendRequest CRUD endpoints
+- [ ] Matches endpoint (`GET /api/v1/trips/{id}/matches`, `GET /api/v1/send-requests/{id}/matches`)
+- [ ] Contact event logging endpoint
+- [ ] Trip status toggle endpoint
+- [ ] Integration tests for all endpoints
+- [ ] OpenAPI / Swagger docs auto-generated
+
+### Phase 3 — Web Frontend MVP (Weeks 5–6)
+
+- [ ] Auth screens (phone entry → OTP → onboarding)
+- [ ] Traveler dashboard + trip posting form
+- [ ] Sender dashboard + send request form
+- [ ] Match cards with Contact button + channel sheet
+- [ ] Trip active/occupied toggle
+- [ ] Playwright E2E tests for critical paths
+
+### Phase 4 — Telegram Bot (Week 7)
+
+- [ ] Bot registration flow
+- [ ] Post trip via bot
+- [ ] Post send request via bot
+- [ ] View matches via bot
+- [ ] Webhook setup + deployment
+
+### Phase 5 — Mobile (Weeks 8–10)
+
+- [ ] Android project scaffold (Kotlin + Jetpack Compose) in `src/sendify-android/`
+- [ ] iOS project scaffold (Swift + SwiftUI) in `src/sendify-ios/`
+- [ ] Port all web screens to the native Android and iOS apps
+- [ ] Deeplink handling for contact channels
+- [ ] iOS + Android local testing
+
+> Mobile is two native codebases (Android and iOS) rather than one shared codebase, so this phase may need more time than the original estimate. It still starts only after the web MVP (Phase 3).
+
+### Phase 6 — Staging Deployment (Week 11)
+
+- [ ] Railway / Render project setup
+- [ ] Full CI/CD pipeline with staging deploy
+- [ ] Smoke tests against staging
+- [ ] Manual QA sign-off
+
+### Phase 7 — Production Release v1.0 (Week 12)
+
+- [ ] Production environment provisioning
+- [ ] DNS + TLS setup
+- [ ] Tag `v1.0.0` → trigger prod deploy
+- [ ] Monitor error rates for 48 h
+
+---
+
+## 12. Code Generation Rules
+
+When generating any code for this project:
+
+1. **Always follow Clean Architecture layer boundaries.** Domain never references Infrastructure. Application never references API.
+2. **Domain entities are pure C# — no EF Core attributes on domain models.** Use EF configuration classes in Infrastructure.
+3. **Use records for value objects**, classes for entities, and sealed classes where inheritance is not expected.
+4. **Every public method on Application use-case handlers must have XML doc comments.**
+5. **No magic strings.** Use constants, enums, or strongly-typed IDs.
+6. **Use `Result<T>` / `OneOf` pattern** for use-case outcomes instead of throwing exceptions for business rule violations.
+7. **React components:** functional only, no class components. Co-locate styles in the component file using Tailwind. Extract to a custom hook if a component has more than one `useEffect`.
+8. **Native mobile screens** (Jetpack Compose on Android, SwiftUI on iOS) mirror the web screens in structure; share no UI code, and keep request/response models aligned with the `Sendify.Shared` DTOs.
+9. **All DB queries go through repositories defined in Application and implemented in Infrastructure.**
+10. **Never expose internal entity IDs as sequential integers.** Use UUIDs everywhere.
+
+---
+
+## 13. Security Baseline
+
+- OTP codes expire in 5 minutes; max 3 attempts per session
+- JWT access tokens expire in 15 minutes; refresh tokens in 30 days
+- All endpoints except `/auth/*` require a valid JWT
+- Phone numbers stored hashed+salted (BCrypt); only the last 4 digits shown in UI
+- Rate limiting on OTP send: max 3 requests per phone per hour
+- HTTPS enforced in all environments except `localhost`
+- Input validation via FluentValidation on all API request DTOs
+- CORS restricted to known frontend origins
+
+---
+
+## 14. Localisation & Internationalisation
+
+### 14.1 Supported Locales at v1
+
+|Locale code|Language|Script|Direction|Priority|
+|---|---|---|---|---|
+|`en`|English|Latin|LTR|Fallback / default|
+|`az`|Azerbaijani|Latin (modern standard)|LTR|Primary target audience|
+|`ru`|Russian|Cyrillic|LTR|Secondary (common in AZ)|
+
+- **No RTL support required** at v1 (all three locales are LTR).
+- Azerbaijani **Cyrillic script is out of scope**; Latin only.
+- The app detects the device/browser locale on first launch and selects the closest supported locale, falling back to `en` if unrecognised.
+- Users can override the locale in their profile settings at any time.
+- All locale codes must conform to **BCP 47** (`az`, `az-AZ`, `ru`, `ru-RU`, `en`, `en-US`).
+
+### 14.2 String Externalisation
+
+**Backend (C#)**
+
+- Use `IStringLocalizer<T>` and `IStringLocalizerFactory` throughout Application and API layers.
+- Resource files: `Resources/` folder per project, named `{ClassName}.az.resx`, `{ClassName}.ru.resx` (English is the neutral/fallback, no suffix).
+- Never hardcode user-facing strings anywhere in C# code — not in exception messages, validation errors, or API responses.
+- Validation error messages from FluentValidation must also be localised.
+
+**Web (React)**
+
+- Library: `i18next` + `react-i18next` + `i18next-browser-languagedetector`
+- Translation files: `public/locales/{lang}/translation.json` (one file per language at MVP; split by namespace if file exceeds 300 keys)
+- Use the `t('key')` hook exclusively; no string literals in JSX.
+- Run `i18next-scanner` as a pre-commit hook to catch missing keys.
+
+**Mobile — Android (Kotlin + Jetpack Compose)**
+
+- Use Android string resources: `res/values/strings.xml` (English, default/fallback), `res/values-az/strings.xml`, `res/values-ru/strings.xml`.
+- Read strings with `stringResource(R.string.key)` in composables; no string literals in UI code.
+- Follow the device locale on first launch; apply the user's profile override via per-app language preferences (`AppCompatDelegate.setApplicationLocales`).
+
+**Mobile — iOS (Swift + SwiftUI)**
+
+- Use a String Catalog (`Localizable.xcstrings`) with `en` (development language / fallback), `az`, and `ru`.
+- Use `Text("key")` / `String(localized:)`; no hardcoded user-facing strings.
+- Follow `Locale.current` on first launch; apply the user's profile override in-app.
+
+**Telegram Bot**
+
+- Detect language from Telegram's `LanguageCode` field on the `User` object (`az`, `ru`, or default `en`).
+- Same `IStringLocalizer` backend infrastructure — bot is a hosted service in the same solution.
+
+### 14.3 Azerbaijani-Specific Considerations
+
+**Alphabet & special characters** Azerbaijani Latin uses characters outside standard ASCII. These must be handled correctly everywhere:
+
+|Character|Name|Note|
+|---|---|---|
+|`Ə` / `ə`|Schwa|Very common; must not be stripped or replaced with `e`|
+|`İ` / `ı`|Dotted / dotless I|`İ` is uppercase of `i`; `ı` is a separate letter — critical for case conversion|
+|`Ö` / `ö`|O-umlaut|Shared with Turkish/German|
+|`Ü` / `ü`|U-umlaut|Shared with Turkish/German|
+|`Ğ` / `ğ`|Soft G||
+|`Ç` / `ç`|C-cedilla||
+|`Ş` / `ş`|S-cedilla||
+
+Rules:
+
+- **Never use `String.ToUpper()` / `ToLower()` without a culture argument** in any code that may touch Azerbaijani text. Always pass `new CultureInfo("az-AZ")` or `new CultureInfo("az-Latn-AZ")`.
+- Database collation for city name columns: `az-Latn-AZ-x-icu` (PostgreSQL with ICU). Do not use the default `C` or `en-US` collation on these columns.
+- Font: ensure the web and mobile apps load a font that includes the full Azerbaijani Latin character set (e.g. Inter, Roboto, or Noto Sans all qualify).
+
+### 14.4 City Name Normalisation (Critical for Matching)
+
+The matching algorithm does a string equality check on `fromCity` and `toCity`. Without normalisation, "Baku", "Bakı", "BAKU", and "bakı" will all fail to match each other.
+
+**Normalisation pipeline (apply on write, before storing to DB):**
+
+1. Trim leading/trailing whitespace
+2. Collapse internal whitespace to single space
+3. Apply title case using `az-AZ` culture (so `bakı` → `Bakı`, not `BakI`)
+4. Store the normalised form; also store a **search key** that is NFD-normalised + diacritics stripped for fuzzy fallback only
+
+**City name aliases table** — maintain a `CityAlias` table in the DB:
+
+|canonical|alias|
+|---|---|
+|`Bakı`|`Baku`|
+|`Bakı`|`Баку`|
+|`Gəncə`|`Ganja`|
+|`Gəncə`|`Gence`|
+|`Sumqayıt`|`Sumgait`|
+|`Lənkəran`|`Lankaran`|
+|`Naxçıvan`|`Nakhchivan`|
+
+The matching engine resolves both `fromCity` and `toCity` through the alias table before comparing. Expand this table collaboratively; it is a first-class piece of domain data, not a dev detail.
+
+### 14.5 Phone Numbers
+
+- Azerbaijan country code: **+994**
+- Local mobile prefixes: 050, 051, 055, 060, 070, 077, 099
+- Store phone numbers in **E.164 format** (`+994XXXXXXXXX`) — normalise on input
+- Display in national format (`055 XXX XX XX`) for UI readability
+- Use `libphonenumber-csharp` (backend) and `libphonenumber-js` (web/React) for parsing, validation, and formatting
+- OTP SMS must be sent to the E.164-formatted number
+
+### 14.6 Date, Time & Calendar
+
+- **Storage:** always UTC (`DateTimeOffset` in C#, `timestamptz` in PostgreSQL)
+- **Display timezone:** `Asia/Baku` (UTC+4, no DST) as the default for Azerbaijani users
+- Allow users to override timezone in profile settings
+- **Date format by locale:**
+    - `az`: `dd.MM.yyyy` (e.g. `15.06.2025`)
+    - `ru`: `dd.MM.yyyy`
+    - `en`: `MM/dd/yyyy` (or `yyyy-MM-dd` in dense UI contexts)
+- Use `Intl.DateTimeFormat` on the frontend; `CultureInfo`-aware formatting on the backend
+
+### 14.7 Currency
+
+- Primary currency: **AZN** (Azerbaijani Manat, symbol `₼`)
+- Also accept: **USD**, **EUR**, **RUB** (traveler sets their preferred currency per trip)
+- Store as `decimal(18,2)` + ISO 4217 code string in DB
+- Display formatting: `₼ 20.00`, `$ 12.50` — client-side only, never format on the backend
+- Do not perform currency conversion at MVP; display the traveler's stated currency as-is
+
+### 14.8 Translation Workflow
+
+- Source of truth language: **English** (all new strings added in English first)
+- Translation memory tool: **Tolgee** (free self-hosted) or **Weblate** — pick one and add to Phase 0 setup
+- `.resx` and `translation.json` files are auto-exported from the translation tool; do not edit them manually in PRs
+- Add a CI check that fails the build if any translation key present in `en` is missing from `az` or `ru`
+
+### 14.9 Content & UX Notes
+
+- All marketing copy, onboarding text, and error messages must be reviewed by a native Azerbaijani speaker before v1 launch
+- Avoid idioms in English source strings — keep them literal so translation is unambiguous
+- Right-to-left layout is **not** required at v1 but the CSS must not hard-code `left`/`right` directional properties — use logical properties (`margin-inline-start`, `padding-inline-end`) from day one so RTL can be added later without a rewrite
+
+---
+
+## 15. Open Questions (track in GitHub Issues)
+
+|#|Question|Owner|Status|
+|---|---|---|---|
+|1|Final persistence choice (Supabase vs Railway vs self-hosted)|Team|Open|
+|2|OTP provider (Twilio vs AWS SNS vs free Telegram OTP)|Team|Open|
+|3|Whether to support parcel photos in v1|Product|Open|
+|4|Monetisation model (ads, premium features, transaction fee)|Product|Open|
+|5|GDPR / data-residency requirements|Legal|Open|
+|6|App Store / Play Store account setup timeline|Team|Open|
+
+---
+
+## 16. Definition of Done
+
+A feature is **Done** when:
+
+- [ ] BDD feature file written and all scenarios pass
+- [ ] Unit tests written and passing (coverage targets met)
+- [ ] Integration / E2E tests written and passing
+- [ ] Code reviewed and approved
+- [ ] Documentation updated (API docs, relevant ADR if architectural)
+- [ ] No new compiler warnings introduced
+- [ ] Deployed to staging and smoke-tested
+- [ ] PR linked to issue and issue closed
+
+---
+
+_Last updated: project inception. Update this file via PR whenever architectural decisions change._
