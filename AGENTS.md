@@ -6,7 +6,7 @@
 
 ## 1. Project Overview
 
-**Sendify** is a peer-to-peer parcel-delivery matchmaking platform. It connects **Senders** (people who need to ship a parcel) with **Travelers** (people already making a trip who have spare carrying capacity). The platform does **not** handle payments or logistics — it only facilitates the match and hands off communication to existing channels.
+**Sendify** is a peer-to-peer parcel-delivery matchmaking platform. It connects **Senders** (people who need to ship a parcel) with **Travelers** (people already making a trip who have spare carrying capacity). The platform does **not** handle payments or logistics — it only facilitates the match and hands off communication to existing channels. The app is free for users at launch. Any later monetisation model (ads, premium features, a transaction fee, or another option) will be decided later; Open Question #4 stays open.
 
 ### Core value proposition
 
@@ -126,8 +126,9 @@ Matching is **bidirectional**: both dashboards query the same logic.
 - **Background jobs:** Hangfire (free tier, SQLite-backed at MVP)
 - **Real-time (future):** SignalR for live match notifications
 
-### 5.2 Frontend — Web
+### 5.2 Frontend — Web (v1)
 
+- **This web app is v1.** The native Android and iOS apps are not part of v1 (see §5.3 and Phase 5).
 - **Framework:** React + TypeScript
 - **Styling:** Tailwind CSS
 - **State:** Zustand (lightweight, no boilerplate)
@@ -135,8 +136,9 @@ Matching is **bidirectional**: both dashboards query the same logic.
 - **API client:** TanStack Query (React Query)
 - **Build tool:** Vite
 
-### 5.3 Frontend — Mobile (iOS & Android)
+### 5.3 Frontend — Mobile (iOS & Android) — after v1
 
+- **Not part of v1.** These two native apps follow later (Phase 5), after the Telegram bot (Phase 4). For the Azerbaijan-first market, the bot may be more useful than mobile in the first release.
 - **Two native apps** — no cross-platform framework; native look, feel and platform APIs on each OS
   - **Android:** Kotlin + Jetpack Compose
   - **iOS:** Swift + SwiftUI
@@ -149,6 +151,7 @@ Matching is **bidirectional**: both dashboards query the same logic.
 - Hosted as a hosted service inside the backend solution
 - Supports: registration, posting trips, posting send requests, viewing matches
 - Webhook-based (no polling in prod)
+- Planned in Phase 4, before native mobile (Phase 5). For the Azerbaijan-first market, the bot may be more useful than mobile in the first release. v1 remains the web app; this priority does not pull mobile into v1.
 
 ### 5.5 Persistence (recommended, open to revision)
 
@@ -160,6 +163,8 @@ Matching is **bidirectional**: both dashboards query the same logic.
 ### 5.6 Cost Philosophy
 
 Every infrastructure choice must have a **free tier** or near-zero cost path at MVP. Before suggesting any paid service, state its free-tier limits and the point at which cost kicks in.
+
+Stay on generous free tiers for as long as they are enough, including production. Move to paid hosting only when usage or limits require it. The product is free for users at launch; the future monetisation model remains Open Question #4.
 
 ---
 
@@ -202,7 +207,8 @@ sendify/
 
 ### 7.1 BDD Approach
 
-- Use **SpecFlow** (C#) for all business-facing behaviour specs
+- Use **Reqnroll** (C#) for business and domain behaviour specs. Reqnroll is the current Cucumber-style BDD framework for .NET. It runs on xUnit, which this project already uses.
+- Reqnroll and Playwright are different layers. Reqnroll covers business and domain behaviour with Gherkin `.feature` files written before implementation. Playwright + TypeScript covers web end-to-end tests (§7.4). Keep both. Do not replace either tool with the other.
 - Feature files live in `tests/Sendify.Application.Tests/Features/`
 - Every use case must have at least one `.feature` file before implementation begins
 - Follow the **Given / When / Then** format strictly; no "And" chains longer than 3 steps
@@ -236,7 +242,7 @@ Feature: Matching trips to send requests
 
 ### 7.4 E2E Tests
 
-- Web: Playwright + TypeScript
+- Web: Playwright + TypeScript. This is the web end-to-end layer only. It does not replace Reqnroll domain specs, and Reqnroll does not replace Playwright.
 - Mobile: Compose UI Test / Espresso (Android) and XCUITest (iOS), or Appium (decided per platform capacity)
 - E2E tests run only on the `main` branch pipeline, not on PRs
 
@@ -310,6 +316,8 @@ erDiagram
     USER ||--o{ CONTACT_EVENT : "initiates"
 ```
 
+`USER.phoneNumber` in this starter diagram is the encrypted E.164 value (see §13 and §14.5).
+
 ---
 
 ## 9. CI/CD Strategy
@@ -323,7 +331,7 @@ erDiagram
 ```
 PR → [lint + build + unit tests + integration tests]
          ↓ (merge to main)
-     [all above + BDD specs + E2E tests]
+     [all above + Reqnroll BDD specs + Playwright web E2E tests]
          ↓ (tag vX.Y.Z)
      [build Docker image → push to registry → deploy to staging]
          ↓ (manual approval)
@@ -332,11 +340,13 @@ PR → [lint + build + unit tests + integration tests]
 
 ### 9.3 Environments
 
-|Environment|Hosting (free/cheap)|Purpose|
+|Environment|Hosting|Purpose|
 |---|---|---|
 |`dev`|Docker Compose (local)|Daily development|
-|`staging`|Railway or Render (free tier)|QA, demo|
-|`production`|Railway / Fly.io ($5–10/mo)|Live users|
+|`staging`|Free tier (Railway, Render, or equivalent)|QA, demo|
+|`production`|Free tier for as long as it is enough; paid hosting only when usage or limits require it|Live users|
+
+Stay on those free tiers, including production, until usage or limits require a paid plan. Railway, Render, and Fly.io are examples of hosts to start on a free tier.
 
 ### 9.4 Secrets Management
 
@@ -378,20 +388,23 @@ docs(arch): add C4 container diagram
 ### PR Rules
 
 - PRs must reference an issue (`Closes #N`)
-- At least 1 reviewer approval required
-- All CI checks green before merge
+- All CI checks must be green before merge
+- Request review when a reviewer is available. Review is encouraged.
+- A second human approval is not a hard blocker. The repo owner may merge without a second reviewer when no reviewer is available.
 - Squash merge to keep `main` history clean
 
 ---
 
 ## 11. Zero-to-Production Roadmap
 
-Follow this sequence. Do not skip phases.
+Build in phase order. Do not skip a phase that the release you are shipping depends on.
+
+**Release sequence.** The web app is **v1**. Phase 4 (Telegram bot) stays before Phase 5 (native mobile). For the Azerbaijan-first market, the Telegram bot may be more useful than mobile in the first release, so the Android and iOS apps are not part of v1 and are not a v1 blocker. Those two native apps — Android (Kotlin / Jetpack Compose) and iOS (Swift / SwiftUI) — follow later. Phases 6 and 7 take v1 (the web app) to staging and production without waiting on Phase 5. The bot stays in the first-release sequence, ahead of mobile. Week labels below are planning estimates; they do not put mobile inside v1.
 
 ### Phase 0 — Foundation (Week 1)
 
-- [ ] Create GitHub org/repo `sendify-app/sendify`
-- [ ] Set up branch protection on `main`
+- [x] GitHub org and repository already exist: private `sendify-world/sendify`. No new org or repo is needed.
+- [ ] Set up branch protection on `main`: require green CI before merge, and do not require a second reviewer (the repo owner may merge when no reviewer is available)
 - [ ] Initialise solution structure per Section 6
 - [ ] Write all required architecture docs + Mermaid diagrams
 - [ ] Set up `docker-compose.yml` for local PostgreSQL
@@ -401,7 +414,7 @@ Follow this sequence. Do not skip phases.
 ### Phase 1 — Domain & Core BDD (Week 2)
 
 - [ ] Implement domain entities: `User`, `Trip`, `SendRequest`, `ContactEvent`
-- [ ] Write SpecFlow feature files for all core scenarios
+- [ ] Write Reqnroll feature files for all core scenarios, before implementation, under `tests/Sendify.Application.Tests/Features/`
 - [ ] Implement matching domain logic with 100% unit test coverage
 - [ ] EF Core migrations for initial schema
 
@@ -418,6 +431,8 @@ Follow this sequence. Do not skip phases.
 
 ### Phase 3 — Web Frontend MVP (Weeks 5–6)
 
+The web app shipped in this phase is v1.
+
 - [ ] Auth screens (phone entry → OTP → onboarding)
 - [ ] Traveler dashboard + trip posting form
 - [ ] Sender dashboard + send request form
@@ -426,6 +441,8 @@ Follow this sequence. Do not skip phases.
 - [ ] Playwright E2E tests for critical paths
 
 ### Phase 4 — Telegram Bot (Week 7)
+
+This phase stays before native mobile (Phase 5). For the Azerbaijan-first market, the bot may be more useful than mobile in the first release.
 
 - [ ] Bot registration flow
 - [ ] Post trip via bot
@@ -441,20 +458,34 @@ Follow this sequence. Do not skip phases.
 - [ ] Deeplink handling for contact channels
 - [ ] iOS + Android local testing
 
-> Mobile is two native codebases (Android and iOS) rather than one shared codebase, so this phase may need more time than the original estimate. It still starts only after the web MVP (Phase 3).
+> Phase 5 is after v1. v1 is the web app. Android (Kotlin + Jetpack Compose) and iOS (Swift + SwiftUI) are two native codebases, so this phase may need more time than one shared mobile codebase would. It starts only after the web MVP (Phase 3) and the Telegram bot (Phase 4). These apps are not part of v1.
 
 ### Phase 6 — Staging Deployment (Week 11)
 
-- [ ] Railway / Render project setup
+- [ ] Staging project on a free tier (Railway, Render, or equivalent)
 - [ ] Full CI/CD pipeline with staging deploy
 - [ ] Smoke tests against staging
 - [ ] Manual QA sign-off
 
+#### Legal deliverables (required before public launch)
+
+Complete this checklist before Phase 7. These are pre-launch deliverables. They do not close Open Question #5 (GDPR / data-residency), which stays open. Food is already a `ParcelType`, so prohibited-items guidance and liability for what travelers carry belong in this list.
+
+- [ ] Terms of service
+- [ ] Privacy policy
+- [ ] GDPR work (privacy obligations and data residency). Open Question #5 stays open.
+- [ ] Prohibited-items guidance (including Food)
+- [ ] Customs guidance
+- [ ] Liability terms for what travelers carry (including Food and other parcel types)
+
 ### Phase 7 — Production Release v1.0 (Week 12)
 
-- [ ] Production environment provisioning
+v1.0 is the web app. Native Android and iOS apps are not in this release. Tag `v1.0.0` only after the Phase 6 legal deliverables are complete. Use a free tier unless usage or limits already require paid hosting.
+
+- [ ] Phase 6 legal deliverables complete (terms of service, privacy policy, GDPR work, prohibited items, customs guidance, traveler-carry liability)
+- [ ] Production environment on a free tier, unless usage or limits already require a paid host
 - [ ] DNS + TLS setup
-- [ ] Tag `v1.0.0` → trigger prod deploy
+- [ ] Tag `v1.0.0` → trigger prod deploy of the web app
 - [ ] Monitor error rates for 48 h
 
 ---
@@ -481,7 +512,7 @@ When generating any code for this project:
 - OTP codes expire in 5 minutes; max 3 attempts per session
 - JWT access tokens expire in 15 minutes; refresh tokens in 30 days
 - All endpoints except `/auth/*` require a valid JWT
-- Phone numbers stored hashed+salted (BCrypt); only the last 4 digits shown in UI
+- Phone numbers are stored encrypted at rest (the normalised E.164 value) so the real number can be used for OTP and contact deeplinks. A one-way hash is not sufficient for those flows. The UI shows only the last 4 digits.
 - Rate limiting on OTP send: max 3 requests per phone per hour
 - HTTPS enforced in all environments except `localhost`
 - Input validation via FluentValidation on all API request DTOs
@@ -587,10 +618,11 @@ The matching engine resolves both `fromCity` and `toCity` through the alias tabl
 
 - Azerbaijan country code: **+994**
 - Local mobile prefixes: 050, 051, 055, 060, 070, 077, 099
-- Store phone numbers in **E.164 format** (`+994XXXXXXXXX`) — normalise on input
-- Display in national format (`055 XXX XX XX`) for UI readability
+- Normalise on input to **E.164** (`+994XXXXXXXXX`). E.164 is the canonical format.
+- Store that E.164 value **encrypted at rest**. OTP and contact deeplinks (WhatsApp, Telegram, SMS, Call, Email) need the real number, so the stored value must be reversible. A one-way hash cannot be decrypted and would break those flows.
+- Show only the last 4 digits in the UI. National format (`055 XXX XX XX`) remains the libphonenumber formatting rule for parsing, validation, and formatting.
 - Use `libphonenumber-csharp` (backend) and `libphonenumber-js` (web/React) for parsing, validation, and formatting
-- OTP SMS must be sent to the E.164-formatted number
+- Send OTP SMS to the decrypted E.164 number, and build contact deeplinks from that same value
 
 ### 14.6 Date, Time & Calendar
 
@@ -634,7 +666,7 @@ The matching engine resolves both `fromCity` and `toCity` through the alias tabl
 |2|OTP provider (Twilio vs AWS SNS vs free Telegram OTP)|Team|Open|
 |3|Whether to support parcel photos in v1|Product|Open|
 |4|Monetisation model (ads, premium features, transaction fee)|Product|Open|
-|5|GDPR / data-residency requirements|Legal|Open|
+|5|GDPR / data-residency requirements (pre-launch legal deliverables are listed in Phase 6; this question stays open)|Legal|Open|
 |6|App Store / Play Store account setup timeline|Team|Open|
 
 ---
@@ -646,7 +678,8 @@ A feature is **Done** when:
 - [ ] BDD feature file written and all scenarios pass
 - [ ] Unit tests written and passing (coverage targets met)
 - [ ] Integration / E2E tests written and passing
-- [ ] Code reviewed and approved
+- [ ] Review requested when a reviewer is available; the repo owner may merge without a second reviewer when none is available
+- [ ] CI checks green
 - [ ] Documentation updated (API docs, relevant ADR if architectural)
 - [ ] No new compiler warnings introduced
 - [ ] Deployed to staging and smoke-tested
@@ -654,4 +687,4 @@ A feature is **Done** when:
 
 ---
 
-_Last updated: project inception. Update this file via PR whenever architectural decisions change._
+_Last updated: November 2026. Updates to this file go through a pull request whenever architectural or plan decisions change._
