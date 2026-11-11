@@ -403,7 +403,7 @@ Build in phase order. Do not skip a phase that the release you are shipping depe
 
 ### Phase 0 — Foundation (Week 1)
 
-- [x] GitHub org and repository already exist: private `sendify-world/sendify`. No new org or repo is needed.
+- [x] GitHub org and repository already exist: private `isaac-world/sendify`. No new org or repo is needed.
 - [ ] Set up branch protection on `main`: require green CI before merge, and do not require a second reviewer (the repo owner may merge when no reviewer is available)
 - [ ] Initialise solution structure per Section 6
 - [ ] Write all required architecture docs + Mermaid diagrams
