@@ -1,0 +1,75 @@
+using Sendify.Application.Localization;
+using Sendify.Domain.Common;
+
+namespace Sendify.Application.Common;
+
+public sealed record ApplicationError(string Code, string Message, int StatusCode);
+
+public static class HttpStatus
+{
+    public const int BadRequest = 400;
+    public const int Forbidden = 403;
+    public const int NotFound = 404;
+    public const int Conflict = 409;
+    public const int UnprocessableEntity = 422;
+    public const int TooManyRequests = 429;
+
+    public static int For(string code) => code switch
+    {
+        ErrorCodes.ContactForbidden or ErrorCodes.TripNotOwner or ErrorCodes.SendRequestNotOpen => Forbidden,
+        ErrorCodes.ContactTripUnavailable => UnprocessableEntity,
+        ErrorCodes.TripNotFound
+            or ErrorCodes.SendRequestNotFound
+            or ErrorCodes.OtpNotFound
+            or ErrorCodes.TripTravelerNotFound
+            or ErrorCodes.SendRequestSenderNotFound => NotFound,
+        ErrorCodes.UserPhoneAlreadyRegistered => Conflict,
+        ErrorCodes.OtpRateLimited => TooManyRequests,
+        _ => BadRequest,
+    };
+}
+
+public sealed class AppResult<T>
+{
+    private readonly T? _value;
+
+    private AppResult(bool isSuccess, T? value, IReadOnlyList<ApplicationError> errors)
+    {
+        IsSuccess = isSuccess;
+        _value = value;
+        Errors = errors;
+    }
+
+    public bool IsSuccess { get; }
+
+    public bool IsFailure => !IsSuccess;
+
+    public T Value => IsSuccess ? _value! : throw new InvalidOperationException("result.has_no_value");
+
+    public IReadOnlyList<ApplicationError> Errors { get; }
+
+    public static AppResult<T> Ok(T value) => new(true, value, []);
+
+    public static AppResult<T> Fail(params ApplicationError[] errors) => new(false, default, errors);
+
+    public static AppResult<T> Fail(IEnumerable<ApplicationError> errors) => new(false, default, errors.ToArray());
+}
+
+public static class ApplicationErrors
+{
+    public static ApplicationError From(string code, IErrorText text) =>
+        new(code, text.For(code), HttpStatus.For(code));
+
+    public static AppResult<T> FromDomain<T>(Result<T> result, IErrorText text)
+    {
+        if (result.IsSuccess)
+        {
+            return AppResult<T>.Ok(result.Value);
+        }
+
+        return AppResult<T>.Fail(result.Errors.Select(error => From(error.Code, text)));
+    }
+
+    public static AppResult<T> Fail<T>(string code, IErrorText text) =>
+        AppResult<T>.Fail(From(code, text));
+}

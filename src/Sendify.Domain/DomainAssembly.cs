@@ -1,7 +1,7 @@
 namespace Sendify.Domain;
 
 /// <summary>
-/// Marks the domain assembly. Entities and value objects are added in a later phase.
+/// Marks the domain assembly.
 /// </summary>
 public static class DomainAssembly
 {

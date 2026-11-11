@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="phone.invalid" xml:space="preserve"><value>Phone number is not valid.</value></data>
+  <data name="phone.required" xml:space="preserve"><value>Phone number is required.</value></data>
+  <data name="user.display_name_invalid" xml:space="preserve"><value>Display name is not valid.</value></data>
+  <data name="user.phone_already_registered" xml:space="preserve"><value>This phone number is already registered.</value></data>
+  <data name="user.required" xml:space="preserve"><value>User is required.</value></data>
+  <data name="otp.expired" xml:space="preserve"><value>The code has expired.</value></data>
+  <data name="otp.incorrect" xml:space="preserve"><value>The code is incorrect.</value></data>
+  <data name="otp.locked" xml:space="preserve"><value>Too many attempts. Request a new code.</value></data>
+  <data name="otp.not_found" xml:space="preserve"><value>No active code was found for this phone number.</value></data>
+  <data name="otp.rate_limited" xml:space="preserve"><value>Too many codes were requested. Try again later.</value></data>
+  <data name="otp.already_used" xml:space="preserve"><value>This code was already used.</value></data>
+  <data name="otp.code_invalid" xml:space="preserve"><value>The code format is not valid.</value></data>
+  <data name="trip.from_city_required" xml:space="preserve"><value>Departure city is required.</value></data>
+  <data name="trip.to_city_required" xml:space="preserve"><value>Destination city is required.</value></data>
+  <data name="trip.from_country_required" xml:space="preserve"><value>Departure country is required.</value></data>
+  <data name="trip.to_country_required" xml:space="preserve"><value>Destination country is required.</value></data>
+  <data name="trip.country_invalid" xml:space="preserve"><value>Country must be a 2-letter ISO code.</value></data>
+  <data name="trip.travel_date_required" xml:space="preserve"><value>Travel date is required.</value></data>
+  <data name="trip.travel_date_in_past" xml:space="preserve"><value>Travel date cannot be in the past.</value></data>
+  <data name="trip.parcel_types_required" xml:space="preserve"><value>At least one parcel type is required.</value></data>
+  <data name="trip.parcel_type_invalid" xml:space="preserve"><value>Parcel type is not a known value.</value></data>
+  <data name="trip.weight_required" xml:space="preserve"><value>Maximum weight is required.</value></data>
+  <data name="trip.weight_invalid" xml:space="preserve"><value>Maximum weight must be greater than zero.</value></data>
+  <data name="trip.price_required" xml:space="preserve"><value>Price is required when it is not negotiable.</value></data>
+  <data name="trip.price_invalid" xml:space="preserve"><value>Price amount is not valid.</value></data>
+  <data name="trip.currency_unsupported" xml:space="preserve"><value>Currency must be AZN, USD, EUR, or RUB.</value></data>
+  <data name="trip.contact_channels_required" xml:space="preserve"><value>At least one contact channel is required.</value></data>
+  <data name="trip.contact_channel_invalid" xml:space="preserve"><value>Contact channel is not a known value.</value></data>
+  <data name="trip.email_required" xml:space="preserve"><value>An email address is required for the Email channel.</value></data>
+  <data name="trip.notes_too_long" xml:space="preserve"><value>Notes are too long.</value></data>
+  <data name="trip.traveler_required" xml:space="preserve"><value>Traveler is required.</value></data>
+  <data name="trip.traveler_not_found" xml:space="preserve"><value>Traveler was not found.</value></data>
+  <data name="trip.not_found" xml:space="preserve"><value>Trip was not found.</value></data>
+  <data name="trip.not_owner" xml:space="preserve"><value>Only the traveler who posted the trip can change it.</value></data>
+  <data name="trip.invalid_status_transition" xml:space="preserve"><value>That status change is not allowed.</value></data>
+  <data name="trip.status_change_invalid" xml:space="preserve"><value>Status change is not a known value.</value></data>
+  <data name="send_request.from_city_required" xml:space="preserve"><value>Origin city is required.</value></data>
+  <data name="send_request.to_city_required" xml:space="preserve"><value>Destination city is required.</value></data>
+  <data name="send_request.from_country_required" xml:space="preserve"><value>Origin country is required.</value></data>
+  <data name="send_request.to_country_required" xml:space="preserve"><value>Destination country is required.</value></data>
+  <data name="send_request.country_invalid" xml:space="preserve"><value>Country must be a 2-letter ISO code.</value></data>
+  <data name="send_request.deadline_required" xml:space="preserve"><value>Deadline is required.</value></data>
+  <data name="send_request.deadline_in_past" xml:space="preserve"><value>Deadline cannot be in the past.</value></data>
+  <data name="send_request.parcel_type_required" xml:space="preserve"><value>Parcel type is required.</value></data>
+  <data name="send_request.parcel_type_invalid" xml:space="preserve"><value>Parcel type is not a known value.</value></data>
+  <data name="send_request.weight_required" xml:space="preserve"><value>Parcel weight is required.</value></data>
+  <data name="send_request.weight_invalid" xml:space="preserve"><value>Parcel weight must be greater than zero.</value></data>
+  <data name="send_request.dimensions_invalid" xml:space="preserve"><value>Parcel dimensions must be greater than zero.</value></data>
+  <data name="send_request.notes_too_long" xml:space="preserve"><value>Notes are too long.</value></data>
+  <data name="send_request.sender_required" xml:space="preserve"><value>Sender is required.</value></data>
+  <data name="send_request.sender_not_found" xml:space="preserve"><value>Sender was not found.</value></data>
+  <data name="send_request.not_found" xml:space="preserve"><value>Send request was not found.</value></data>
+  <data name="send_request.invalid_status_transition" xml:space="preserve"><value>That status change is not allowed.</value></data>
+  <data name="send_request.not_open" xml:space="preserve"><value>Send request is not open.</value></data>
+  <data name="contact.channel_invalid" xml:space="preserve"><value>Contact channel is not a known value.</value></data>
+  <data name="contact.channel_not_offered" xml:space="preserve"><value>The traveler does not offer this contact channel.</value></data>
+  <data name="contact.forbidden" xml:space="preserve"><value>You cannot contact this trip with that send request.</value></data>
+  <data name="contact.trip_unavailable" xml:space="preserve"><value>This trip is not accepting contact.</value></data>
+  <data name="contact.email_missing" xml:space="preserve"><value>The traveler has no email address for this channel.</value></data>
+  <data name="contact.sender_required" xml:space="preserve"><value>Sender is required.</value></data>
+  <data name="contact.traveler_required" xml:space="preserve"><value>Traveler is required.</value></data>
+  <data name="contact.trip_required" xml:space="preserve"><value>Trip is required.</value></data>
+  <data name="contact.send_request_required" xml:space="preserve"><value>Send request is required.</value></data>
+  <data name="city.required" xml:space="preserve"><value>City is required.</value></data>
+  <data name="city.too_long" xml:space="preserve"><value>City name is too long.</value></data>
+  <data name="city.alias_identical" xml:space="preserve"><value>Alias and canonical city are the same.</value></data>
+  <data name="city.alias_conflict" xml:space="preserve"><value>This alias already maps to another city.</value></data>
+  <data name="email.invalid" xml:space="preserve"><value>Email address is not valid.</value></data>
+  <data name="refresh_token.required" xml:space="preserve"><value>Refresh token is required.</value></data>
+  <data name="refresh_token.already_revoked" xml:space="preserve"><value>Refresh token is already revoked.</value></data>
+</root>
