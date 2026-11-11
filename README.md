@@ -10,6 +10,20 @@ This repository is the Phase 0 foundation: the .NET solution, the web shell, loc
 - Node.js 22 or newer.
 - Docker with Compose, for PostgreSQL.
 
+## Dev Container
+
+Cursor and Visual Studio Code open this repository in the environment described by `.devcontainer/devcontainer.json`. With the Dev Containers extension installed, open the folder and run **Dev Containers: Reopen in Container**. When Docker Engine runs in Ubuntu on WSL, open the folder from that WSL distro so the container can use its Docker socket.
+
+The image is `mcr.microsoft.com/devcontainers/dotnet:10.0` (git, OpenSSL, and ICU). Features add the latest .NET 10 SDK, Node.js 22, and the Docker CLI with Compose. `global.json` asks for SDK `10.0.404` or a later .NET 10 SDK. Globalization stays on ICU. `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT` is false.
+
+The first start runs `.devcontainer/post-create.sh`. That script copies `.env.example` to `.env` when `.env` is missing, fills the local defaults shown below when a value is empty, and generates `SENDIFY_PHONE_ENCRYPTION_KEY`, `SENDIFY_PHONE_LOOKUP_KEY`, and `SENDIFY_JWT_SIGNING_KEY` when those variables are empty. Each key is 32 bytes, base64. A value already stored in `.env` stays as it is. `.env` is gitignored.
+
+PostgreSQL is still the Compose service from `docker-compose.yml`, started with the host Docker engine. `docker compose` from the repository root on the host is unchanged. Inside the Dev Container the shell exports `ConnectionStrings__Default` and `SENDIFY_CONNECTION_STRING` with host `postgres` and port `5432`. `.env` keeps `Host=localhost` for a process on the host. `dotnet run` and `dotnet ef` in a container shell use the `postgres` host.
+
+Port 5173 (Vite) and port 5048 (API http profile) are forwarded from the Dev Container. Compose still publishes the API on port 8080, PostgreSQL on port 5432, and pgAdmin on port 5050 on the Docker host.
+
+When `src/Sendify.Infrastructure/Persistence/Migrations` has no migration, startup skips `dotnet ef database update`. After a migration is in the tree, creating the container again, or running `.devcontainer/post-create.sh`, applies it with `dotnet ef`.
+
 ## Repository layout
 
 | Path | Role |
@@ -23,6 +37,7 @@ This repository is the Phase 0 foundation: the .NET solution, the web shell, loc
 | `src/sendify-web` | React, TypeScript, Vite, Tailwind, React Router, Zustand, TanStack Query, and i18next. |
 | `tests/` | xUnit projects. Application tests reference Reqnroll for later feature files. |
 | `docs/architecture/` | C4 diagrams, ERD, matching flow, contact journey, and CI/CD. |
+| `.devcontainer/` | Dev Container definition for Cursor and Visual Studio Code. |
 
 Android (Kotlin and Jetpack Compose) and iOS (Swift and SwiftUI) come in a later phase. Their folders are not in this tree.
 

@@ -33,3 +33,7 @@ When `ConnectionStrings__Default` is empty, the host starts without opening Post
 ## Web shell
 
 From `src/sendify-web`, `npm run dev` serves the shell. English, Azerbaijani, and Russian strings live in `public/locales/{lang}/translation.json`. `npm run lint` fails when a key in `en` is missing from `az` or `ru`.
+
+## Dev Container
+
+The repository [README](../../README.md) explains how to reopen the folder in a Dev Container. Inside that container, PostgreSQL is the Compose service `postgres` on port `5432`. The shell exports `ConnectionStrings__Default` and `SENDIFY_CONNECTION_STRING` with that host. `.env` keeps `Host=localhost` for a process on the host. Values already present in `.env` stay in place. Empty phone and JWT key variables are filled with 32-byte base64 values. `docker compose` from the repository root on the host still uses `docker-compose.yml` and `docker-compose.override.yml` only.

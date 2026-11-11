@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.base.schema.json",
+  "name": "Sendify",
+  // The image supplies git, OpenSSL, and ICU. Its SDK can lag global.json, so the dotnet feature installs the latest .NET 10 SDK (10.0.404 or later).
+  "image": "mcr.microsoft.com/devcontainers/dotnet:10.0",
+  "features": {
+    "ghcr.io/devcontainers/features/dotnet:2": {
+      "version": "10.0"
+    },
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "22"
+    },
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "moby": true,
+      "dockerDashComposeVersion": "v2"
+    },
+    "ghcr.io/devcontainers/features/git:1": {
+      "version": "os-provided"
+    }
+  },
+  "containerEnv": {
+    "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "false"
+  },
+  "forwardPorts": [5173, 5048],
+  "portsAttributes": {
+    "5173": {
+      "label": "Vite",
+      "onAutoForward": "notify"
+    },
+    "5048": {
+      "label": "API http profile",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "sh .devcontainer/post-create.sh",
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.csharp",
+        "bradlc.vscode-tailwindcss"
+      ],
+      "settings": {
+        "dotnet.defaultSolution": "${containerWorkspaceFolder}/Sendify.slnx"
+      }
+    }
+  }
+}
