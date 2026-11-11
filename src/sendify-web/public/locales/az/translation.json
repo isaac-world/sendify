@@ -1,0 +1,31 @@
+{
+  "app": {
+    "name": "Sendify",
+    "tagline": "Bağlamanı artıq bu səfəri edən bir səyahətçi ilə uyğunlaşdır."
+  },
+  "nav": {
+    "label": "Əsas",
+    "home": "Ana səhifə",
+    "about": "Haqqında"
+  },
+  "home": {
+    "title": "Bağlamanı artıq səyahət edən biri ilə göndər.",
+    "body": "Bu veb qabıq v1 üçün başlanğıcdır. Səfər elanı, göndəriş sorğusu və əlaqə sonrakı mərhələdə gəlir."
+  },
+  "about": {
+    "title": "Bir hesab, iki rol",
+    "body": "Bir şəxs göndərən və səyahətçi kimi çıxış edə bilər. Sendify səfəri göndəriş sorğusu ilə uyğunlaşdırır. O, ödəniş qəbul etmir və bağlamanı daşımır."
+  },
+  "locale": {
+    "label": "Dil",
+    "loading": "Dillər yüklənir.",
+    "error": "Dillər yüklənmədi.",
+    "en": "İngilis",
+    "az": "Azərbaycan",
+    "ru": "Rus"
+  },
+  "notFound": {
+    "title": "Bu səhifə yoxdur.",
+    "body": "Keçid bu qabıqda olan bir səhifəyə uyğun gəlmir."
+  }
+}
