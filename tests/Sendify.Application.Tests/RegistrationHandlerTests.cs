@@ -1,4 +1,5 @@
 using NSubstitute;
+
 using Sendify.Application.Abstractions;
 using Sendify.Application.Common;
 using Sendify.Application.Localization;

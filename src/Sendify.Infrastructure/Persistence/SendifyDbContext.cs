@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+
 using Sendify.Domain.Entities;
 using Sendify.Infrastructure.Security;
 
@@ -45,7 +46,9 @@ public sealed class SendifyDbContextFactory : IDesignTimeDbContextFactory<Sendif
 {
     public SendifyDbContext CreateDbContext(string[] args)
     {
-        var connectionString = Environment.GetEnvironmentVariable("SENDIFY_CONNECTION_STRING")
+        var connectionString = FirstNonEmpty(
+            Environment.GetEnvironmentVariable("SENDIFY_CONNECTION_STRING"),
+            Environment.GetEnvironmentVariable("ConnectionStrings__Default"))
             ?? "Host=localhost;Port=5432;Database=sendify;Username=sendify;Password=sendify";
         var protector = new AesGcmSecretProtector(DesignTimeCryptoKeys.Create());
         var options = new DbContextOptionsBuilder<SendifyDbContext>()
@@ -53,5 +56,18 @@ public sealed class SendifyDbContextFactory : IDesignTimeDbContextFactory<Sendif
             .AddInterceptors(new SendifySaveChangesInterceptor(protector))
             .Options;
         return new SendifyDbContext(options, protector);
+    }
+
+    private static string? FirstNonEmpty(params string?[] values)
+    {
+        foreach (var value in values)
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                return value;
+            }
+        }
+
+        return null;
     }
 }

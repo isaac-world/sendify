@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+
 using Sendify.Application.Abstractions;
 using Sendify.Domain.Common;
 using Sendify.Infrastructure.Persistence;

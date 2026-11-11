@@ -1,4 +1,5 @@
 using System.Net.Mail;
+
 using Sendify.Domain.Common;
 
 namespace Sendify.Domain.ValueObjects;

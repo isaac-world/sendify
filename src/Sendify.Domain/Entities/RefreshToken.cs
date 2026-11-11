@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+
 using Sendify.Domain.Common;
 
 namespace Sendify.Domain.Entities;

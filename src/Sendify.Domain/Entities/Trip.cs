@@ -8,8 +8,10 @@ namespace Sendify.Domain.Entities;
 
 public sealed class Trip
 {
+#pragma warning disable IDE0044 // EF Core replaces these fields when it materialises a trip.
     private List<ParcelType> _acceptedParcelTypes = [];
     private List<ContactChannel> _contactChannels = [];
+#pragma warning restore IDE0044
 
     private Trip()
     {

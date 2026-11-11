@@ -1,6 +1,8 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+
 using Microsoft.IdentityModel.Tokens;
+
 using Sendify.Application.Abstractions;
 
 namespace Sendify.Infrastructure.Security;

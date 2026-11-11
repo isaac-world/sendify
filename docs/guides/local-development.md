@@ -1,0 +1,35 @@
+# Local development
+
+The repository [README](../../README.md) has the copy-paste setup for the .NET SDK, Node.js, PostgreSQL, the API, the bot, and the web shell. This page adds the connection details that are easy to miss.
+
+## PostgreSQL from the host
+
+`docker compose up -d postgres` publishes PostgreSQL 16 on port 5432 unless `POSTGRES_PORT` says otherwise. From the host, the server name is `localhost`. From another Compose service, the server name is `postgres` and the port is 5432.
+
+Set `POSTGRES_PASSWORD` in `.env` before the first start. The database image refuses to initialise when that password is empty. An empty `POSTGRES_USER` or `POSTGRES_DB` falls back to `sendify`.
+
+## pgAdmin
+
+`docker compose up -d pgadmin` starts pgAdmin from `docker-compose.override.yml`. Open `http://localhost:5050` and sign in with `PGADMIN_DEFAULT_EMAIL` and `PGADMIN_DEFAULT_PASSWORD`.
+
+Register a server with these values:
+
+| Field | Value |
+| --- | --- |
+| Host | `postgres` |
+| Port | `5432` |
+| Username | the `POSTGRES_USER` value, or `sendify` |
+| Password | the `POSTGRES_PASSWORD` value |
+| Maintenance database | the `POSTGRES_DB` value, or `sendify` |
+
+Use the hostname `postgres`, not `localhost`. pgAdmin is on the Compose network. `localhost` inside that container is pgAdmin itself.
+
+## API and bot processes
+
+`dotnet run --project src/Sendify.Api --launch-profile http` listens on `http://localhost:5048`. `dotnet run --project src/Sendify.Bot` stays running until you stop it. Neither process has product behaviour yet.
+
+When `ConnectionStrings__Default` is empty, the host starts without opening PostgreSQL. Compose fills that variable for the containers with the host name `postgres`.
+
+## Web shell
+
+From `src/sendify-web`, `npm run dev` serves the shell. English, Azerbaijani, and Russian strings live in `public/locales/{lang}/translation.json`. `npm run lint` fails when a key in `en` is missing from `az` or `ru`.

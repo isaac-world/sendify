@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+
 using Npgsql;
+
 using Sendify.Application.Abstractions;
 using Sendify.Domain.Entities;
 using Sendify.Domain.Exceptions;

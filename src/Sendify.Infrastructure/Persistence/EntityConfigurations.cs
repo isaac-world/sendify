@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
 using Sendify.Domain.Cities;
 using Sendify.Domain.Common;
 using Sendify.Domain.Entities;

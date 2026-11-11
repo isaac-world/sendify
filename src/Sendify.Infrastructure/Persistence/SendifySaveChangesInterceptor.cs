@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+
 using Sendify.Domain.Entities;
 using Sendify.Infrastructure.Security;
 
