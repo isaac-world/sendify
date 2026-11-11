@@ -1,0 +1,20 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/Sendify.Api/Sendify.Api.csproj" />
+    <Project Path="src/Sendify.Application/Sendify.Application.csproj" />
+    <Project Path="src/Sendify.Bot/Sendify.Bot.csproj" />
+    <Project Path="src/Sendify.Domain/Sendify.Domain.csproj" />
+    <Project Path="src/Sendify.Infrastructure/Sendify.Infrastructure.csproj" />
+    <Project Path="src/Sendify.Shared/Sendify.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sendify.Api.Tests/Sendify.Api.Tests.csproj" />
+    <Project Path="tests/Sendify.Application.Tests/Sendify.Application.Tests.csproj" />
+    <Project Path="tests/Sendify.Domain.Tests/Sendify.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

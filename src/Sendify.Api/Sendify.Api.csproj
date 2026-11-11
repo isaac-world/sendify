@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Sendify.Infrastructure\Sendify.Infrastructure.csproj" />
+    <ProjectReference Include="..\Sendify.Application\Sendify.Application.csproj" />
+    <ProjectReference Include="..\Sendify.Shared\Sendify.Shared.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

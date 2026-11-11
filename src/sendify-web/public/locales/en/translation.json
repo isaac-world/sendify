@@ -1,0 +1,31 @@
+{
+  "app": {
+    "name": "Sendify",
+    "tagline": "Match a parcel with a traveler who is already making the trip."
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "about": "About"
+  },
+  "home": {
+    "title": "Send a parcel with someone who is already traveling.",
+    "body": "This web shell is the v1 starting point. Posting a trip, posting a send request, and contact come in a later phase."
+  },
+  "about": {
+    "title": "One account, two roles",
+    "body": "A person can act as a sender and as a traveler. Sendify matches a trip with a send request. It does not take payment and it does not carry the parcel."
+  },
+  "locale": {
+    "label": "Language",
+    "loading": "Loading languages.",
+    "error": "Languages could not be loaded.",
+    "en": "English",
+    "az": "Azerbaijani",
+    "ru": "Russian"
+  },
+  "notFound": {
+    "title": "This page is not available.",
+    "body": "The link does not match a page in this shell."
+  }
+}
