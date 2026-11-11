@@ -90,7 +90,7 @@ The http profile listens on `http://localhost:5048`. With an empty connection st
 Restore and build the whole solution:
 
 ```bash
-dotnet build Sendify.sln
+dotnet build Sendify.slnx
 ```
 
 ## Web
@@ -108,7 +108,7 @@ The shell detects the browser language and falls back to English. The language c
 ## Tests and CI
 
 ```bash
-dotnet test Sendify.sln
+dotnet test Sendify.slnx
 ```
 
 Pull requests run `.github/workflows/pr.yml`: backend build and `dotnet format`, plus the web lint and build. They do not run unit tests, Reqnroll, or Playwright. Feature files go in `tests/Sendify.Application.Tests/Features/` in the next phase. Playwright runs on `main` once those scenarios exist.

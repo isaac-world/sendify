@@ -24,7 +24,7 @@ flowchart TD
 
 `.github/workflows/pr.yml` is the Phase 0 pull request workflow:
 
-- Backend: `dotnet build` and `dotnet format --verify-no-changes`
+- Backend: `dotnet build Sendify.slnx` and `dotnet format Sendify.slnx --verify-no-changes`
 - Web: oxlint, a check that `az` and `ru` contain every English translation key, and `tsc` plus the Vite build
 
 Unit tests, integration tests, Reqnroll scenarios, and Playwright are not executed on pull requests yet. Reqnroll is referenced so later feature files have a runner. Playwright is reserved for the `main` pipeline.

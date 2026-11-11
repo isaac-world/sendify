@@ -23,13 +23,13 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore
-        run: dotnet restore Sendify.sln
+        run: dotnet restore Sendify.slnx
 
       - name: Build
-        run: dotnet build Sendify.sln --configuration Release --no-restore
+        run: dotnet build Sendify.slnx --configuration Release --no-restore
 
       - name: Lint
-        run: dotnet format Sendify.sln --verify-no-changes --no-restore
+        run: dotnet format Sendify.slnx --verify-no-changes --no-restore
 
   web:
     name: web lint and build
