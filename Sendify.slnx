@@ -16,5 +16,6 @@
     <Project Path="tests/Sendify.Api.Tests/Sendify.Api.Tests.csproj" />
     <Project Path="tests/Sendify.Application.Tests/Sendify.Application.Tests.csproj" />
     <Project Path="tests/Sendify.Domain.Tests/Sendify.Domain.Tests.csproj" />
+    <Project Path="tests/Sendify.Infrastructure.Tests/Sendify.Infrastructure.Tests.csproj" />
   </Folder>
 </Solution>

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Prepare a Dev Container: local env, Compose PostgreSQL on the host engine,
-# solution restore, and the web app install. Missing EF Core migrations are
-# skipped so this still succeeds before the schema exists.
+# solution restore, the web app install, and `dotnet ef database update` when
+# a migration exists and PostgreSQL is reachable.
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)

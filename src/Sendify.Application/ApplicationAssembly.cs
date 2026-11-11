@@ -1,7 +1,7 @@
 namespace Sendify.Application;
 
 /// <summary>
-/// Marks the application assembly. Use-case handlers are added in a later phase.
+/// Marks the application assembly.
 /// </summary>
 public static class ApplicationAssembly
 {

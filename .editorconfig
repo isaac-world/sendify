@@ -404,3 +404,10 @@ indent_size = 2
 [*.md]
 trim_trailing_whitespace = false
 
+
+# Reqnroll and local tool output
+[*.feature]
+indent_size = 2
+
+[*.resx]
+indent_size = 2

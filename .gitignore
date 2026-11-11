@@ -488,3 +488,8 @@ dist/
 test-results/
 playwright-report/
 blob-report/
+
+# Local tool and test output
+TestResults/
+.dotnet/
+.tools/
