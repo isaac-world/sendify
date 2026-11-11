@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="phone.invalid" xml:space="preserve"><value>Telefon nömrəsi düzgün deyil.</value></data>
+  <data name="phone.required" xml:space="preserve"><value>Telefon nömrəsi tələb olunur.</value></data>
+  <data name="user.display_name_invalid" xml:space="preserve"><value>Göstərilən ad düzgün deyil.</value></data>
+  <data name="user.phone_already_registered" xml:space="preserve"><value>Bu telefon nömrəsi artıq qeydiyyatdan keçib.</value></data>
+  <data name="user.required" xml:space="preserve"><value>İstifadəçi tələb olunur.</value></data>
+  <data name="otp.expired" xml:space="preserve"><value>Kodun müddəti bitib.</value></data>
+  <data name="otp.incorrect" xml:space="preserve"><value>Kod yanlışdır.</value></data>
+  <data name="otp.locked" xml:space="preserve"><value>Cəhd sayı bitib. Yeni kod istəyin.</value></data>
+  <data name="otp.not_found" xml:space="preserve"><value>Bu telefon nömrəsi üçün aktiv kod tapılmadı.</value></data>
+  <data name="otp.rate_limited" xml:space="preserve"><value>Həddindən çox kod istənildi. Bir az sonra yenidən cəhd edin.</value></data>
+  <data name="otp.already_used" xml:space="preserve"><value>Bu kod artıq istifadə olunub.</value></data>
+  <data name="otp.code_invalid" xml:space="preserve"><value>Kodun formatı düzgün deyil.</value></data>
+  <data name="trip.from_city_required" xml:space="preserve"><value>Gediş şəhəri tələb olunur.</value></data>
+  <data name="trip.to_city_required" xml:space="preserve"><value>Təyinat şəhəri tələb olunur.</value></data>
+  <data name="trip.from_country_required" xml:space="preserve"><value>Gediş ölkəsi tələb olunur.</value></data>
+  <data name="trip.to_country_required" xml:space="preserve"><value>Təyinat ölkəsi tələb olunur.</value></data>
+  <data name="trip.country_invalid" xml:space="preserve"><value>Ölkə 2 hərfli ISO kodu olmalıdır.</value></data>
+  <data name="trip.travel_date_required" xml:space="preserve"><value>Səfər tarixi tələb olunur.</value></data>
+  <data name="trip.travel_date_in_past" xml:space="preserve"><value>Səfər tarixi keçmişdə ola bilməz.</value></data>
+  <data name="trip.parcel_types_required" xml:space="preserve"><value>Ən azı bir bağlama növü tələb olunur.</value></data>
+  <data name="trip.parcel_type_invalid" xml:space="preserve"><value>Bağlama növü məlum deyil.</value></data>
+  <data name="trip.weight_required" xml:space="preserve"><value>Maksimum çəki tələb olunur.</value></data>
+  <data name="trip.weight_invalid" xml:space="preserve"><value>Maksimum çəki sıfırdan böyük olmalıdır.</value></data>
+  <data name="trip.price_required" xml:space="preserve"><value>Qiymət razılaşma deyilsə, o tələb olunur.</value></data>
+  <data name="trip.price_invalid" xml:space="preserve"><value>Qiymət məbləği düzgün deyil.</value></data>
+  <data name="trip.currency_unsupported" xml:space="preserve"><value>Valyuta AZN, USD, EUR və ya RUB olmalıdır.</value></data>
+  <data name="trip.contact_channels_required" xml:space="preserve"><value>Ən azı bir əlaqə kanalı tələb olunur.</value></data>
+  <data name="trip.contact_channel_invalid" xml:space="preserve"><value>Əlaqə kanalı məlum deyil.</value></data>
+  <data name="trip.email_required" xml:space="preserve"><value>Email kanalı üçün e-poçt ünvanı tələb olunur.</value></data>
+  <data name="trip.notes_too_long" xml:space="preserve"><value>Qeydlər çox uzundur.</value></data>
+  <data name="trip.traveler_required" xml:space="preserve"><value>Səyahətçi tələb olunur.</value></data>
+  <data name="trip.traveler_not_found" xml:space="preserve"><value>Səyahətçi tapılmadı.</value></data>
+  <data name="trip.not_found" xml:space="preserve"><value>Səfər tapılmadı.</value></data>
+  <data name="trip.not_owner" xml:space="preserve"><value>Səfəri yalnız onu yerləşdirən səyahətçi dəyişə bilər.</value></data>
+  <data name="trip.invalid_status_transition" xml:space="preserve"><value>Bu status dəyişikliyinə icazə verilmir.</value></data>
+  <data name="trip.status_change_invalid" xml:space="preserve"><value>Status dəyişikliyi məlum deyil.</value></data>
+  <data name="send_request.from_city_required" xml:space="preserve"><value>Çıxış şəhəri tələb olunur.</value></data>
+  <data name="send_request.to_city_required" xml:space="preserve"><value>Təyinat şəhəri tələb olunur.</value></data>
+  <data name="send_request.from_country_required" xml:space="preserve"><value>Çıxış ölkəsi tələb olunur.</value></data>
+  <data name="send_request.to_country_required" xml:space="preserve"><value>Təyinat ölkəsi tələb olunur.</value></data>
+  <data name="send_request.country_invalid" xml:space="preserve"><value>Ölkə 2 hərfli ISO kodu olmalıdır.</value></data>
+  <data name="send_request.deadline_required" xml:space="preserve"><value>Son tarix tələb olunur.</value></data>
+  <data name="send_request.deadline_in_past" xml:space="preserve"><value>Son tarix keçmişdə ola bilməz.</value></data>
+  <data name="send_request.parcel_type_required" xml:space="preserve"><value>Bağlama növü tələb olunur.</value></data>
+  <data name="send_request.parcel_type_invalid" xml:space="preserve"><value>Bağlama növü məlum deyil.</value></data>
+  <data name="send_request.weight_required" xml:space="preserve"><value>Bağlama çəkisi tələb olunur.</value></data>
+  <data name="send_request.weight_invalid" xml:space="preserve"><value>Bağlama çəkisi sıfırdan böyük olmalıdır.</value></data>
+  <data name="send_request.dimensions_invalid" xml:space="preserve"><value>Bağlama ölçüləri sıfırdan böyük olmalıdır.</value></data>
+  <data name="send_request.notes_too_long" xml:space="preserve"><value>Qeydlər çox uzundur.</value></data>
+  <data name="send_request.sender_required" xml:space="preserve"><value>Göndərən tələb olunur.</value></data>
+  <data name="send_request.sender_not_found" xml:space="preserve"><value>Göndərən tapılmadı.</value></data>
+  <data name="send_request.not_found" xml:space="preserve"><value>Göndərmə sorğusu tapılmadı.</value></data>
+  <data name="send_request.invalid_status_transition" xml:space="preserve"><value>Bu status dəyişikliyinə icazə verilmir.</value></data>
+  <data name="send_request.not_open" xml:space="preserve"><value>Göndərmə sorğusu açıq deyil.</value></data>
+  <data name="contact.channel_invalid" xml:space="preserve"><value>Əlaqə kanalı məlum deyil.</value></data>
+  <data name="contact.channel_not_offered" xml:space="preserve"><value>Səyahətçi bu əlaqə kanalını təklif etmir.</value></data>
+  <data name="contact.forbidden" xml:space="preserve"><value>Bu səfərlə həmin göndərmə sorğusu üçün əlaqə yaratmaq olmaz.</value></data>
+  <data name="contact.trip_unavailable" xml:space="preserve"><value>Bu səfər əlaqə qəbul etmir.</value></data>
+  <data name="contact.email_missing" xml:space="preserve"><value>Səyahətçinin bu kanal üçün e-poçt ünvanı yoxdur.</value></data>
+  <data name="contact.sender_required" xml:space="preserve"><value>Göndərən tələb olunur.</value></data>
+  <data name="contact.traveler_required" xml:space="preserve"><value>Səyahətçi tələb olunur.</value></data>
+  <data name="contact.trip_required" xml:space="preserve"><value>Səfər tələb olunur.</value></data>
+  <data name="contact.send_request_required" xml:space="preserve"><value>Göndərmə sorğusu tələb olunur.</value></data>
+  <data name="city.required" xml:space="preserve"><value>Şəhər tələb olunur.</value></data>
+  <data name="city.too_long" xml:space="preserve"><value>Şəhər adı çox uzundur.</value></data>
+  <data name="city.alias_identical" xml:space="preserve"><value>Ləqəb və əsas şəhər eynidir.</value></data>
+  <data name="city.alias_conflict" xml:space="preserve"><value>Bu ləqəb artıq başqa şəhərə bağlıdır.</value></data>
+  <data name="email.invalid" xml:space="preserve"><value>E-poçt ünvanı düzgün deyil.</value></data>
+  <data name="refresh_token.required" xml:space="preserve"><value>Yeniləmə tokeni tələb olunur.</value></data>
+  <data name="refresh_token.already_revoked" xml:space="preserve"><value>Yeniləmə tokeni artıq ləğv edilib.</value></data>
+</root>

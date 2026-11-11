@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="phone.invalid" xml:space="preserve"><value>Номер телефона недействителен.</value></data>
+  <data name="phone.required" xml:space="preserve"><value>Номер телефона обязателен.</value></data>
+  <data name="user.display_name_invalid" xml:space="preserve"><value>Отображаемое имя недействительно.</value></data>
+  <data name="user.phone_already_registered" xml:space="preserve"><value>Этот номер телефона уже зарегистрирован.</value></data>
+  <data name="user.required" xml:space="preserve"><value>Пользователь обязателен.</value></data>
+  <data name="otp.expired" xml:space="preserve"><value>Срок действия кода истёк.</value></data>
+  <data name="otp.incorrect" xml:space="preserve"><value>Код неверный.</value></data>
+  <data name="otp.locked" xml:space="preserve"><value>Слишком много попыток. Запросите новый код.</value></data>
+  <data name="otp.not_found" xml:space="preserve"><value>Для этого номера телефона нет активного кода.</value></data>
+  <data name="otp.rate_limited" xml:space="preserve"><value>Запрошено слишком много кодов. Повторите попытку позже.</value></data>
+  <data name="otp.already_used" xml:space="preserve"><value>Этот код уже использован.</value></data>
+  <data name="otp.code_invalid" xml:space="preserve"><value>Формат кода недействителен.</value></data>
+  <data name="trip.from_city_required" xml:space="preserve"><value>Город отправления обязателен.</value></data>
+  <data name="trip.to_city_required" xml:space="preserve"><value>Город назначения обязателен.</value></data>
+  <data name="trip.from_country_required" xml:space="preserve"><value>Страна отправления обязательна.</value></data>
+  <data name="trip.to_country_required" xml:space="preserve"><value>Страна назначения обязательна.</value></data>
+  <data name="trip.country_invalid" xml:space="preserve"><value>Страна должна быть 2-буквенным кодом ISO.</value></data>
+  <data name="trip.travel_date_required" xml:space="preserve"><value>Дата поездки обязательна.</value></data>
+  <data name="trip.travel_date_in_past" xml:space="preserve"><value>Дата поездки не может быть в прошлом.</value></data>
+  <data name="trip.parcel_types_required" xml:space="preserve"><value>Нужен хотя бы один тип посылки.</value></data>
+  <data name="trip.parcel_type_invalid" xml:space="preserve"><value>Тип посылки неизвестен.</value></data>
+  <data name="trip.weight_required" xml:space="preserve"><value>Максимальный вес обязателен.</value></data>
+  <data name="trip.weight_invalid" xml:space="preserve"><value>Максимальный вес должен быть больше нуля.</value></data>
+  <data name="trip.price_required" xml:space="preserve"><value>Цена обязательна, если она не договорная.</value></data>
+  <data name="trip.price_invalid" xml:space="preserve"><value>Сумма цены недействительна.</value></data>
+  <data name="trip.currency_unsupported" xml:space="preserve"><value>Валюта должна быть AZN, USD, EUR или RUB.</value></data>
+  <data name="trip.contact_channels_required" xml:space="preserve"><value>Нужен хотя бы один канал связи.</value></data>
+  <data name="trip.contact_channel_invalid" xml:space="preserve"><value>Канал связи неизвестен.</value></data>
+  <data name="trip.email_required" xml:space="preserve"><value>Для канала Email нужен адрес электронной почты.</value></data>
+  <data name="trip.notes_too_long" xml:space="preserve"><value>Примечание слишком длинное.</value></data>
+  <data name="trip.traveler_required" xml:space="preserve"><value>Путешественник обязателен.</value></data>
+  <data name="trip.traveler_not_found" xml:space="preserve"><value>Путешественник не найден.</value></data>
+  <data name="trip.not_found" xml:space="preserve"><value>Поездка не найдена.</value></data>
+  <data name="trip.not_owner" xml:space="preserve"><value>Изменить поездку может только путешественник, который её опубликовал.</value></data>
+  <data name="trip.invalid_status_transition" xml:space="preserve"><value>Такое изменение статуса недопустимо.</value></data>
+  <data name="trip.status_change_invalid" xml:space="preserve"><value>Изменение статуса неизвестно.</value></data>
+  <data name="send_request.from_city_required" xml:space="preserve"><value>Город отправления обязателен.</value></data>
+  <data name="send_request.to_city_required" xml:space="preserve"><value>Город назначения обязателен.</value></data>
+  <data name="send_request.from_country_required" xml:space="preserve"><value>Страна отправления обязательна.</value></data>
+  <data name="send_request.to_country_required" xml:space="preserve"><value>Страна назначения обязательна.</value></data>
+  <data name="send_request.country_invalid" xml:space="preserve"><value>Страна должна быть 2-буквенным кодом ISO.</value></data>
+  <data name="send_request.deadline_required" xml:space="preserve"><value>Крайний срок обязателен.</value></data>
+  <data name="send_request.deadline_in_past" xml:space="preserve"><value>Крайний срок не может быть в прошлом.</value></data>
+  <data name="send_request.parcel_type_required" xml:space="preserve"><value>Тип посылки обязателен.</value></data>
+  <data name="send_request.parcel_type_invalid" xml:space="preserve"><value>Тип посылки неизвестен.</value></data>
+  <data name="send_request.weight_required" xml:space="preserve"><value>Вес посылки обязателен.</value></data>
+  <data name="send_request.weight_invalid" xml:space="preserve"><value>Вес посылки должен быть больше нуля.</value></data>
+  <data name="send_request.dimensions_invalid" xml:space="preserve"><value>Размеры посылки должны быть больше нуля.</value></data>
+  <data name="send_request.notes_too_long" xml:space="preserve"><value>Примечание слишком длинное.</value></data>
+  <data name="send_request.sender_required" xml:space="preserve"><value>Отправитель обязателен.</value></data>
+  <data name="send_request.sender_not_found" xml:space="preserve"><value>Отправитель не найден.</value></data>
+  <data name="send_request.not_found" xml:space="preserve"><value>Заявка на отправку не найдена.</value></data>
+  <data name="send_request.invalid_status_transition" xml:space="preserve"><value>Такое изменение статуса недопустимо.</value></data>
+  <data name="send_request.not_open" xml:space="preserve"><value>Заявка на отправку не открыта.</value></data>
+  <data name="contact.channel_invalid" xml:space="preserve"><value>Канал связи неизвестен.</value></data>
+  <data name="contact.channel_not_offered" xml:space="preserve"><value>Путешественник не предлагает этот канал связи.</value></data>
+  <data name="contact.forbidden" xml:space="preserve"><value>Нельзя связаться по этой поездке с этой заявкой.</value></data>
+  <data name="contact.trip_unavailable" xml:space="preserve"><value>Эта поездка не принимает обращения.</value></data>
+  <data name="contact.email_missing" xml:space="preserve"><value>У путешественника нет адреса электронной почты для этого канала.</value></data>
+  <data name="contact.sender_required" xml:space="preserve"><value>Отправитель обязателен.</value></data>
+  <data name="contact.traveler_required" xml:space="preserve"><value>Путешественник обязателен.</value></data>
+  <data name="contact.trip_required" xml:space="preserve"><value>Поездка обязательна.</value></data>
+  <data name="contact.send_request_required" xml:space="preserve"><value>Заявка на отправку обязательна.</value></data>
+  <data name="city.required" xml:space="preserve"><value>Город обязателен.</value></data>
+  <data name="city.too_long" xml:space="preserve"><value>Название города слишком длинное.</value></data>
+  <data name="city.alias_identical" xml:space="preserve"><value>Псевдоним и канонический город совпадают.</value></data>
+  <data name="city.alias_conflict" xml:space="preserve"><value>Этот псевдоним уже сопоставлен с другим городом.</value></data>
+  <data name="email.invalid" xml:space="preserve"><value>Адрес электронной почты недействителен.</value></data>
+  <data name="refresh_token.required" xml:space="preserve"><value>Токен обновления обязателен.</value></data>
+  <data name="refresh_token.already_revoked" xml:space="preserve"><value>Токен обновления уже отозван.</value></data>
+</root>
