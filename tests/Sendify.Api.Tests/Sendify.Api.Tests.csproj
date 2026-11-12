@@ -15,9 +15,11 @@
     <!-- 7.x remains Apache-2.0. FluentAssertions 8+ requires a paid license for commercial use. -->
     <PackageReference Include="FluentAssertions" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="NSubstitute" />
     <PackageReference Include="xunit" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
     <PackageReference Include="xunit.runner.visualstudio">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -30,6 +32,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Sendify.Api\Sendify.Api.csproj" />
+    <ProjectReference Include="..\..\src\Sendify.Application\Sendify.Application.csproj" />
+    <ProjectReference Include="..\..\src\Sendify.Domain\Sendify.Domain.csproj" />
   </ItemGroup>
 
 </Project>

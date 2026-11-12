@@ -108,7 +108,7 @@ public sealed class InitiateContactHandler
             return ApplicationErrors.Fail<ContactSession>(ErrorCodes.TripTravelerNotFound, _text);
         }
 
-        var link = ContactLinks.Build(channel, traveler.PhoneNumber, traveler.Email);
+        var link = ContactChannelDeeplinkService.Build(channel, traveler.PhoneNumber, traveler.Email);
         if (link.IsFailure)
         {
             return ApplicationErrors.FromDomain<ContactSession>(Result<ContactSession>.Fail(link.Errors), _text);

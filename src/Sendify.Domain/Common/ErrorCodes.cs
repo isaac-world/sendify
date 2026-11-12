@@ -72,6 +72,15 @@ public static class ErrorCodes
     public const string EmailInvalid = "email.invalid";
     public const string RefreshTokenRequired = "refresh_token.required";
     public const string RefreshTokenAlreadyRevoked = "refresh_token.already_revoked";
+    public const string RefreshTokenInvalid = "refresh_token.invalid";
+    public const string RefreshTokenExpired = "refresh_token.expired";
+    public const string RefreshTokenReused = "refresh_token.reused";
+    public const string SendRequestNotOwner = "send_request.not_owner";
+    public const string OtpDeliveryUnavailable = "otp.delivery_unavailable";
+    public const string AuthRequired = "auth.required";
+    public const string RequestInvalid = "request.invalid";
+    public const string Unexpected = "unexpected.error";
+    public const string ApiNotConfigured = "api.not_configured";
 
     public static IReadOnlyList<string> Localized { get; } =
     [
@@ -145,5 +154,14 @@ public static class ErrorCodes
         EmailInvalid,
         RefreshTokenRequired,
         RefreshTokenAlreadyRevoked,
+        RefreshTokenInvalid,
+        RefreshTokenExpired,
+        RefreshTokenReused,
+        SendRequestNotOwner,
+        OtpDeliveryUnavailable,
+        AuthRequired,
+        RequestInvalid,
+        Unexpected,
+        ApiNotConfigured,
     ];
 }

@@ -1,5 +1,124 @@
 # API
 
-Product routes under `/api/v1/` are added in a later phase, with generated OpenAPI.
+The HTTP API is versioned under `/api/v1/`. JSON property names are camelCase. Errors use `application/problem+json`:
 
-The API project in this phase is a host. It registers the PostgreSQL context when `ConnectionStrings:Default` is set. It does not map product endpoints, so a request to `/` answers with 404.
+```json
+{
+  "type": "otp.incorrect",
+  "title": "The code is incorrect.",
+  "status": 401,
+  "errors": [{ "code": "otp.incorrect", "message": "The code is incorrect." }]
+}
+```
+
+Generated OpenAPI is `GET /openapi/v1.json`. Swagger UI is `GET /swagger`. Both are anonymous. In Development the API applies EF Core migrations on startup. Other environments do not. Apply the schema with `dotnet ef database update` before starting a non-Development host.
+
+The host returns 503 `api.not_configured` for `/api` when the connection string or any of `SENDIFY_PHONE_ENCRYPTION_KEY`, `SENDIFY_PHONE_LOOKUP_KEY`, and `SENDIFY_JWT_SIGNING_KEY` is missing. `/` stays 404. CORS allows the origins in `Cors:Origins` (`http://localhost:5173` and `http://localhost:4173` by default) with no credentials.
+
+Every route except the auth routes and the two public reads requires a bearer access token. The access token lasts 15 minutes (`iss` `sendify`, `aud` `sendify-web`, `sub` is the user id, `phone_last4` is the last 4 digits). The refresh token lasts 30 days. Only its SHA-256 hash is stored.
+
+Phone numbers in responses are the last 4 digits. The contact deeplink is the exception: WhatsApp, Telegram, SMS, and Call links contain the traveler's E.164 number, and an email link contains the traveler's email. That is what the native app needs to open. Trip and send-request JSON never include the full number or the email.
+
+Registration is for a new phone. A second send for a phone that already has an account returns 409 `user.phone_already_registered`. There is no separate login route. `POST /api/v1/auth/refresh` continues a session. Reusing a refresh token that was already rotated revokes the remaining tokens in that family.
+
+Status changes are last-write-wins. Two overlapping updates do not use a row version.
+
+## Development OTP
+
+`ASPNETCORE_ENVIRONMENT=Development` registers `DevelopmentOtpSender`. The API log line is:
+
+```text
+Development OTP for phone ending 4567 is 123456
+```
+
+The HTTP response never includes the code. Outside Development the sender is `UnconfiguredOtpSender`, which returns 503 `otp.delivery_unavailable` and does not log the code or the phone number. A real SMS provider plugs in through `IOtpSender`. See [ADR 0001](../architecture/adr-0001-otp-delivery.md). Open Question #2 stays open.
+
+## Auth
+
+| Method | Path | Auth | Success |
+| --- | --- | --- | --- |
+| POST | `/api/v1/auth/otp/send` | anonymous | 200 `{ "expiresAt": "..." }` |
+| POST | `/api/v1/auth/otp/verify` | anonymous | 200 token response |
+| POST | `/api/v1/auth/refresh` | anonymous | 200 token response |
+| POST | `/api/v1/auth/logout` | bearer | 204 |
+
+```bash
+curl -s -X POST http://localhost:5048/api/v1/auth/otp/send \
+  -H 'Content-Type: application/json' \
+  -d '{"phoneNumber":"+994501234567"}'
+
+curl -s -X POST http://localhost:5048/api/v1/auth/otp/verify \
+  -H 'Content-Type: application/json' \
+  -d '{"phoneNumber":"+994501234567","code":"123456"}'
+```
+
+The verify body is `accessToken`, `refreshToken`, `expiresAt`, `refreshTokenExpiresAt`, `userId`, and `phoneLast4`.
+
+Wrong, expired, reused, or unknown codes and refresh tokens are 401. The third wrong attempt, and a fourth send inside an hour, are 429. Logout of an already-revoked refresh token is 401 `refresh_token.invalid`. Presenting a rotated refresh token again is 401 `refresh_token.reused` and revokes the family.
+
+## Trips
+
+| Method | Path | Auth | Success |
+| --- | --- | --- | --- |
+| POST | `/api/v1/trips` | bearer | 201 and `Location` |
+| GET | `/api/v1/trips/{id}` | anonymous | 200 |
+| PUT | `/api/v1/trips/{id}/status` | bearer, owner | 200 |
+| GET | `/api/v1/trips/{id}/matches` | bearer, owner | 200 array |
+
+```bash
+curl -s -X POST http://localhost:5048/api/v1/trips \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "fromCity":"Bakı",
+    "fromCountry":"AZ",
+    "toCity":"Gəncə",
+    "toCountry":"AZ",
+    "travelDate":"2026-12-15",
+    "acceptedParcelTypes":["Documents"],
+    "maxWeightKg":5,
+    "priceAmount":20,
+    "priceCurrency":"AZN",
+    "priceNegotiable":false,
+    "contactChannels":["WhatsApp"],
+    "notes":null,
+    "email":null
+  }'
+```
+
+City names are stored trimmed, collapsed, and title-cased with `az-AZ`. Aliases such as Baku and Bakı are resolved when matching. They are not rewritten on write. `priceNegotiable: true` omits the amount and currency. An Email channel requires `email`.
+
+`PUT` body is `{ "status": "Active" }`, `"Occupied"`, or `"Cancelled"`. Those map to reactivate, deactivate, and cancel. An unknown status is 400. An illegal transition is 422. Another user's trip is 403. A cancelled trip is 404 on GET. An occupied trip remains readable and is excluded from match lists.
+
+## Send requests
+
+| Method | Path | Auth | Success |
+| --- | --- | --- | --- |
+| POST | `/api/v1/send-requests` | bearer | 201 and `Location` |
+| GET | `/api/v1/send-requests/{id}` | anonymous | 200 |
+| PUT | `/api/v1/send-requests/{id}/status` | bearer, owner | 200 |
+| GET | `/api/v1/send-requests/{id}/matches` | bearer, owner | 200 array |
+
+The status body must be `{ "status": "Closed" }`. Any other value is 422. Closing twice is 422. Another user's request is 403. A closed request is 404 on GET. A matched request stays readable.
+
+## Matches
+
+Both match routes use the seven conditions in `AGENTS.md` §4.4 and skip trips whose `expires_at` is in the past. Send-request matches are ordered by travel date, then id. Trip matches are ordered by deadline, then id. A route, date, type, or weight mismatch returns an empty array. A missing resource is 404. A caller who does not own the resource is 403.
+
+## Contact
+
+`POST /api/v1/contact-events` requires the bearer token of the sender who owns the send request. The body is `{ "tripId", "sendRequestId", "channel" }`. Success is 201:
+
+```json
+{ "id": "...", "channel": "WhatsApp", "deeplink": "https://wa.me/994501234567" }
+```
+
+| Channel | Deeplink |
+| --- | --- |
+| WhatsApp | `https://wa.me/{digits}` |
+| Telegram | `https://t.me/+{digits}` |
+| Sms | `sms:+E164` |
+| Call | `tel:+E164` |
+| Email | `mailto:{address}` |
+
+`{digits}` is the E.164 value without the leading `+`. Telegram uses that phone link. The traveler profile has no username. A pair that does not match is 403. An occupied, cancelled, or expired trip is 422. An unknown channel is 400.

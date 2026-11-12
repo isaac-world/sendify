@@ -22,11 +22,12 @@ flowchart TD
 
 ## What runs today
 
-`.github/workflows/pr.yml` is the Phase 0 pull request workflow:
+`.github/workflows/pr.yml` runs on pull requests to `main`:
 
-- Backend: `dotnet build Sendify.slnx` and `dotnet format Sendify.slnx --verify-no-changes`
-- Web: oxlint, a check that `az` and `ru` contain every English translation key, and `tsc` plus the Vite build
+- `backend build and lint`: `dotnet build Sendify.slnx` and `dotnet format Sendify.slnx --verify-no-changes`
+- `backend tests`: `dotnet test Sendify.slnx`, which runs the xUnit and Reqnroll suites and the API integration tests against PostgreSQL in Testcontainers
+- `web lint and build`: oxlint, a check that `az` and `ru` contain every English translation key, and `tsc` plus the Vite build
 
-Unit tests, integration tests, Reqnroll scenarios, and Playwright are not executed on pull requests yet. Reqnroll is referenced so later feature files have a runner. Playwright is reserved for the `main` pipeline.
+The two job names `backend build and lint` and `web lint and build` stay as they are. Branch protection on `main` requires those names. Playwright stays on the `main` pipeline.
 
 Requiring this workflow to pass before merge is a branch protection rule on `main`. That rule is a GitHub repository setting. It is not changed by the workflow file.

@@ -26,9 +26,13 @@ Use the hostname `postgres`, not `localhost`. pgAdmin is on the Compose network.
 
 ## API and bot processes
 
-`dotnet run --project src/Sendify.Api --launch-profile http` listens on `http://localhost:5048`. `dotnet run --project src/Sendify.Bot` stays running until you stop it. Neither process has product behaviour yet.
+`dotnet run --project src/Sendify.Api --launch-profile http` listens on `http://localhost:5048`. `dotnet run --project src/Sendify.Bot` stays running until you stop it. The bot process still has no Telegram features.
 
-When `ConnectionStrings__Default` is empty, the host starts without opening PostgreSQL. Compose fills that variable for the containers with the host name `postgres`.
+Export `ConnectionStrings__Default` and the three base64 keys from `.env` before the API stores a phone or signs a token. In Development the API applies migrations on startup and logs each OTP as `Development OTP for phone ending {Last4} is {Code}`. Copy that code into `POST /api/v1/auth/otp/verify`. The HTTP response does not contain the code. Outside Development, OTP send returns 503 until an `IOtpSender` implementation is registered.
+
+OpenAPI is `http://localhost:5048/openapi/v1.json`. Swagger UI is `http://localhost:5048/swagger`. The route list and curl examples are in [docs/api/README.md](../api/README.md).
+
+When the connection string or any key is empty, the host starts without opening PostgreSQL. Requests under `/api` then return 503 `api.not_configured`. Compose passes the connection string and the three keys into the API and bot containers. The database host name inside Compose is `postgres`.
 
 ## Web shell
 

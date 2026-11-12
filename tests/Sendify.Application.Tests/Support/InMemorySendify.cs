@@ -130,6 +130,15 @@ public sealed class InMemoryTripRepository(InMemoryDatabase database) : ITripRep
         cancellationToken.ThrowIfCancellationRequested();
         return Task.FromResult(database.Trips.SingleOrDefault(trip => trip.Id == id));
     }
+
+    public Task<IReadOnlyList<Trip>> ListMatchCandidatesAsync(DateTimeOffset utcNow, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        IReadOnlyList<Trip> trips = database.Trips
+            .Where(trip => trip.Status.IsActive && trip.ExpiresAtUtc > utcNow)
+            .ToArray();
+        return Task.FromResult(trips);
+    }
 }
 
 public sealed class InMemorySendRequestRepository(InMemoryDatabase database) : ISendRequestRepository
@@ -145,6 +154,13 @@ public sealed class InMemorySendRequestRepository(InMemoryDatabase database) : I
     {
         cancellationToken.ThrowIfCancellationRequested();
         return Task.FromResult(database.SendRequests.SingleOrDefault(request => request.Id == id));
+    }
+
+    public Task<IReadOnlyList<SendRequest>> ListMatchCandidatesAsync(CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        IReadOnlyList<SendRequest> requests = database.SendRequests.Where(request => request.Status.IsOpen).ToArray();
+        return Task.FromResult(requests);
     }
 }
 
@@ -181,6 +197,19 @@ public sealed class InMemoryRefreshTokenRepository(InMemoryDatabase database) : 
         cancellationToken.ThrowIfCancellationRequested();
         database.RefreshTokens.Add(refreshToken);
         return Task.CompletedTask;
+    }
+
+    public Task<RefreshToken?> FindByHashAsync(string tokenHash, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(database.RefreshTokens.SingleOrDefault(token => token.TokenHash == tokenHash));
+    }
+
+    public Task<IReadOnlyList<RefreshToken>> ListForUserAsync(Guid userId, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        IReadOnlyList<RefreshToken> tokens = database.RefreshTokens.Where(token => token.UserId == userId).ToArray();
+        return Task.FromResult(tokens);
     }
 }
 

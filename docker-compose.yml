@@ -28,6 +28,9 @@ services:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_URLS: http://+:8080
       ConnectionStrings__Default: Host=postgres;Port=5432;Database=${POSTGRES_DB:-sendify};Username=${POSTGRES_USER:-sendify};Password=${POSTGRES_PASSWORD}
+      SENDIFY_PHONE_ENCRYPTION_KEY: ${SENDIFY_PHONE_ENCRYPTION_KEY}
+      SENDIFY_PHONE_LOOKUP_KEY: ${SENDIFY_PHONE_LOOKUP_KEY}
+      SENDIFY_JWT_SIGNING_KEY: ${SENDIFY_JWT_SIGNING_KEY}
     ports:
       - "${API_PORT:-8080}:8080"
     depends_on:
@@ -42,6 +45,9 @@ services:
     environment:
       DOTNET_ENVIRONMENT: ${DOTNET_ENVIRONMENT:-Development}
       ConnectionStrings__Default: Host=postgres;Port=5432;Database=${POSTGRES_DB:-sendify};Username=${POSTGRES_USER:-sendify};Password=${POSTGRES_PASSWORD}
+      SENDIFY_PHONE_ENCRYPTION_KEY: ${SENDIFY_PHONE_ENCRYPTION_KEY}
+      SENDIFY_PHONE_LOOKUP_KEY: ${SENDIFY_PHONE_LOOKUP_KEY}
+      SENDIFY_JWT_SIGNING_KEY: ${SENDIFY_JWT_SIGNING_KEY}
     depends_on:
       postgres:
         condition: service_healthy

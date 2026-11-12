@@ -29,6 +29,11 @@ public interface ITripRepository
     Task AddAsync(Trip trip, CancellationToken cancellationToken);
 
     Task<Trip?> GetByIdAsync(Guid id, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Active trips whose stored expiry is still after <paramref name="utcNow"/>.
+    /// </summary>
+    Task<IReadOnlyList<Trip>> ListMatchCandidatesAsync(DateTimeOffset utcNow, CancellationToken cancellationToken);
 }
 
 public interface ISendRequestRepository
@@ -36,6 +41,8 @@ public interface ISendRequestRepository
     Task AddAsync(SendRequest sendRequest, CancellationToken cancellationToken);
 
     Task<SendRequest?> GetByIdAsync(Guid id, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<SendRequest>> ListMatchCandidatesAsync(CancellationToken cancellationToken);
 }
 
 public interface IContactEventRepository
@@ -53,6 +60,10 @@ public interface ICityAliasRepository
 public interface IRefreshTokenRepository
 {
     Task AddAsync(RefreshToken refreshToken, CancellationToken cancellationToken);
+
+    Task<RefreshToken?> FindByHashAsync(string tokenHash, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<RefreshToken>> ListForUserAsync(Guid userId, CancellationToken cancellationToken);
 }
 
 public interface IUnitOfWork
