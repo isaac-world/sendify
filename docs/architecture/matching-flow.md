@@ -9,9 +9,9 @@ Before the city comparisons, both sides are normalised and resolved:
 3. Apply title case with the `az-AZ` culture, so `bakı` becomes `Bakı`.
 4. Replace an alias with its canonical city from `CITY_ALIAS`.
 
-The comparison then uses those canonical names. The diacritic-stripped search key is not one of the seven conditions.
+The comparison then uses the resolved names. A name that is not an alias stays as its normalised text. The diacritic-stripped search key is not one of the seven conditions.
 
-`Occupied` fails condition 6. A trip that is past 24 hours after its travel date is no longer `Active`, so it fails condition 6 as well.
+`Occupied` and `Cancelled` fail condition 6. A trip past `expires_at` can still be `Active`. `expires_at` is 24 hours after the travel date ends in `Asia/Baku`, stored in UTC. The clock does not change the stored status. Match listings and contact reject that trip in addition to the seven conditions.
 
 ```mermaid
 flowchart TD

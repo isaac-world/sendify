@@ -4,6 +4,8 @@ Sendify matches people who need to send a parcel with travelers who are already 
 
 The repository has the Phase 0 foundation (solution, web shell, local PostgreSQL, architecture notes, and the pull-request build), the Phase 1 domain model, use cases, and initial schema, and the Phase 2 `/api/v1` routes.
 
+New developers: start with the [onboarding guide](docs/guides/onboarding.md). It explains the Windows, Ubuntu on WSL, Docker Engine, and Dev Container setup, which terminal runs each command, how tests use PostgreSQL, and the errors that show up on a first clone.
+
 ## Prerequisites
 
 Two setups. Pick the one you are using.
@@ -212,7 +214,7 @@ The shell detects the browser language and falls back to English. The language c
 dotnet test Sendify.slnx
 ```
 
-Pull requests run `.github/workflows/pr.yml`. The jobs named `backend build and lint` and `web lint and build` are unchanged. A third job, `backend tests`, runs `dotnet test Sendify.slnx`. That command includes the xUnit and Reqnroll suites and the API tests, which start PostgreSQL with Testcontainers (`postgres:16.15-alpine`). Docker must be running for those API tests. Playwright stays on `main`.
+Pull requests to `main` run `.github/workflows/pr.yml`. The jobs are `backend build and lint`, `backend tests`, and `web lint and build`. `backend tests` runs `dotnet test Sendify.slnx`. That command includes the xUnit and Reqnroll suites and the API tests, which start PostgreSQL with Testcontainers (`postgres:16.15-alpine`). Docker must be running for those API tests. Branch protection on `main` requires `backend build and lint` and `web lint and build`. No Playwright project is in the tree, and no workflow runs on a push to `main`.
 
 ## Phase 1 behaviour
 
@@ -231,6 +233,7 @@ Pull requests run `.github/workflows/pr.yml`. The jobs named `backend build and 
 
 ## Documentation
 
+- [Onboarding](docs/guides/onboarding.md)
 - [Architecture index](docs/architecture/README.md)
 - [Local development notes](docs/guides/local-development.md)
 - [API note](docs/api/README.md)

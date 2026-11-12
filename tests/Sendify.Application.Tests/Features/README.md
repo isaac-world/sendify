@@ -1,5 +1,13 @@
 # Reqnroll features
 
-Reqnroll is referenced by this test project and reads `reqnroll.json`.
+Reqnroll (`Reqnroll.xUnit`) reads `reqnroll.json`. `dotnet test` runs these scenarios with the other xUnit tests. They are not a separate CI job.
 
-Business `.feature` files belong here and are written in Phase 1, before the use cases they describe. This phase does not add scenarios.
+Feature files in this folder:
+
+- `Auth/UserRegistration.feature`
+- `Contact/SenderInitiatesContact.feature`
+- `Matching/CityAliasResolution.feature`
+- `Matching/TripMatching.feature`
+- `SendRequests/SendRequestPosting.feature`
+- `Trips/TripPosting.feature`
+- `Trips/TripStatusTransitions.feature`

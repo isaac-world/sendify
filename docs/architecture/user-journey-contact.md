@@ -14,7 +14,7 @@ sequenceDiagram
 
     Sender->>Web: Open the sender dashboard
     Web->>API: Request matches for the open send request
-    API->>DB: Load trips that satisfy all seven matching rules
+    API->>DB: Load trips that satisfy all seven matching rules and are not past expires_at
     DB-->>API: Matching trips
     API-->>Web: Trip cards
     Web-->>Sender: Show the matching trips
@@ -35,10 +35,12 @@ sequenceDiagram
 
 | Channel | Deeplink |
 | --- | --- |
-| SMS | `sms:` |
-| Call | `tel:` |
-| WhatsApp | `https://wa.me/...` |
-| Telegram | `https://t.me/...` |
-| Email | `mailto:` |
+| SMS | `sms:+E164` |
+| Call | `tel:+E164` |
+| WhatsApp | `https://wa.me/{digits}` |
+| Telegram | `https://t.me/+{digits}` |
+| Email | `mailto:{address}` |
+
+`{digits}` is the E.164 value without the leading `+`. Telegram uses the phone link. The profile has no username. These strings are built in `ContactLinks`.
 
 The traveler dashboard uses the same matching rules when it lists send requests. The contact action in this journey is started by the sender.
