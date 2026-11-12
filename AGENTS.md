@@ -420,14 +420,14 @@ Build in phase order. Do not skip a phase that the release you are shipping depe
 
 ### Phase 2 — API MVP (Weeks 3–4)
 
-- [ ] OTP registration endpoint (`POST /api/v1/auth/otp/send`, `/verify`)
-- [ ] Trip CRUD endpoints
-- [ ] SendRequest CRUD endpoints
-- [ ] Matches endpoint (`GET /api/v1/trips/{id}/matches`, `GET /api/v1/send-requests/{id}/matches`)
-- [ ] Contact event logging endpoint
-- [ ] Trip status toggle endpoint
-- [ ] Integration tests for all endpoints
-- [ ] OpenAPI / Swagger docs auto-generated
+- [x] OTP registration endpoint (`POST /api/v1/auth/otp/send`, `/verify`)
+- [x] Trip CRUD endpoints
+- [x] SendRequest CRUD endpoints
+- [x] Matches endpoint (`GET /api/v1/trips/{id}/matches`, `GET /api/v1/send-requests/{id}/matches`)
+- [x] Contact event logging endpoint
+- [x] Trip status toggle endpoint
+- [x] Integration tests for all endpoints
+- [x] OpenAPI / Swagger docs auto-generated
 
 ### Phase 3 — Web Frontend MVP (Weeks 5–6)
 

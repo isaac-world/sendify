@@ -2,7 +2,7 @@
 
 Sendify matches people who need to send a parcel with travelers who are already making the trip and have room to carry it. One account can act as a sender and as a traveler. The product does not take payment and does not move the parcel.
 
-The repository has the Phase 0 foundation (solution, web shell, local PostgreSQL, architecture notes, and the pull-request build) and the Phase 1 domain model, use cases, and initial schema.
+The repository has the Phase 0 foundation (solution, web shell, local PostgreSQL, architecture notes, and the pull-request build), the Phase 1 domain model, use cases, and initial schema, and the Phase 2 `/api/v1` routes.
 
 ## Prerequisites
 
@@ -19,11 +19,11 @@ The build uses ICU globalisation so Azerbaijani casing (`az-AZ`) is available. D
 | `src/Sendify.Domain` | Entities, value objects, and matching. |
 | `src/Sendify.Application` | Use cases. References Domain and Shared. |
 | `src/Sendify.Infrastructure` | EF Core, PostgreSQL, phone encryption, and the initial migration. |
-| `src/Sendify.Api` | ASP.NET Core host. No product routes yet. |
+| `src/Sendify.Api` | ASP.NET Core API. Routes live under `/api/v1/`. |
 | `src/Sendify.Bot` | Worker stub. No Telegram features yet. |
 | `src/Sendify.Shared` | Shared request and response contracts. |
 | `src/sendify-web` | React, TypeScript, Vite, Tailwind, React Router, Zustand, TanStack Query, and i18next. |
-| `tests/` | xUnit and Reqnroll. Feature files live in `tests/Sendify.Application.Tests/Features/`. |
+| `tests/` | xUnit, Reqnroll, and API integration tests. Feature files live in `tests/Sendify.Application.Tests/Features/`. |
 | `docs/architecture/` | C4 diagrams, ERD, matching flow, contact journey, and CI/CD. |
 
 Android (Kotlin and Jetpack Compose) and iOS (Swift and SwiftUI) come in a later phase. Their folders are not in this tree.
@@ -94,15 +94,15 @@ Open `http://localhost:5050`. Sign in with the email and password from `.env`. A
 
 ## API and bot
 
-The API and bot images are built from the Dockerfiles under `src/`. They start without product endpoints or Telegram behaviour.
+The API and bot images are built from the Dockerfiles under `src/`. The bot image still has no Telegram behaviour. Put the three base64 keys in `.env` before `docker compose` starts the API. Compose passes them through. In Development the API applies the schema on startup.
 
 ```bash
 docker compose up -d --build api bot
 ```
 
-The API container listens on `http://localhost:8080`. A request to `/` returns 404 until product routes exist.
+The API container listens on `http://localhost:8080`. OpenAPI is `http://localhost:8080/openapi/v1.json`. Swagger UI is `http://localhost:8080/swagger`. A request to `/` returns 404. Product routes are under `/api/v1/`. In Development the API log prints `Development OTP for phone ending {Last4} is {Code}`. That line is the only place the code appears. See [docs/api/README.md](docs/api/README.md).
 
-To run the projects on the host instead, export `ConnectionStrings__Default` from `.env` and then:
+To run the projects on the host instead, export `ConnectionStrings__Default` and the three keys from `.env` and then:
 
 ```bash
 dotnet run --project src/Sendify.Api --launch-profile http
@@ -135,15 +135,22 @@ The shell detects the browser language and falls back to English. The language c
 dotnet test Sendify.slnx
 ```
 
-Pull requests run `.github/workflows/pr.yml`: backend build and `dotnet format`, plus the web lint and build. That workflow does not run the unit tests. Reqnroll scenarios for registration, trips, send requests, matching, city aliases, and contact are in `tests/Sendify.Application.Tests/Features/`. Playwright runs on `main` once those web scenarios exist.
+Pull requests run `.github/workflows/pr.yml`. The jobs named `backend build and lint` and `web lint and build` are unchanged. A third job, `backend tests`, runs `dotnet test Sendify.slnx`. That command includes the xUnit and Reqnroll suites and the API tests, which start PostgreSQL with Testcontainers (`postgres:16.15-alpine`). Docker must be running for those API tests. Playwright stays on `main`.
 
 ## Phase 1 behaviour
 
 - Trip status values are `Active`, `Occupied`, and `Cancelled`. Invalid transitions throw `InvalidTripStatusTransitionException`. Use-case handlers translate that into `Result` / `AppResult`.
-- A trip expires 24 hours after the travel date ends in `Asia/Baku` (UTC+4, no daylight saving). The instant is stored on `trips.expires_at`. Matching still uses the seven conditions in `AGENTS.md` §4.4. Contact rejects an expired trip. A later job can hide expired trips from dashboards by reading `expires_at`.
+- A trip expires 24 hours after the travel date ends in `Asia/Baku` (UTC+4, no daylight saving). The instant is stored on `trips.expires_at` in UTC. Matching uses the seven conditions in `AGENTS.md` §4.4. Match listings and contact both reject a trip past `expires_at`.
 - City names are trimmed, collapsed, and title-cased with `az-AZ` on write. Matching resolves both sides through `city_aliases` (Bakı/Baku, Gəncə/Ganja, and the other seeded aliases). Unknown names compare as their normalised text. Search keys are stored for a later fuzzy fallback and are not used as the match key.
-- OTP codes expire after 5 minutes and lock after 3 wrong attempts. A phone can request at most 3 codes per hour. HTTP OTP routes are not in this phase.
-- Access tokens last 15 minutes. Refresh tokens last 30 days and are stored as a SHA-256 hash. There is no refresh HTTP endpoint yet.
+- OTP codes expire after 5 minutes and lock after 3 wrong attempts. A phone can request at most 3 codes per hour.
+- Access tokens last 15 minutes. Refresh tokens last 30 days and are stored as a SHA-256 hash.
+
+## Phase 2 behaviour
+
+- `POST /api/v1/auth/otp/send` and `/verify` register a new phone. `POST /api/v1/auth/refresh` rotates the refresh token. `POST /api/v1/auth/logout` revokes the presented token. Development logs the code with the last 4 digits only. Other environments return 503 until an `IOtpSender` is registered. See [ADR 0001](docs/architecture/adr-0001-otp-delivery.md).
+- Trips support create, public read, and owner status changes (`Active`, `Occupied`, `Cancelled`). Send requests support create, public read, and owner close. There is no list-all, field update, or delete route.
+- `GET /api/v1/send-requests/{id}/matches` and `GET /api/v1/trips/{id}/matches` are owner-only. They omit trips past `expires_at`.
+- `POST /api/v1/contact-events` returns a deeplink. WhatsApp, Telegram, SMS, and Call links include the traveler's number. Email links include the address. Other responses show the last 4 digits.
 
 ## Documentation
 
@@ -153,4 +160,4 @@ Pull requests run `.github/workflows/pr.yml`: backend build and `dotnet format`,
 
 ## Later phases
 
-The API routes, the web screens, and the Telegram bot follow this domain phase. Native Android and iOS apps come after the bot.
+The web screens and the Telegram bot follow this API. Native Android and iOS apps come after the bot.
