@@ -38,6 +38,21 @@ From `src/sendify-web`, `npm run dev` serves the shell. English, Azerbaijani, an
 
 Follow the [Open in a Dev Container](../../README.md#open-in-a-dev-container) checklist in the README. Clone into the Ubuntu home directory and open that folder from Ubuntu. The Docker host in these notes is Ubuntu, where Docker Engine runs, not Windows.
 
+Git over SSH inside the container uses the Ubuntu SSH agent. Before **Dev Containers: Reopen in Container**, load the key in an Ubuntu terminal and start Cursor from that same terminal. Replace `<Distro>` with the name from `wsl -l -v` (Samir's distro name is `Ubuntu`) and `<user>` with your Ubuntu username.
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+ssh-add -l
+cursor --folder-uri "vscode-remote://wsl+<Distro>/home/<user>/sendify"
+```
+
+`ssh-add -l` should list the key before Cursor starts. The Dev Containers extension forwards that agent. Inside the container, `ssh-add -l` should list the key and `ssh -T git@github.com` should greet you. `~/.ssh` containing only `known_hosts` is expected. The private key stays on Ubuntu.
+
+To keep the agent across reboots, on Ubuntu run `sudo apt install keychain` and add `eval "$(keychain --eval --quiet id_ed25519)"` to `~/.bashrc`.
+
+Do not bind-mount `~/.ssh`. A bind mount hardcodes a user path and exposes the private key inside the container. Never copy a private key into the container. If the agent is not forwarded, run git commands from the Ubuntu terminal in the same folder.
+
 The recommended path is `.devcontainer/post-create.sh` after **Dev Containers: Reopen in Container**. That script creates `.env` when it is missing, fills empty local defaults and empty `SENDIFY_*` keys, and runs `dotnet ef database update` when a migration is present and PostgreSQL answers at `postgres:5432`. Inside the container the shell exports `ConnectionStrings__Default` and `SENDIFY_CONNECTION_STRING` with host `postgres` and port `5432`. `.env` keeps `Host=localhost` for a process on Ubuntu. Values already stored in `.env` stay in place.
 
 A Dev Container session and a normal Ubuntu session share the Compose `postgres` service and the `sendify_postgres_data` volume. `docker compose` from the repository root on Ubuntu still uses `docker-compose.yml` and `docker-compose.override.yml` only.
