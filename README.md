@@ -43,7 +43,7 @@ The build uses ICU globalisation so Azerbaijani casing (`az-AZ`) is available. D
    cd src/sendify-web && npm run dev
    ```
 
-   The API is [http://localhost:5048](http://localhost:5048). The web shell is [http://localhost:5173](http://localhost:5173). A Windows browser uses those forwarded ports.
+   The API is [http://localhost:5048](http://localhost:5048). The web shell is [http://localhost:5173](http://localhost:5173). A Windows browser uses those forwarded ports. OpenAPI is [http://localhost:5048/openapi/v1.json](http://localhost:5048/openapi/v1.json) and Swagger UI is [http://localhost:5048/swagger](http://localhost:5048/swagger). In Development the API log prints `Development OTP for phone ending {Last4} is {Code}`. The route list is in [docs/api/README.md](docs/api/README.md).
 
 ### Image and tools
 
