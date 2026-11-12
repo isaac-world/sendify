@@ -74,4 +74,13 @@
   <data name="email.invalid" xml:space="preserve"><value>Адрес электронной почты недействителен.</value></data>
   <data name="refresh_token.required" xml:space="preserve"><value>Токен обновления обязателен.</value></data>
   <data name="refresh_token.already_revoked" xml:space="preserve"><value>Токен обновления уже отозван.</value></data>
+  <data name="refresh_token.invalid" xml:space="preserve"><value>Токен обновления недействителен.</value></data>
+  <data name="refresh_token.expired" xml:space="preserve"><value>Срок действия токена обновления истёк.</value></data>
+  <data name="refresh_token.reused" xml:space="preserve"><value>Токен обновления уже был использован. Войдите снова.</value></data>
+  <data name="send_request.not_owner" xml:space="preserve"><value>Только автор запроса может его изменить.</value></data>
+  <data name="otp.delivery_unavailable" xml:space="preserve"><value>Не удалось отправить код подтверждения.</value></data>
+  <data name="auth.required" xml:space="preserve"><value>Требуется аутентификация.</value></data>
+  <data name="request.invalid" xml:space="preserve"><value>Тело запроса обязательно.</value></data>
+  <data name="unexpected.error" xml:space="preserve"><value>Произошла непредвиденная ошибка.</value></data>
+  <data name="api.not_configured" xml:space="preserve"><value>Sendify не настроен.</value></data>
 </root>

@@ -8,23 +8,41 @@ public sealed record ApplicationError(string Code, string Message, int StatusCod
 public static class HttpStatus
 {
     public const int BadRequest = 400;
+    public const int Unauthorized = 401;
     public const int Forbidden = 403;
     public const int NotFound = 404;
     public const int Conflict = 409;
     public const int UnprocessableEntity = 422;
     public const int TooManyRequests = 429;
+    public const int InternalServerError = 500;
+    public const int ServiceUnavailable = 503;
 
     public static int For(string code) => code switch
     {
-        ErrorCodes.ContactForbidden or ErrorCodes.TripNotOwner or ErrorCodes.SendRequestNotOpen => Forbidden,
-        ErrorCodes.ContactTripUnavailable => UnprocessableEntity,
+        ErrorCodes.ContactForbidden
+            or ErrorCodes.TripNotOwner
+            or ErrorCodes.SendRequestNotOpen
+            or ErrorCodes.SendRequestNotOwner => Forbidden,
+        ErrorCodes.ContactTripUnavailable
+            or ErrorCodes.TripInvalidStatusTransition
+            or ErrorCodes.SendRequestInvalidStatusTransition
+            or ErrorCodes.TripStatusChangeInvalid => UnprocessableEntity,
         ErrorCodes.TripNotFound
             or ErrorCodes.SendRequestNotFound
-            or ErrorCodes.OtpNotFound
             or ErrorCodes.TripTravelerNotFound
             or ErrorCodes.SendRequestSenderNotFound => NotFound,
         ErrorCodes.UserPhoneAlreadyRegistered => Conflict,
-        ErrorCodes.OtpRateLimited => TooManyRequests,
+        ErrorCodes.OtpRateLimited or ErrorCodes.OtpLocked => TooManyRequests,
+        ErrorCodes.OtpIncorrect
+            or ErrorCodes.OtpExpired
+            or ErrorCodes.OtpAlreadyUsed
+            or ErrorCodes.OtpNotFound
+            or ErrorCodes.RefreshTokenInvalid
+            or ErrorCodes.RefreshTokenExpired
+            or ErrorCodes.RefreshTokenReused
+            or ErrorCodes.AuthRequired => Unauthorized,
+        ErrorCodes.OtpDeliveryUnavailable or ErrorCodes.ApiNotConfigured => ServiceUnavailable,
+        ErrorCodes.Unexpected => InternalServerError,
         _ => BadRequest,
     };
 }

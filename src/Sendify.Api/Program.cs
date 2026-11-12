@@ -1,15 +1,17 @@
-using Sendify.Infrastructure;
+using Sendify.Api.Hosting;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddInfrastructure(builder.Configuration);
+builder.AddSendifyApi();
 
 WebApplication app = builder.Build();
+
+await app.UseSendifyApiAsync();
 
 app.Run();
 
 /// <summary>
-/// Entry point marker so later integration tests can host the API.
+/// Entry point marker so integration tests can host the API.
 /// </summary>
 public partial class Program
 {

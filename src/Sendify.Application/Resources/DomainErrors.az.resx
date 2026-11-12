@@ -74,4 +74,13 @@
   <data name="email.invalid" xml:space="preserve"><value>E-poçt ünvanı düzgün deyil.</value></data>
   <data name="refresh_token.required" xml:space="preserve"><value>Yeniləmə tokeni tələb olunur.</value></data>
   <data name="refresh_token.already_revoked" xml:space="preserve"><value>Yeniləmə tokeni artıq ləğv edilib.</value></data>
+  <data name="refresh_token.invalid" xml:space="preserve"><value>Yeniləmə tokeni düzgün deyil.</value></data>
+  <data name="refresh_token.expired" xml:space="preserve"><value>Yeniləmə tokeninin vaxtı bitib.</value></data>
+  <data name="refresh_token.reused" xml:space="preserve"><value>Yeniləmə tokeni artıq istifadə olunub. Yenidən daxil olun.</value></data>
+  <data name="send_request.not_owner" xml:space="preserve"><value>Yalnız sorğunu yaradan şəxs onu dəyişə bilər.</value></data>
+  <data name="otp.delivery_unavailable" xml:space="preserve"><value>Təsdiq kodunu göndərmək mümkün olmadı.</value></data>
+  <data name="auth.required" xml:space="preserve"><value>Giriş tələb olunur.</value></data>
+  <data name="request.invalid" xml:space="preserve"><value>Sorğu gövdəsi tələb olunur.</value></data>
+  <data name="unexpected.error" xml:space="preserve"><value>Gözlənilməz xəta baş verdi.</value></data>
+  <data name="api.not_configured" xml:space="preserve"><value>Sendify konfiqurasiya olunmayıb.</value></data>
 </root>

@@ -13,6 +13,6 @@ public static class TripExpiry
         var startOfDayAfterTravel = new DateTimeOffset(
             travelDate.AddDays(1).ToDateTime(TimeOnly.MinValue),
             BakuTime.Offset);
-        return startOfDayAfterTravel.AddHours(24);
+        return startOfDayAfterTravel.AddHours(24).ToUniversalTime();
     }
 }

@@ -95,6 +95,15 @@ public sealed class TripRepository : ITripRepository
 
     public Task<Trip?> GetByIdAsync(Guid id, CancellationToken cancellationToken) =>
         _context.Trips.SingleOrDefaultAsync(trip => trip.Id == id, cancellationToken);
+
+    public async Task<IReadOnlyList<Trip>> ListMatchCandidatesAsync(DateTimeOffset utcNow, CancellationToken cancellationToken)
+    {
+        var trips = await _context.Trips
+            .AsNoTracking()
+            .Where(trip => trip.ExpiresAtUtc > utcNow)
+            .ToListAsync(cancellationToken);
+        return trips.Where(trip => trip.Status.IsActive).ToArray();
+    }
 }
 
 public sealed class SendRequestRepository : ISendRequestRepository
@@ -112,6 +121,12 @@ public sealed class SendRequestRepository : ISendRequestRepository
 
     public Task<SendRequest?> GetByIdAsync(Guid id, CancellationToken cancellationToken) =>
         _context.SendRequests.SingleOrDefaultAsync(request => request.Id == id, cancellationToken);
+
+    public async Task<IReadOnlyList<SendRequest>> ListMatchCandidatesAsync(CancellationToken cancellationToken)
+    {
+        var requests = await _context.SendRequests.AsNoTracking().ToListAsync(cancellationToken);
+        return requests.Where(request => request.Status.IsOpen).ToArray();
+    }
 }
 
 public sealed class ContactEventRepository : IContactEventRepository
@@ -156,6 +171,12 @@ public sealed class RefreshTokenRepository : IRefreshTokenRepository
         _context.RefreshTokens.Add(refreshToken);
         return Task.CompletedTask;
     }
+
+    public Task<RefreshToken?> FindByHashAsync(string tokenHash, CancellationToken cancellationToken) =>
+        _context.RefreshTokens.SingleOrDefaultAsync(token => token.TokenHash == tokenHash, cancellationToken);
+
+    public async Task<IReadOnlyList<RefreshToken>> ListForUserAsync(Guid userId, CancellationToken cancellationToken) =>
+        await _context.RefreshTokens.Where(token => token.UserId == userId).ToListAsync(cancellationToken);
 }
 
 public sealed class EfUnitOfWork : IUnitOfWork
