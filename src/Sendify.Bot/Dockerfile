@@ -2,6 +2,7 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 COPY Directory.Build.props ./
+COPY Directory.Packages.props ./
 COPY src/Sendify.Domain/Sendify.Domain.csproj src/Sendify.Domain/
 COPY src/Sendify.Application/Sendify.Application.csproj src/Sendify.Application/
 COPY src/Sendify.Infrastructure/Sendify.Infrastructure.csproj src/Sendify.Infrastructure/
