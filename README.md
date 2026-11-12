@@ -25,15 +25,27 @@ The build uses ICU globalisation so Azerbaijani casing (`az-AZ`) is available. D
 1. On Ubuntu, install Git and Docker Engine. On Windows, install Cursor or Visual Studio Code, the Dev Containers extension, and the WSL extension. The container supplies .NET and Node.
 2. Give this Ubuntu distro its own access to the private repo. A GitHub SSH key that exists only on Windows is unused here. HTTPS login from Ubuntu also works. For SSH: `ls ~/.ssh`. A `.pub` file means a key exists. `known_hosts` alone does not. If there is no key, run `ssh-keygen -t ed25519`, add the public key at [github.com/settings/ssh/new](https://github.com/settings/ssh/new), then run `ssh -T git@github.com`. GitHub's steps are in [Connecting to GitHub with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh). Copy the `.pub` file only.
 3. Clone into the Ubuntu home directory, for example `~/sendify`. Clone there rather than on a Windows `C:\` path or under `\\wsl.localhost\...`. Opening the folder through a Windows file-dialog UNC path lands in the wrong place.
-4. From an Ubuntu terminal, open that folder in Cursor. Replace `<user>` with your Ubuntu username. Samir's distro name is `Ubuntu`. The name in the URI has to match `wsl -l -v` on your machine.
+4. Before opening the container, load the SSH key into an agent in an Ubuntu terminal, then start Cursor from that same terminal. The Dev Containers extension forwards that agent into the container. Replace `<Distro>` with the name from `wsl -l -v` (Samir's distro name is `Ubuntu`) and `<user>` with your Ubuntu username.
 
    ```bash
-   cursor --folder-uri "vscode-remote://wsl+Ubuntu/home/<user>/sendify"
+   eval "$(ssh-agent -s)"
+   ssh-add ~/.ssh/id_ed25519
+   ssh-add -l
+   cursor --folder-uri "vscode-remote://wsl+<Distro>/home/<user>/sendify"
    ```
 
-   `cursor .` from Ubuntu often fails with `UNC paths are not supported. Defaulting to Windows directory` because that launches the Windows Cursor command. The other way: Command Palette, **WSL: Open Folder in WSL…**, select the Ubuntu clone, then **Dev Containers: Reopen in Container**.
+   `ssh-add -l` should list the key before Cursor starts. `cursor .` from Ubuntu often fails with `UNC paths are not supported. Defaulting to Windows directory` because that launches the Windows Cursor command. The other way: Command Palette, **WSL: Open Folder in WSL…**, select the Ubuntu clone, then **Dev Containers: Reopen in Container**. Forwarding still needs this Cursor process to have been started from the Ubuntu terminal where the agent is running.
 5. Run **Dev Containers: Reopen in Container** and wait until setup finishes. A good log reaches PostgreSQL, applies the migration (or skips that step only because PostgreSQL was down), and ends with `Dev Container setup finished.` The lines that look like failures and are still a success are under [What a successful first start looks like](#what-a-successful-first-start-looks-like).
-6. In container terminals, start the API and the web shell:
+6. Inside the container, `ssh-add -l` should list the key and `ssh -T git@github.com` should greet you. `~/.ssh` containing only `known_hosts` is expected. The private key stays on Ubuntu.
+
+   To keep the agent across reboots, on Ubuntu run `sudo apt install keychain` and add this line to `~/.bashrc`:
+
+   ```bash
+   eval "$(keychain --eval --quiet id_ed25519)"
+   ```
+
+   Do not bind-mount `~/.ssh`. A bind mount hardcodes a user path and exposes the private key inside the container. Never copy a private key into the container. If the agent is not forwarded, run git commands from the Ubuntu terminal in the same folder.
+7. In container terminals, start the API and the web shell:
 
    ```bash
    dotnet run --project src/Sendify.Api --launch-profile http
