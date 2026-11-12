@@ -6,6 +6,12 @@ The repository has the Phase 0 foundation (solution, web shell, local PostgreSQL
 
 ## Prerequisites
 
+Two setups. Pick the one you are using.
+
+**Dev Container, including Windows with Docker Engine in Ubuntu on WSL.** Install Git inside Ubuntu, Docker Engine inside Ubuntu, Cursor or Visual Studio Code, the Dev Containers extension, and the WSL extension. This private repository also needs GitHub access from that Ubuntu distro. The container provides the .NET SDK and Node.js. You do not install them on the machine first. Follow [Open in a Dev Container](#open-in-a-dev-container).
+
+**Ubuntu shell, without a Dev Container.**
+
 - [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0), the current LTS. `global.json` asks for SDK `10.0.404` or a later .NET 10 SDK.
 - Node.js 22 or newer.
 - Docker with Compose, for PostgreSQL.
@@ -14,17 +20,59 @@ The build uses ICU globalisation so Azerbaijani casing (`az-AZ`) is available. D
 
 ## Dev Container
 
-Cursor and Visual Studio Code open this repository in the environment described by `.devcontainer/devcontainer.json`. With the Dev Containers extension installed, open the folder and run **Dev Containers: Reopen in Container**. When Docker Engine runs in Ubuntu on WSL, open the folder from that WSL distro so the container can use its Docker socket.
+### Open in a Dev Container
+
+1. On Ubuntu, install Git and Docker Engine. On Windows, install Cursor or Visual Studio Code, the Dev Containers extension, and the WSL extension. The container supplies .NET and Node.
+2. Give this Ubuntu distro its own access to the private repo. A GitHub SSH key that exists only on Windows is unused here. HTTPS login from Ubuntu also works. For SSH: `ls ~/.ssh`. A `.pub` file means a key exists. `known_hosts` alone does not. If there is no key, run `ssh-keygen -t ed25519`, add the public key at [github.com/settings/ssh/new](https://github.com/settings/ssh/new), then run `ssh -T git@github.com`. GitHub's steps are in [Connecting to GitHub with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh). Copy the `.pub` file only.
+3. Clone into the Ubuntu home directory, for example `~/sendify`. Clone there rather than on a Windows `C:\` path or under `\\wsl.localhost\...`. Opening the folder through a Windows file-dialog UNC path lands in the wrong place.
+4. From an Ubuntu terminal, open that folder in Cursor. Replace `<user>` with your Ubuntu username. Samir's distro name is `Ubuntu`. The name in the URI has to match `wsl -l -v` on your machine.
+
+   ```bash
+   cursor --folder-uri "vscode-remote://wsl+Ubuntu/home/<user>/sendify"
+   ```
+
+   `cursor .` from Ubuntu often fails with `UNC paths are not supported. Defaulting to Windows directory` because that launches the Windows Cursor command. The other way: Command Palette, **WSL: Open Folder in WSL…**, select the Ubuntu clone, then **Dev Containers: Reopen in Container**.
+5. Run **Dev Containers: Reopen in Container** and wait until setup finishes. A good log reaches PostgreSQL, applies the migration (or skips that step only because PostgreSQL was down), and ends with `Dev Container setup finished.` The lines that look like failures and are still a success are under [What a successful first start looks like](#what-a-successful-first-start-looks-like).
+6. In container terminals, start the API and the web shell:
+
+   ```bash
+   dotnet run --project src/Sendify.Api --launch-profile http
+   ```
+
+   ```bash
+   cd src/sendify-web && npm run dev
+   ```
+
+   The API is [http://localhost:5048](http://localhost:5048). The web shell is [http://localhost:5173](http://localhost:5173). A Windows browser uses those forwarded ports.
+
+### Image and tools
 
 The image is `mcr.microsoft.com/devcontainers/dotnet:10.0` (git, OpenSSL, and ICU). Features add the latest .NET 10 SDK, Node.js 22, and the Docker CLI with Compose. `global.json` asks for SDK `10.0.404` or a later .NET 10 SDK. Globalization stays on ICU. `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT` is false.
 
-The first start runs `.devcontainer/post-create.sh`. That script copies `.env.example` to `.env` when `.env` is missing, fills the local defaults shown below when a value is empty, and generates `SENDIFY_PHONE_ENCRYPTION_KEY`, `SENDIFY_PHONE_LOOKUP_KEY`, and `SENDIFY_JWT_SIGNING_KEY` when those variables are empty. Each key is 32 bytes, base64. A value already stored in `.env` stays as it is. `.env` is gitignored.
+### PostgreSQL and `.env`
 
-PostgreSQL is still the Compose service from `docker-compose.yml`, started with the host Docker engine. `docker compose` from the repository root on the host is unchanged. Inside the Dev Container the shell exports `ConnectionStrings__Default` and `SENDIFY_CONNECTION_STRING` with host `postgres` and port `5432`. `.env` keeps `Host=localhost` for a process on the host. `dotnet run` and `dotnet ef` in a container shell use the `postgres` host.
+The recommended path is step 5 above. Reopen in the container and let `.devcontainer/post-create.sh` create `.env` when it is missing, fill empty local defaults and empty `SENDIFY_*` keys, start or reach PostgreSQL, and run `dotnet ef database update` when a migration is present and PostgreSQL is reachable at `postgres:5432`. Each generated key is 32 bytes, base64. A value already stored in `.env` stays as it is. `.env` is gitignored.
 
-Port 5173 (Vite) and port 5048 (API http profile) are forwarded from the Dev Container. Compose still publishes the API on port 8080, PostgreSQL on port 5432, and pgAdmin on port 5050 on the Docker host.
+PostgreSQL stays on the root Compose service on purpose. In these notes, the Docker host is the Linux where Docker Engine runs (Ubuntu on WSL), not Windows. A Dev Container session and a normal Ubuntu session share the same database and the `sendify_postgres_data` volume. The container is the toolchain. It talks to the existing `postgres` service on port 5432. `docker compose` from the repository root on Ubuntu still uses `docker-compose.yml` and `docker-compose.override.yml` only.
+
+Inside the Dev Container the shell exports `ConnectionStrings__Default` and `SENDIFY_CONNECTION_STRING` with host `postgres` and port `5432`. `.env` keeps `Host=localhost` for a process on Ubuntu. `dotnet run` and `dotnet ef` in a container shell use the `postgres` host.
+
+Port 5173 (Vite) and port 5048 (API http profile) are forwarded from the Dev Container. Compose still publishes the API on port 8080, PostgreSQL on port 5432, and pgAdmin on port 5050 on Ubuntu.
 
 `post-create.sh` restores the `dotnet-ef` tool and runs `dotnet ef database update` for `src/Sendify.Infrastructure` when a migration is present and PostgreSQL is reachable at `postgres:5432`. The initial migration is in the tree, so a new container applies that schema, including the `az-Latn-AZ-x-icu` collation. If PostgreSQL is not reachable, that step is skipped and the rest of setup still finishes.
+
+If you start Compose yourself on Ubuntu before opening the container, copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` first. An empty password produces Compose warnings. The official image usually refuses to initialize, and that can leave a bad first volume (`sendify_postgres_data`). That manual start is a caveat. The recommended path is still the container's `post-create.sh`.
+
+### What a successful first start looks like
+
+These lines showed up on a start that finished correctly:
+
+- Docker may print `InvalidDefaultArgInFrom` about `$BASE_IMAGE`. The container can still start. That warning is harmless when the container comes up.
+- `Failed executing DbCommand` against `__EFMigrationsHistory` is normal on a new database when EF then acquires a lock, applies `20261111155411_InitialCreate`, and reports `Done.`
+- `dotnet tool restore` may say a newer `dotnet-ef` (version 11) is available. This project stays on the version in `.config/dotnet-tools.json`, currently `10.0.15`.
+- `npm ci` may report vulnerabilities and suggest `npm audit fix --force`. Skip that command.
+
+Success is PostgreSQL reachable, the migration applied (or skipped only because PostgreSQL was down), and the line `Dev Container setup finished.`
 
 ## Repository layout
 
@@ -44,6 +92,8 @@ Port 5173 (Vite) and port 5048 (API http profile) are forwarded from the Dev Con
 Android (Kotlin and Jetpack Compose) and iOS (Swift and SwiftUI) come in a later phase. Their folders are not in this tree.
 
 ## Run PostgreSQL
+
+This section is for an Ubuntu shell when you are not using a Dev Container. The Dev Container path starts PostgreSQL from `.devcontainer/post-create.sh`. If you run Compose yourself, set `POSTGRES_PASSWORD` in `.env` first. An empty password produces Compose warnings, the image usually refuses to initialize, and that can leave a bad `sendify_postgres_data` volume.
 
 ```bash
 cp .env.example .env
