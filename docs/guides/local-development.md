@@ -1,10 +1,10 @@
 # Local development
 
-The repository [README](../../README.md) has the copy-paste setup for the .NET SDK, Node.js, PostgreSQL, the API, the bot, and the web shell. This page adds the connection details that are easy to miss.
+The repository [README](../../README.md) has the [Open in a Dev Container](../../README.md#open-in-a-dev-container) checklist, and the copy-paste setup for an Ubuntu shell that installs the .NET SDK, Node.js, and Docker itself. This page adds the connection details that are easy to miss. Dev Container users follow that checklist. .NET and Node are already inside the container.
 
 ## PostgreSQL from the host
 
-`docker compose up -d postgres` publishes PostgreSQL 16 on port 5432 unless `POSTGRES_PORT` says otherwise. From the host, the server name is `localhost`. From another Compose service, the server name is `postgres` and the port is 5432.
+`docker compose up -d postgres` publishes PostgreSQL 16 on port 5432 unless `POSTGRES_PORT` says otherwise. From Ubuntu, the server name is `localhost`. From another Compose service, and from a shell inside the Dev Container, the server name is `postgres` and the port is 5432.
 
 Set `POSTGRES_PASSWORD` in `.env` before the first start. The database image refuses to initialise when that password is empty. An empty `POSTGRES_USER` or `POSTGRES_DB` falls back to `sendify`.
 
@@ -37,3 +37,13 @@ When the connection string or any key is empty, the host starts without opening 
 ## Web shell
 
 From `src/sendify-web`, `npm run dev` serves the shell. English, Azerbaijani, and Russian strings live in `public/locales/{lang}/translation.json`. `npm run lint` fails when a key in `en` is missing from `az` or `ru`.
+
+## Dev Container
+
+Follow the [Open in a Dev Container](../../README.md#open-in-a-dev-container) checklist in the README. Clone into the Ubuntu home directory and open that folder from Ubuntu. The Docker host in these notes is Ubuntu, where Docker Engine runs, not Windows.
+
+The recommended path is `.devcontainer/post-create.sh` after **Dev Containers: Reopen in Container**. That script creates `.env` when it is missing, fills empty local defaults and empty `SENDIFY_*` keys, and runs `dotnet ef database update` when a migration is present and PostgreSQL answers at `postgres:5432`. Inside the container the shell exports `ConnectionStrings__Default` and `SENDIFY_CONNECTION_STRING` with host `postgres` and port `5432`. `.env` keeps `Host=localhost` for a process on Ubuntu. Values already stored in `.env` stay in place.
+
+A Dev Container session and a normal Ubuntu session share the Compose `postgres` service and the `sendify_postgres_data` volume. `docker compose` from the repository root on Ubuntu still uses `docker-compose.yml` and `docker-compose.override.yml` only.
+
+If you start Compose yourself on Ubuntu before opening the container, set `POSTGRES_PASSWORD` in `.env` first. An empty password is the case in [PostgreSQL from the host](#postgresql-from-the-host): Compose warns, the image usually refuses to initialize, and the first volume can be unusable.
