@@ -120,11 +120,11 @@ Matching is **bidirectional**: both dashboards query the same logic.
 
 ### 5.1 Backend
 
-- **Language / Framework:** C# · ASP.NET Core (latest LTS)
+- **Language / Framework:** C# · ASP.NET Core · .NET 10 (LTS)
 - **Architecture:** Clean Architecture (Domain → Application → Infrastructure → API layers)
 - **API style:** RESTful JSON; versioned under `/api/v1/`
-- **Auth:** ASP.NET Core Identity + custom OTP flow; JWT + Refresh tokens
-- **Background jobs:** Hangfire (free tier, SQLite-backed at MVP)
+- **Auth:** ASP.NET Core Identity (not used yet, revisit later: auth is custom JWT + phone OTP) + custom OTP flow; JWT + Refresh tokens
+- **Background jobs:** Hangfire (not used yet, revisit later: no background jobs yet, revisit when trip expiry or notifications need scheduled work; free tier, SQLite-backed at MVP)
 - **Real-time (future):** SignalR for live match notifications
 
 ### 5.2 Frontend — Web (v1)
