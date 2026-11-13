@@ -1,5 +1,7 @@
 # Local development
 
+New developers start with the [onboarding guide](onboarding.md). That page is the Windows, WSL, Docker Engine, and Dev Container walkthrough.
+
 The repository [README](../../README.md) has the [Open in a Dev Container](../../README.md#open-in-a-dev-container) checklist, and the copy-paste setup for an Ubuntu shell that installs the .NET SDK, Node.js, and Docker itself. This page adds the connection details that are easy to miss. Dev Container users follow that checklist. .NET and Node are already inside the container.
 
 ## PostgreSQL from the host

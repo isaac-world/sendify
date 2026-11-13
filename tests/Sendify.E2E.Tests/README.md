@@ -1,5 +1,5 @@
 # Web end-to-end tests
 
-Playwright and TypeScript will live in this folder in Phase 3.
+This folder has no Playwright tests yet. Phase 3 is when those tests are planned.
 
-Those tests run on the `main` pipeline. They do not run on pull requests.
+No file in `.github/workflows/` runs Playwright. The only workflow is `pr.yml`, and it runs on pull requests to `main`.

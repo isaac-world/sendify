@@ -41,8 +41,8 @@ Always use these exact terms in code, tests, docs, and conversations:
 |`Traveler`|User acting in traveler mode|
 |`Sender`|User acting in sender mode|
 |`ParcelType`|Category of item (e.g. Documents, Electronics, Clothing, Food, Fragile)|
-|`TripStatus`|`Active`|
-|`SendRequestStatus`|`Open`|
+|`TripStatus`|`Active`, `Occupied`, or `Cancelled`|
+|`SendRequestStatus`|`Open`, `Matched`, or `Closed`|
 
 ---
 
@@ -110,8 +110,9 @@ Matching is **bidirectional**: both dashboards query the same logic.
 
 - Traveler can toggle `TripStatus` between `Active` and `Occupied` with a single tap
 - When `Occupied`, the trip is hidden from all sender dashboards
-- Traveler can reactivate at any time
-- Trip auto-expires 24 h after the travel date
+- An `Occupied` trip can return to `Active`
+- A traveler can set the status to `Cancelled`. `Cancelled` does not transition back to `Active` or `Occupied`
+- The expiry instant is stored on the trip as `expires_at`: 24 hours after the travel date ends in `Asia/Baku` (UTC+4, no daylight saving). The clock does not change the stored status. Match listings and contact reject a trip past `expires_at`
 
 ---
 
@@ -244,7 +245,7 @@ Feature: Matching trips to send requests
 
 - Web: Playwright + TypeScript. This is the web end-to-end layer only. It does not replace Reqnroll domain specs, and Reqnroll does not replace Playwright.
 - Mobile: Compose UI Test / Espresso (Android) and XCUITest (iOS), or Appium (decided per platform capacity)
-- E2E tests run only on the `main` branch pipeline, not on PRs
+- E2E tests are planned for the `main` branch pipeline, not for pull requests. No Playwright tests and no Playwright workflow are in the repository yet
 
 ### 7.5 Test Naming Convention
 
@@ -338,6 +339,8 @@ PR → [lint + build + unit tests + integration tests]
      [deploy to production]
 ```
 
+That block is the target pipeline. The workflow in the repository today is `.github/workflows/pr.yml`, and it runs only on pull requests to `main`. Reqnroll runs inside the `backend tests` job on that pull request. There is no Playwright job and no deploy job yet. Details are in `docs/architecture/cicd-pipeline.md`.
+
 ### 9.3 Environments
 
 |Environment|Hosting|Purpose|
@@ -406,23 +409,23 @@ Build in phase order. Do not skip a phase that the release you are shipping depe
 - [x] GitHub org and repository already exist: private `isaac-world/sendify`. No new org or repo is needed.
 - [ ] Set up branch protection on `main`: require green CI before merge, and do not require a second reviewer (the repo owner may merge when no reviewer is available)
 - [ ] Initialise solution structure per Section 6
-- [ ] Write all required architecture docs + Mermaid diagrams
-- [ ] Set up `docker-compose.yml` for local PostgreSQL
-- [ ] Configure `.editorconfig`, `.gitignore`, `global.json`
-- [ ] GitHub Actions: PR pipeline (build + lint only)
+- [x] Write all required architecture docs + Mermaid diagrams
+- [x] Set up `docker-compose.yml` for local PostgreSQL
+- [x] Configure `.editorconfig`, `.gitignore`, `global.json`
+- [x] GitHub Actions: pull-request workflow `.github/workflows/pr.yml` with jobs `backend build and lint`, `backend tests`, and `web lint and build`
 
 ### Phase 1 — Domain & Core BDD (Week 2)
 
-- [ ] Implement domain entities: `User`, `Trip`, `SendRequest`, `ContactEvent`
+- [x] Implement domain entities: `User`, `Trip`, `SendRequest`, `ContactEvent`
 - [ ] Write Reqnroll feature files for all core scenarios, before implementation, under `tests/Sendify.Application.Tests/Features/`
 - [ ] Implement matching domain logic with 100% unit test coverage
-- [ ] EF Core migrations for initial schema
+- [x] EF Core migrations for initial schema
 
 ### Phase 2 — API MVP (Weeks 3–4)
 
-- [x] OTP registration endpoint (`POST /api/v1/auth/otp/send`, `/verify`)
-- [x] Trip CRUD endpoints
-- [x] SendRequest CRUD endpoints
+- [x] OTP registration endpoint (`POST /api/v1/auth/otp/send`, `/verify`), plus `POST /api/v1/auth/refresh` and `POST /api/v1/auth/logout`
+- [x] Trip create, public read, and owner status change. No list-all, field update, or delete route
+- [x] Send request create, public read, and owner close. No list-all, field update, or delete route
 - [x] Matches endpoint (`GET /api/v1/trips/{id}/matches`, `GET /api/v1/send-requests/{id}/matches`)
 - [x] Contact event logging endpoint
 - [x] Trip status toggle endpoint

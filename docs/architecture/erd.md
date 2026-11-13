@@ -1,10 +1,10 @@
 # Entity relationship diagram
 
-This is the target model. Phase 0 does not create tables or migrations. Phase 1 adds the schema.
+The initial migration `20261111155411_InitialCreate` creates these tables. It lives in `src/Sendify.Infrastructure/Persistence/Migrations/`.
 
 `USER.phoneNumber` is the encrypted E.164 value. A one-way hash is not enough, because OTP delivery and contact deeplinks need the real number. The UI shows only the last 4 digits.
 
-City columns use the PostgreSQL collation `az-Latn-AZ-x-icu`. Names are trimmed, internal whitespace is collapsed, and title case is applied with the `az-AZ` culture before they are stored. `fromCitySearchKey` and `toCitySearchKey` are the NFD form with diacritics removed. They exist for a later fuzzy fallback. The match itself compares canonical names.
+City columns use the PostgreSQL collation `az-Latn-AZ-x-icu`. Names are trimmed, internal whitespace is collapsed, and title case is applied with the `az-AZ` culture before they are stored. `fromCitySearchKey` and `toCitySearchKey` are the NFD form with diacritics removed. They exist for a later fuzzy fallback. Matching resolves an alias to its canonical name and then compares. A name that is not in `CITY_ALIAS` stays as its normalised text.
 
 Dates that are an instant (`createdAt`, `occurredAt`) are stored in UTC (`timestamptz`). A travel date and a deadline are calendar dates. Money is `decimal(18,2)` plus an ISO 4217 code. The API does not format currency and does not convert it.
 
@@ -14,6 +14,7 @@ erDiagram
         uuid id PK
         string phoneNumber "Encrypted E.164 value"
         string displayName
+        string email "Optional"
         string locale "BCP 47 locale"
         string timeZone "Default Asia/Baku"
         datetime createdAt
@@ -33,7 +34,8 @@ erDiagram
         boolean priceNegotiable
         string contactChannels "Set of ContactChannel values"
         string notes
-        string status "Active or Occupied"
+        string status "Active, Occupied, or Cancelled"
+        datetime expiresAt "UTC. The status is not changed when this passes"
         datetime createdAt
     }
     SEND_REQUEST {
@@ -50,7 +52,7 @@ erDiagram
         decimal widthCm "Optional"
         decimal heightCm "Optional"
         string notes
-        string status "Open"
+        string status "Open, Matched, or Closed"
         datetime createdAt
     }
     CONTACT_EVENT {
@@ -67,9 +69,26 @@ erDiagram
         string canonical
         string alias UK
     }
+    OTP_CHALLENGE {
+        uuid id PK
+        string phoneCiphertext "Encrypted E.164 value"
+        datetime expiresAt "5 minutes after createdAt"
+        int attemptCount
+        boolean isConsumed
+        datetime createdAt
+    }
+    REFRESH_TOKEN {
+        uuid id PK
+        uuid userId FK
+        string tokenHash "SHA-256 of the raw token"
+        datetime expiresAt "30 days after createdAt"
+        datetime revokedAt
+        datetime createdAt
+    }
 
     USER ||--o{ TRIP : "posts as traveler"
     USER ||--o{ SEND_REQUEST : "posts as sender"
+    USER ||--o{ REFRESH_TOKEN : "holds a session"
     USER ||--o{ CONTACT_EVENT : "initiates as sender"
     USER ||--o{ CONTACT_EVENT : "is contacted as traveler"
     TRIP ||--o{ CONTACT_EVENT : "is contacted about"
@@ -90,6 +109,8 @@ erDiagram
 
 Parcel types are Documents, Electronics, Clothing, Food, and Fragile. Contact channels are SMS, Call, WhatsApp, Telegram, and Email.
 
-`TRIP.status` is `Active` or `Occupied`. A trip also stops matching 24 hours after `travelDate`, because it is no longer `Active`. `SEND_REQUEST.status` for a request that can match is `Open`.
+`OTP_CHALLENGE` has no user foreign key. A code is stored before the user exists. Lookup uses the phone HMAC. `REFRESH_TOKEN.user_id` references `USER`.
+
+`TRIP.status` is `Active`, `Occupied`, or `Cancelled`. `expires_at` is 24 hours after the travel date ends in `Asia/Baku`, stored in UTC. An expired trip can still be `Active`. Match listings and contact skip it. `SEND_REQUEST.status` is `Open`, `Matched`, or `Closed`. A request matches only while it is `Open`. The database allows `Matched`. No use case calls `MarkMatched` today. The HTTP status change accepts `Closed`.
 
 Identifiers are UUIDs. They are not sequential integers.

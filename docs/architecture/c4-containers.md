@@ -31,6 +31,6 @@ Rel(api, db, "Reads and writes", "EF Core")
 Rel(bot, db, "Reads and writes", "EF Core")
 ```
 
-Background work, including hiding a trip 24 hours after its travel date, is planned on Hangfire. Hangfire is not wired in this phase.
+Background work on Hangfire, including a job that hides a trip, is not wired. Match listings and contact already skip a trip past `expires_at`. That check is in the application handlers. The stored trip status stays `Active` until a traveler changes it.
 
 The native apps keep their own Kotlin and Swift models aligned with the `Sendify.Shared` contracts. They do not share UI code with the web app.
