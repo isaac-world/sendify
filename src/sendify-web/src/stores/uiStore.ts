@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 
 import i18n from '../i18n/index.ts'
+import { fallbackLocale } from '../i18n/supportedLocales.ts'
 
 type UiState = {
   locale: string
@@ -8,7 +9,7 @@ type UiState = {
 }
 
 function currentLocale(): string {
-  return i18n.resolvedLanguage ?? i18n.language ?? 'en'
+  return i18n.resolvedLanguage ?? i18n.language ?? fallbackLocale
 }
 
 export const useUiStore = create<UiState>(() => ({

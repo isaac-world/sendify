@@ -34,12 +34,12 @@ Checked against `.devcontainer/devcontainer.json`, `src/Sendify.Api/Properties/l
 | Port | Where you open it | What listens |
 | --- | --- | --- |
 | `5048` | Forwarded from the Dev Container. Label: `API http profile`. | `dotnet run --project src/Sendify.Api --launch-profile http` listens on `http://localhost:5048`. The `https` profile also binds this HTTP URL. |
-| `5173` | Forwarded from the Dev Container. Label: `Vite`. | `npm run dev` in `src/sendify-web`. `vite.config.ts` does not set a port. |
+| `5173` | Forwarded from the Dev Container. Label: `Vite`. | `npm run dev` in `src/sendify-web`. `vite.config.ts` sets port `5173` and proxies `/api` to `http://localhost:5048`. |
 | `8080` | Published on Ubuntu. `API_PORT` defaults to `8080`. | The API **container**. Inside that container the process listens on `8080` (`ASPNETCORE_URLS` is `http://+:8080`). |
 | `5432` | Published on Ubuntu. `POSTGRES_PORT` defaults to `5432`. Mapped to `5432` in the database container. | `postgres:16.15-alpine`. From Ubuntu the host name is `localhost`. From the Dev Container and from other Compose services the host name is `postgres`. |
 | `5050` | Published on Ubuntu. `PGADMIN_PORT` defaults to `5050`. Mapped to port `80` in the pgAdmin container. | pgAdmin, image `dpage/pgadmin4:9.19.0`, from `docker-compose.override.yml`. |
 | `7185` | Not forwarded. | HTTPS URL of the `https` launch profile only: `https://localhost:7185`. |
-| `4173` | Not forwarded. | `Cors:Origins` includes `http://localhost:4173`. `npm run preview` is `vite preview`. The Vite config does not set a port. |
+| `4173` | Not forwarded. | `Cors:Origins` includes `http://localhost:4173`. `npm run preview` is `vite preview`. `vite.config.ts` sets this port. |
 
 The bot service has no published port. It has no Telegram features yet.
 
@@ -322,7 +322,7 @@ cd src/sendify-web
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). The routes in the tree are `/` and `/about`. Auth screens and dashboards are not in this tree yet. The shell does not call the API.
+Open [http://localhost:5173](http://localhost:5173). Sign in from the home page with a supported country number, for example an Azerbaijan number. The API log prints the code. The verify screen shows the last 4 digits. A correct code opens the placeholder dashboard. `/traveler` and `/sender` are placeholders. The dev server proxies `/api` to `http://localhost:5048`. Set `VITE_API_BASE_URL` in `src/sendify-web/.env` when the browser should call the API directly. The steps are in [src/sendify-web/README.md](../../src/sendify-web/README.md).
 
 Run tests. See the next section.
 
@@ -439,11 +439,11 @@ Three jobs start with no `needs` link. They use `ubuntu-latest`.
 | --- | --- | --- |
 | `backend build and lint` | `dotnet restore`, `dotnet build Sendify.slnx` Release, `dotnet format Sendify.slnx --verify-no-changes` | Yes |
 | `backend tests` | `dotnet test Sendify.slnx --configuration Release` | No |
-| `web lint and build` | In `src/sendify-web`: `npm ci`, `npm run lint`, `npm run build`. Node.js 22. | Yes |
+| `web lint and build` | In `src/sendify-web`: `npm ci`, `npm run lint`, `npm test`, `npm run build`. Node.js 22. | Yes |
 
 The required names come from the branch protection summary on `main`. `backend tests` is not in that list. The workflow file does not install Docker and does not start Compose. The API tests start their own container, so that job needs a Docker daemon on the runner. The same job has succeeded on `ubuntu-latest`.
 
-`npm run lint` is oxlint plus a check that every English key exists in `az` and `ru`. `npm run build` is `tsc -b` and the Vite build.
+`npm run lint` is oxlint plus a check that every English key exists in each other locale. `npm test` runs Vitest. `npm run build` is `tsc -b` and the Vite build.
 
 There is no second workflow file. Reqnroll is part of `dotnet test` on the pull request. It is not a job that waits for `main`. Playwright is not in the workflow. The diagram in [docs/architecture/cicd-pipeline.md](../architecture/cicd-pipeline.md) includes later deploy steps. Those steps are the target pipeline. They are not jobs in the repository today.
 

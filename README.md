@@ -201,12 +201,13 @@ dotnet build Sendify.slnx
 ```bash
 cd src/sendify-web
 npm ci
+npm test
 npm run dev
 ```
 
-The shell detects the browser language and falls back to English. The language control stores the choice for the next visit. Azerbaijani, Russian, and English strings are in `public/locales`.
+The dev server is [http://localhost:5173](http://localhost:5173) and proxies `/api` to the API on port 5048. The first visit follows the browser language and falls back to English. The language control stores the choice for the next visit. Launch languages are English, Azerbaijani, Russian, Ukrainian, Georgian, Turkish, Uzbek, Turkmen, and Kazakh, in `public/locales`. Sign-in steps are in [src/sendify-web/README.md](src/sendify-web/README.md).
 
-`npm run lint` checks the scripts and confirms every English key exists in `az` and `ru`. `npm run build` type-checks and builds the bundle.
+`npm test` runs Vitest. `npm run lint` checks the scripts and confirms every English key exists in each other locale. `npm run build` type-checks and builds the bundle.
 
 ## Tests and CI
 
@@ -214,7 +215,7 @@ The shell detects the browser language and falls back to English. The language c
 dotnet test Sendify.slnx
 ```
 
-Pull requests to `main` run `.github/workflows/pr.yml`. The jobs are `backend build and lint`, `backend tests`, and `web lint and build`. `backend tests` runs `dotnet test Sendify.slnx`. That command includes the xUnit and Reqnroll suites and the API tests, which start PostgreSQL with Testcontainers (`postgres:16.15-alpine`). Docker must be running for those API tests. Branch protection on `main` requires `backend build and lint` and `web lint and build`. No Playwright project is in the tree, and no workflow runs on a push to `main`.
+Pull requests to `main` run `.github/workflows/pr.yml`. The jobs are `backend build and lint`, `backend tests`, and `web lint and build`. `backend tests` runs `dotnet test Sendify.slnx`. That command includes the xUnit and Reqnroll suites and the API tests, which start PostgreSQL with Testcontainers (`postgres:16.15-alpine`). Docker must be running for those API tests. The web job runs `npm run lint`, `npm test`, and `npm run build`. Branch protection on `main` requires `backend build and lint` and `web lint and build`. No Playwright project is in the tree, and no workflow runs on a push to `main`.
 
 ## Phase 1 behaviour
 

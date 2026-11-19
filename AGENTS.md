@@ -436,7 +436,7 @@ Build in phase order. Do not skip a phase that the release you are shipping depe
 
 The web app shipped in this phase is v1.
 
-- [ ] Auth screens (phone entry → OTP → onboarding)
+- [x] Auth screens (phone entry → OTP → onboarding)
 - [ ] Traveler dashboard + trip posting form
 - [ ] Sender dashboard + send request form
 - [ ] Match cards with Contact button + channel sheet
@@ -529,15 +529,21 @@ When generating any code for this project:
 
 |Locale code|Language|Script|Direction|Priority|
 |---|---|---|---|---|
-|`en`|English|Latin|LTR|Fallback / default|
-|`az`|Azerbaijani|Latin (modern standard)|LTR|Primary target audience|
-|`ru`|Russian|Cyrillic|LTR|Secondary (common in AZ)|
+|`en`|English|Latin|LTR|Fallback when no supported language matches|
+|`az`|Azerbaijani|Latin (modern standard)|LTR|Launch locale|
+|`ru`|Russian|Cyrillic|LTR|Launch locale|
+|`uk`|Ukrainian|Cyrillic|LTR|Launch locale|
+|`ka`|Georgian|Mkhedruli|LTR|Launch locale|
+|`tr`|Turkish|Latin|LTR|Launch locale|
+|`uz`|Uzbek|Latin|LTR|Launch locale|
+|`tk`|Turkmen|Latin|LTR|Launch locale|
+|`kk`|Kazakh|Cyrillic|LTR|Launch locale|
 
-- **No RTL support required** at v1 (all three locales are LTR).
-- Azerbaijani **Cyrillic script is out of scope**; Latin only.
-- The app detects the device/browser locale on first launch and selects the closest supported locale, falling back to `en` if unrecognised.
+- **No RTL support required** at v1 (these locales are LTR).
+- Azerbaijani **Cyrillic script is out of scope**; Latin only. Uzbek is Latin. Kazakh is Cyrillic.
+- On the first visit, match the first supported language in the browser language list. A saved choice wins on later visits. Fall back to `en` only when the saved choice and the browser list have no supported language. Do not prefer Azerbaijani over the browser language.
 - Users can override the locale in their profile settings at any time.
-- All locale codes must conform to **BCP 47** (`az`, `az-AZ`, `ru`, `ru-RU`, `en`, `en-US`).
+- All locale codes must conform to **BCP 47** (`en`, `en-US`, `az`, `az-AZ`, `ru`, `ru-RU`, `uk`, `uk-UA`, `ka`, `ka-GE`, `tr`, `tr-TR`, `uz`, `uz-UZ`, `tk`, `tk-TM`, `kk`, `kk-KZ`).
 
 ### 14.2 String Externalisation
 
@@ -551,7 +557,7 @@ When generating any code for this project:
 **Web (React)**
 
 - Library: `i18next` + `react-i18next` + `i18next-browser-languagedetector`
-- Translation files: `public/locales/{lang}/translation.json` (one file per language at MVP; split by namespace if file exceeds 300 keys)
+- Translation files: `public/locales/{lang}/translation.json` for `en`, `az`, `ru`, `uk`, `ka`, `tr`, `uz`, `tk`, and `kk` (one file per language at MVP; split by namespace if file exceeds 300 keys)
 - Use the `t('key')` hook exclusively; no string literals in JSX.
 - Run `i18next-scanner` as a pre-commit hook to catch missing keys.
 
@@ -621,7 +627,8 @@ The matching engine resolves both `fromCity` and `toCity` through the alias tabl
 
 - Azerbaijan country code: **+994**
 - Local mobile prefixes: 050, 051, 055, 060, 070, 077, 099
-- Normalise on input to **E.164** (`+994XXXXXXXXX`). E.164 is the canonical format.
+- Normalise on input to **E.164**. An Azerbaijan number is `+994XXXXXXXXX`. E.164 is the canonical format.
+- The web sign-in country list is Azerbaijan (`AZ`, +994), Georgia (`GE`, +995), Kazakhstan (`KZ`, +7), Poland (`PL`, +48), Russia (`RU`, +7), Turkey (`TR`, +90), Turkmenistan (`TM`, +993), Ukraine (`UA`, +380), and Uzbekistan (`UZ`, +998). Poland is included with the countries that match the launch languages. English has no single country. A supported browser region selects the country; otherwise the UI language does. The screen sends E.164 for the selected country. `PhoneNumber.Parse` on the API still accepts any valid libphonenumber value.
 - Store that E.164 value **encrypted at rest**. OTP and contact deeplinks (WhatsApp, Telegram, SMS, Call, Email) need the real number, so the stored value must be reversible. A one-way hash cannot be decrypted and would break those flows.
 - Show only the last 4 digits in the UI. National format (`055 XXX XX XX`) remains the libphonenumber formatting rule for parsing, validation, and formatting.
 - Use `libphonenumber-csharp` (backend) and `libphonenumber-js` (web/React) for parsing, validation, and formatting
@@ -651,11 +658,11 @@ The matching engine resolves both `fromCity` and `toCity` through the alias tabl
 - Source of truth language: **English** (all new strings added in English first)
 - Translation memory tool: **Tolgee** (free self-hosted) or **Weblate** — pick one and add to Phase 0 setup
 - `.resx` and `translation.json` files are auto-exported from the translation tool; do not edit them manually in PRs
-- Add a CI check that fails the build if any translation key present in `en` is missing from `az` or `ru`
+- Add a CI check that fails the build if any translation key present in `en` is missing from another supported web locale
 
 ### 14.9 Content & UX Notes
 
-- All marketing copy, onboarding text, and error messages must be reviewed by a native Azerbaijani speaker before v1 launch
+- All marketing copy, onboarding text, and error messages must be reviewed by a native speaker of each launch language before v1 launch
 - Avoid idioms in English source strings — keep them literal so translation is unambiguous
 - Right-to-left layout is **not** required at v1 but the CSS must not hard-code `left`/`right` directional properties — use logical properties (`margin-inline-start`, `padding-inline-end`) from day one so RTL can be added later without a rewrite
 

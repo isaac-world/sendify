@@ -1,20 +1,39 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
+import { GuestRoute, ProtectedRoute } from './layout/guards.tsx'
 import { RootLayout } from './layout/RootLayout.tsx'
+import { OtpVerificationPage } from './pages/auth/OtpVerificationPage.tsx'
+import { PhoneEntryPage } from './pages/auth/PhoneEntryPage.tsx'
 import { AboutPage } from './pages/AboutPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
+import { DashboardPlaceholder, SenderPlaceholder, TravelerPlaceholder } from './pages/placeholders.tsx'
+
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route element={<RootLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route element={<GuestRoute />}>
+          <Route path="login" element={<PhoneEntryPage />} />
+          <Route path="login/verify" element={<OtpVerificationPage />} />
+        </Route>
+        <Route element={<ProtectedRoute />}>
+          <Route path="dashboard" element={<DashboardPlaceholder />} />
+          <Route path="traveler" element={<TravelerPlaceholder />} />
+          <Route path="sender" element={<SenderPlaceholder />} />
+        </Route>
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  )
+}
 
 export function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<RootLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="about" element={<AboutPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   )
 }

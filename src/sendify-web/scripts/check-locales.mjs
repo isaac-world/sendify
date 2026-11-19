@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -24,7 +24,12 @@ function readKeys(language) {
 const english = readKeys('en')
 let failed = false
 
-for (const language of ['az', 'ru']) {
+const languages = readdirSync(localesRoot, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && entry.name !== 'en')
+  .map((entry) => entry.name)
+  .sort()
+
+for (const language of languages) {
   const keys = new Set(readKeys(language))
   const missing = english.filter((key) => !keys.has(key))
   const extra = [...keys].filter((key) => !english.includes(key))
