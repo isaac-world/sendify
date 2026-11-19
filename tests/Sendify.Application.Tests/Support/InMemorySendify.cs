@@ -230,7 +230,7 @@ public sealed class AppHarness
         var text = new ErrorText();
         var issuer = new OtpIssuer();
         var matching = new MatchingService();
-        RequestOtp = new RequestRegistrationOtpHandler(Users, Challenges, OtpSender, Database, Clock, text, issuer);
+        RequestOtp = new RequestRegistrationOtpHandler(Challenges, OtpSender, Database, Clock, text, issuer);
         VerifyOtp = new VerifyRegistrationOtpHandler(Users, Challenges, RefreshTokens, new TestAccessTokenIssuer(), Database, Clock, text);
         PostTrip = new PostTripHandler(Users, Trips, Database, Clock, text);
         ChangeTripStatus = new ChangeTripStatusHandler(Trips, Database, text);

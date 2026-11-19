@@ -1,6 +1,6 @@
 Feature: User registration via mobile OTP
 
-  Scenario: Valid Azerbaijan number registers and returns tokens
+  Scenario: New user registers
     Given a phone number "+994501234567" is not registered
     When the sender requests a registration OTP for "+994501234567"
     And the sender submits the issued OTP code
@@ -26,8 +26,15 @@ Feature: User registration via mobile OTP
     Then the request is rejected with code "phone.invalid"
     And no OTP is issued
 
-  Scenario: Duplicate registration of an existing user is rejected
+  Scenario: Existing user can request an OTP
     Given a user is already registered with phone "+994501234567"
     When the sender requests a registration OTP for "+994501234567"
-    Then the request is rejected with code "user.phone_already_registered"
+    Then the OTP request is accepted
     And the existing user remains the only user for that phone
+
+  Scenario: Existing user signs in again
+    Given a user is already registered with phone "+994501234567"
+    When the sender requests a registration OTP for "+994501234567"
+    And the sender submits the issued OTP code
+    Then the existing user remains the only user for that phone
+    And a new access token and refresh token are issued for the same user

@@ -9,7 +9,6 @@ namespace Sendify.Application.Registration;
 
 public sealed class RequestRegistrationOtpHandler
 {
-    private readonly IUserRepository _users;
     private readonly IOtpChallengeRepository _challenges;
     private readonly IOtpSender _sender;
     private readonly IUnitOfWork _unitOfWork;
@@ -18,7 +17,6 @@ public sealed class RequestRegistrationOtpHandler
     private readonly OtpIssuer _issuer;
 
     public RequestRegistrationOtpHandler(
-        IUserRepository users,
         IOtpChallengeRepository challenges,
         IOtpSender sender,
         IUnitOfWork unitOfWork,
@@ -26,7 +24,6 @@ public sealed class RequestRegistrationOtpHandler
         IErrorText text,
         OtpIssuer issuer)
     {
-        _users = users;
         _challenges = challenges;
         _sender = sender;
         _unitOfWork = unitOfWork;
@@ -36,9 +33,9 @@ public sealed class RequestRegistrationOtpHandler
     }
 
     /// <summary>
-    /// Issues a 6-digit registration code for a phone number that is not yet registered.
+    /// Issues a 6-digit code for a valid phone number. A new number and an existing number receive the same receipt.
     /// </summary>
-    /// <param name="command">The phone number to register.</param>
+    /// <param name="command">The phone number that should receive the code.</param>
     /// <param name="cancellationToken">Token that cancels the operation.</param>
     /// <returns>The challenge id and expiry. The plaintext code is only sent through <see cref="IOtpSender"/>.</returns>
     public async Task<AppResult<OtpRequestReceipt>> Handle(
@@ -49,12 +46,6 @@ public sealed class RequestRegistrationOtpHandler
         if (phone.IsFailure)
         {
             return ApplicationErrors.FromDomain<OtpRequestReceipt>(Result<OtpRequestReceipt>.Fail(phone.Errors), _text);
-        }
-
-        var existing = await _users.FindByPhoneAsync(phone.Value, cancellationToken);
-        if (existing is not null)
-        {
-            return ApplicationErrors.Fail<OtpRequestReceipt>(ErrorCodes.UserPhoneAlreadyRegistered, _text);
         }
 
         var since = _clock.UtcNow.Subtract(OtpPolicy.SendWindow);

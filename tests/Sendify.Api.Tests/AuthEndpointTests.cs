@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 
 using Sendify.Api.Tests.Support;
 using Sendify.Domain.Common;
@@ -53,15 +54,102 @@ public sealed class AuthEndpointTests
     }
 
     [Fact]
-    public async Task Send_WhenPhoneIsAlreadyRegistered_Returns409()
+    public async Task SendAndVerify_WhenPhoneIsAlreadyRegistered_SignsInTheSameUser()
+    {
+        var (phone, first) = await AuthFlow.RegisterAsync(_client, _factory.Otp);
+
+        using var send = await _client.PostAsJsonAsync("/api/v1/auth/otp/send", new SendOtpRequest(phone));
+        var sendText = await send.Content.ReadAsStringAsync();
+        using var sendDocument = JsonDocument.Parse(sendText);
+
+        send.StatusCode.Should().Be(HttpStatusCode.OK);
+        sendDocument.RootElement.EnumerateObject().Select(property => property.Name).Should().Equal("expiresAt");
+        sendDocument.RootElement.GetProperty("expiresAt").GetDateTimeOffset()
+            .Should().Be(_factory.Clock.UtcNow.Add(OtpPolicy.Lifetime));
+        sendText.Should().NotContain(_factory.Otp.CodeFor(phone));
+        sendText.Should().NotContain(phone);
+
+        using var verify = await _client.PostAsJsonAsync(
+            "/api/v1/auth/otp/verify",
+            new VerifyOtpRequest(phone, _factory.Otp.CodeFor(phone)));
+        var verifyText = await verify.Content.ReadAsStringAsync();
+        var session = JsonSerializer.Deserialize<TokenResponse>(verifyText, JsonSerializerOptions.Web);
+
+        verify.StatusCode.Should().Be(HttpStatusCode.OK);
+        session.Should().NotBeNull();
+        session!.UserId.Should().Be(first.UserId);
+        session.AccessToken.Should().NotBe(first.AccessToken);
+        session.RefreshToken.Should().NotBe(first.RefreshToken);
+        session.PhoneLast4.Should().Be(phone[^4..]);
+        verifyText.Should().NotContain(phone);
+    }
+
+    [Fact]
+    public async Task Verify_WhenTwoRequestsCreateTheSamePhone_BothReachTheSameUser()
+    {
+        var phone = PhoneFactory.Next();
+        using var sent = await _client.PostAsJsonAsync("/api/v1/auth/otp/send", new SendOtpRequest(phone));
+        sent.StatusCode.Should().Be(HttpStatusCode.OK);
+        var code = _factory.Otp.CodeFor(phone);
+
+        var firstTask = _client.PostAsJsonAsync("/api/v1/auth/otp/verify", new VerifyOtpRequest(phone, code));
+        var secondTask = _client.PostAsJsonAsync("/api/v1/auth/otp/verify", new VerifyOtpRequest(phone, code));
+        using var first = await firstTask;
+        using var second = await secondTask;
+        var firstText = await first.Content.ReadAsStringAsync();
+        var secondText = await second.Content.ReadAsStringAsync();
+
+        first.StatusCode.Should().Be(HttpStatusCode.OK, firstText);
+        second.StatusCode.Should().BeOneOf(HttpStatusCode.OK, HttpStatusCode.Unauthorized);
+        firstText.Should().NotContain(phone);
+        secondText.Should().NotContain(phone);
+
+        var created = JsonSerializer.Deserialize<TokenResponse>(firstText, JsonSerializerOptions.Web);
+        created.Should().NotBeNull();
+        created!.PhoneLast4.Should().Be(phone[^4..]);
+        if (second.StatusCode == HttpStatusCode.OK)
+        {
+            var signedIn = JsonSerializer.Deserialize<TokenResponse>(secondText, JsonSerializerOptions.Web);
+            signedIn!.UserId.Should().Be(created.UserId);
+            signedIn.RefreshToken.Should().NotBe(created.RefreshToken);
+        }
+        else
+        {
+            using var problem = JsonDocument.Parse(secondText);
+            problem.RootElement.GetProperty("errors")[0].GetProperty("code").GetString()
+                .Should().Be(ErrorCodes.OtpAlreadyUsed);
+        }
+    }
+
+    [Fact]
+    public async Task Verify_WhenNoCodeWasSent_Returns401ForAnUnknownPhone()
+    {
+        var phone = PhoneFactory.Next();
+
+        using var response = await _client.PostAsJsonAsync("/api/v1/auth/otp/verify", new VerifyOtpRequest(phone, "000000"));
+        var text = await response.Content.ReadAsStringAsync();
+        using var document = JsonDocument.Parse(text);
+
+        response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+        document.RootElement.GetProperty("errors")[0].GetProperty("code").GetString().Should().Be(ErrorCodes.OtpNotFound);
+        text.Should().NotContain(phone);
+    }
+
+    [Fact]
+    public async Task Send_WhenAnExistingPhoneHitsTheHourlyLimit_Returns429()
     {
         var (phone, _) = await AuthFlow.RegisterAsync(_client, _factory.Otp);
+        for (var attempt = 1; attempt < OtpPolicy.MaxSendsPerWindow; attempt++)
+        {
+            using var sent = await _client.PostAsJsonAsync("/api/v1/auth/otp/send", new SendOtpRequest(phone));
+            sent.StatusCode.Should().Be(HttpStatusCode.OK);
+        }
 
         using var response = await _client.PostAsJsonAsync("/api/v1/auth/otp/send", new SendOtpRequest(phone));
         var body = await ApiJson.ReadAsync(response);
 
-        response.StatusCode.Should().Be(HttpStatusCode.Conflict);
-        ApiJson.Code(body).Should().Be(ErrorCodes.UserPhoneAlreadyRegistered);
+        response.StatusCode.Should().Be(HttpStatusCode.TooManyRequests);
+        ApiJson.Code(body).Should().Be(ErrorCodes.OtpRateLimited);
     }
 
     [Fact]

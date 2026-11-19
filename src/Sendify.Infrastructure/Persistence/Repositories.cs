@@ -193,6 +193,15 @@ public sealed class EfUnitOfWork : IUnitOfWork
         }
         catch (DbUpdateException exception) when (IsDuplicatePhone(exception))
         {
+            // The failed insert stays Added. Detach it so this request can save a different row.
+            foreach (var entry in _context.ChangeTracker.Entries().ToList())
+            {
+                if (entry.State == EntityState.Added)
+                {
+                    entry.State = EntityState.Detached;
+                }
+            }
+
             throw new DuplicatePhoneException();
         }
     }
