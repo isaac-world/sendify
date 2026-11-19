@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 
 export const supportedLocales = [
-  { code: 'en', labelKey: 'locale.en' },
   { code: 'az', labelKey: 'locale.az' },
+  { code: 'en', labelKey: 'locale.en' },
   { code: 'ru', labelKey: 'locale.ru' },
 ] as const
 

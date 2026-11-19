@@ -8,7 +8,7 @@ type UiState = {
 }
 
 function currentLocale(): string {
-  return i18n.resolvedLanguage ?? i18n.language ?? 'en'
+  return i18n.resolvedLanguage ?? i18n.language ?? 'az'
 }
 
 export const useUiStore = create<UiState>(() => ({

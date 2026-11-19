@@ -1,26 +1,34 @@
 import i18n from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
-import HttpBackend from 'i18next-http-backend'
 import { initReactI18next } from 'react-i18next'
 
+import az from '../../public/locales/az/translation.json'
+import en from '../../public/locales/en/translation.json'
+import ru from '../../public/locales/ru/translation.json'
+
+export const localeStorageKey = 'sendify.locale'
+export const defaultLocale = 'az'
+export const supportedLocales = ['az', 'en', 'ru'] as const
+
 void i18n
-  .use(HttpBackend)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    fallbackLng: 'en',
-    supportedLngs: ['en', 'az', 'ru'],
+    resources: {
+      az: { translation: az },
+      en: { translation: en },
+      ru: { translation: ru },
+    },
+    fallbackLng: defaultLocale,
+    supportedLngs: [...supportedLocales],
     nonExplicitSupportedLngs: true,
     load: 'languageOnly',
     ns: ['translation'],
     defaultNS: 'translation',
-    backend: {
-      loadPath: '/locales/{{lng}}/translation.json',
-    },
     detection: {
-      order: ['localStorage', 'navigator'],
+      order: ['localStorage'],
       caches: ['localStorage'],
-      lookupLocalStorage: 'sendify.locale',
+      lookupLocalStorage: localeStorageKey,
     },
     interpolation: {
       escapeValue: false,

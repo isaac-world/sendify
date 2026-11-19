@@ -6,11 +6,15 @@
   "nav": {
     "label": "Əsas",
     "home": "Ana səhifə",
-    "about": "Haqqında"
+    "about": "Haqqında",
+    "signIn": "Daxil ol",
+    "dashboard": "Panel"
   },
   "home": {
     "title": "Bağlamanı artıq səyahət edən biri ilə göndər.",
-    "body": "Bu veb qabıq v1 üçün başlanğıcdır. Səfər elanı, göndəriş sorğusu və əlaqə sonrakı mərhələdə gəlir."
+    "body": "Azərbaycan telefon nömrəsi ilə daxil olun. Səfər elanı, göndəriş sorğusu və əlaqə sonrakı dəyişiklikdə gəlir.",
+    "signIn": "Telefon nömrəsi ilə davam et",
+    "continue": "Panelə keç"
   },
   "about": {
     "title": "Bir hesab, iki rol",
@@ -27,5 +31,93 @@
   "notFound": {
     "title": "Bu səhifə yoxdur.",
     "body": "Keçid bu qabıqda olan bir səhifəyə uyğun gəlmir."
+  },
+  "auth": {
+    "signOut": "Çıxış",
+    "signingOut": "Çıxış edilir",
+    "signedInAs": "Daxil olmusunuz, nömrə {{last4}} ilə bitir",
+    "sessionLoading": "Sessiya yoxlanılır."
+  },
+  "phone": {
+    "title": "Telefon nömrənizi daxil edin",
+    "body": "Sendify Azərbaycan mobil nömrəsinə {{length}} rəqəmli kod göndərir.",
+    "countryLabel": "Ölkə kodu",
+    "countryOption": "Azərbaycan, +994",
+    "numberLabel": "Telefon nömrəsi",
+    "hint": "Milli format, məsələn 050 123 45 67. Prefikslər: 050, 051, 055, 060, 070, 077, 099.",
+    "submit": "Kodu göndər",
+    "submitting": "Kod göndərilir"
+  },
+  "otp": {
+    "title": "Kodu daxil edin",
+    "body": "{{last4}} ilə bitən nömrə üçün {{length}} rəqəmli kodu daxil edin. Kod {{minutes}} dəqiqə etibarlıdır.",
+    "codeLabel": "Təsdiq kodu",
+    "submit": "Təsdiqlə",
+    "submitting": "Kod yoxlanılır",
+    "expiresIn": "Kodun vaxtı {{time}} sonra bitir",
+    "expired": "Bu kodun vaxtı bitib. Yeni kod istəyin.",
+    "resend": "Kodu yenidən göndər",
+    "resending": "Yeni kod göndərilir",
+    "sendsUsed": "Bu saat ərzində {{max}} koddan {{count}} istifadə olunub.",
+    "resendLimit": "Bu saat ərzində {{max}} kod istifadə etmisiniz. Sonra yenidən cəhd edin.",
+    "attempts": "{{maxAttempts}} dəfə cəhd edə bilərsiniz. Üçüncü səhv kod bu kodu kilidləyir.",
+    "changeNumber": "Başqa nömrə istifadə et"
+  },
+  "placeholder": {
+    "badge": "Placeholder"
+  },
+  "dashboard": {
+    "title": "Panel",
+    "body": "Bu səhifə müvəqqətidir. Səyahətçi paneli və göndərən paneli bu versiyada yoxdur.",
+    "linksLabel": "Müvəqqəti səhifələr",
+    "travelerLink": "Səyahətçi səhifəsi",
+    "senderLink": "Göndərən səhifəsi"
+  },
+  "traveler": {
+    "title": "Səyahətçi",
+    "body": "Bu səhifə müvəqqətidir. Səfər elanı bu versiyada yoxdur."
+  },
+  "sender": {
+    "title": "Göndərən",
+    "body": "Bu səhifə müvəqqətidir. Göndəriş sorğusu bu versiyada yoxdur."
+  },
+  "errors": {
+    "network": "Xidmətə qoşulmaq olmadı.",
+    "phone": {
+      "required": "Telefon nömrəsini daxil edin.",
+      "invalid": "Düzgün Azərbaycan mobil nömrəsi daxil edin."
+    },
+    "user": {
+      "phone_already_registered": "Bu nömrə artıq qeydiyyatdan keçib. Yenidən daxil olmaq hələ mümkün deyil."
+    },
+    "otp": {
+      "expired": "Bu kodun vaxtı bitib. Yeni kod istəyin.",
+      "incorrect": "Bu kod düzgün deyil.",
+      "locked": "Səhv cəhdlər çoxdur. Bu kod kilidlənib.",
+      "not_found": "Kodu daxil etməzdən əvvəl kod istəyin.",
+      "rate_limited": "Bir saat ərzində yalnız 3 kod istəyə bilərsiniz. Sonra yenidən cəhd edin.",
+      "already_used": "Bu kod artıq istifadə olunub. Yeni kod istəyin.",
+      "code_invalid": "6 rəqəmli kodu daxil edin.",
+      "delivery_unavailable": "Təsdiq kodu göndərilmədi. Sonra yenidən cəhd edin."
+    },
+    "refresh_token": {
+      "required": "Sessiya tapılmadı. Yenidən daxil olun.",
+      "already_revoked": "Sessiya artıq bitib. Yenidən daxil olun.",
+      "invalid": "Sessiya etibarlı deyil. Yenidən daxil olun.",
+      "expired": "Sessiyanın vaxtı bitib. Yenidən daxil olun.",
+      "reused": "Sessiya təhlükəsizlik üçün bitirildi. Yenidən daxil olun."
+    },
+    "auth": {
+      "required": "Davam etmək üçün daxil olun."
+    },
+    "request": {
+      "invalid": "Sorğu düzgün deyil."
+    },
+    "unexpected": {
+      "error": "Xəta baş verdi. Yenidən cəhd edin."
+    },
+    "api": {
+      "not_configured": "Xidmət hazırda əlçatan deyil."
+    }
   }
 }

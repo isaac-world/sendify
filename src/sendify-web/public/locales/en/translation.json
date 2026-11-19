@@ -6,11 +6,15 @@
   "nav": {
     "label": "Main",
     "home": "Home",
-    "about": "About"
+    "about": "About",
+    "signIn": "Sign in",
+    "dashboard": "Dashboard"
   },
   "home": {
     "title": "Send a parcel with someone who is already traveling.",
-    "body": "This web shell is the v1 starting point. Posting a trip, posting a send request, and contact come in a later phase."
+    "body": "Sign in with an Azerbaijan phone number. Posting a trip, posting a send request, and contact come in a later change.",
+    "signIn": "Continue with your phone number",
+    "continue": "Go to the dashboard"
   },
   "about": {
     "title": "One account, two roles",
@@ -27,5 +31,93 @@
   "notFound": {
     "title": "This page is not available.",
     "body": "The link does not match a page in this shell."
+  },
+  "auth": {
+    "signOut": "Sign out",
+    "signingOut": "Signing out",
+    "signedInAs": "Signed in, number ending {{last4}}",
+    "sessionLoading": "Checking your session."
+  },
+  "phone": {
+    "title": "Enter your phone number",
+    "body": "Sendify sends a {{length}}-digit code to an Azerbaijan mobile number.",
+    "countryLabel": "Country code",
+    "countryOption": "Azerbaijan, +994",
+    "numberLabel": "Phone number",
+    "hint": "National format, for example 050 123 45 67. Prefixes: 050, 051, 055, 060, 070, 077, 099.",
+    "submit": "Send code",
+    "submitting": "Sending code"
+  },
+  "otp": {
+    "title": "Enter the code",
+    "body": "Enter the {{length}}-digit code for the number ending {{last4}}. The code is valid for {{minutes}} minutes.",
+    "codeLabel": "Verification code",
+    "submit": "Verify",
+    "submitting": "Checking the code",
+    "expiresIn": "Code expires in {{time}}",
+    "expired": "This code has expired. Request a new code.",
+    "resend": "Resend code",
+    "resending": "Sending a new code",
+    "sendsUsed": "{{count}} of {{max}} codes used this hour.",
+    "resendLimit": "You have used {{max}} codes this hour. Try again later.",
+    "attempts": "You can try {{maxAttempts}} times. The third incorrect code locks this code.",
+    "changeNumber": "Use a different number"
+  },
+  "placeholder": {
+    "badge": "Placeholder"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "body": "This page is a placeholder. The traveler dashboard and the sender dashboard are not in this version.",
+    "linksLabel": "Placeholder pages",
+    "travelerLink": "Traveler placeholder",
+    "senderLink": "Sender placeholder"
+  },
+  "traveler": {
+    "title": "Traveler",
+    "body": "This page is a placeholder. Posting a trip is not in this version."
+  },
+  "sender": {
+    "title": "Sender",
+    "body": "This page is a placeholder. Posting a send request is not in this version."
+  },
+  "errors": {
+    "network": "The service could not be reached.",
+    "phone": {
+      "required": "Enter a phone number.",
+      "invalid": "Enter a valid Azerbaijan mobile number."
+    },
+    "user": {
+      "phone_already_registered": "This number is already registered. Signing in again is not available yet."
+    },
+    "otp": {
+      "expired": "This code has expired. Request a new code.",
+      "incorrect": "That code is not correct.",
+      "locked": "Too many incorrect attempts. This code is locked.",
+      "not_found": "Request a code before you enter one.",
+      "rate_limited": "You can request only 3 codes per hour. Try again later.",
+      "already_used": "This code was already used. Request a new code.",
+      "code_invalid": "Enter the 6-digit code.",
+      "delivery_unavailable": "The verification code could not be sent. Try again later."
+    },
+    "refresh_token": {
+      "required": "Your session is missing. Sign in again.",
+      "already_revoked": "Your session is no longer valid. Sign in again.",
+      "invalid": "Your session is no longer valid. Sign in again.",
+      "expired": "Your session has expired. Sign in again.",
+      "reused": "Your session was ended for safety. Sign in again."
+    },
+    "auth": {
+      "required": "Sign in to continue."
+    },
+    "request": {
+      "invalid": "The request was not valid."
+    },
+    "unexpected": {
+      "error": "Something went wrong. Try again."
+    },
+    "api": {
+      "not_configured": "The service is not available right now."
+    }
   }
 }
