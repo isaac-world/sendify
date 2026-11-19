@@ -627,7 +627,8 @@ The matching engine resolves both `fromCity` and `toCity` through the alias tabl
 
 - Azerbaijan country code: **+994**
 - Local mobile prefixes: 050, 051, 055, 060, 070, 077, 099
-- Normalise on input to **E.164** (`+994XXXXXXXXX`). E.164 is the canonical format.
+- Normalise on input to **E.164**. An Azerbaijan number is `+994XXXXXXXXX`. E.164 is the canonical format.
+- The web sign-in country list is Azerbaijan (`AZ`, +994), Georgia (`GE`, +995), Kazakhstan (`KZ`, +7), Poland (`PL`, +48), Russia (`RU`, +7), Turkey (`TR`, +90), Turkmenistan (`TM`, +993), Ukraine (`UA`, +380), and Uzbekistan (`UZ`, +998). Poland is included with the countries that match the launch languages. English has no single country. A supported browser region selects the country; otherwise the UI language does. The screen sends E.164 for the selected country. `PhoneNumber.Parse` on the API still accepts any valid libphonenumber value.
 - Store that E.164 value **encrypted at rest**. OTP and contact deeplinks (WhatsApp, Telegram, SMS, Call, Email) need the real number, so the stored value must be reversible. A one-way hash cannot be decrypted and would break those flows.
 - Show only the last 4 digits in the UI. National format (`055 XXX XX XX`) remains the libphonenumber formatting rule for parsing, validation, and formatting.
 - Use `libphonenumber-csharp` (backend) and `libphonenumber-js` (web/React) for parsing, validation, and formatting

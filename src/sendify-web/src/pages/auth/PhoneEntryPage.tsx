@@ -5,16 +5,33 @@ import { useLocation, useNavigate } from 'react-router-dom'
 
 import { sendRegistrationOtp } from '../../api/endpoints.ts'
 import { messageKeyForCode } from '../../api/errors.ts'
-import { otpCodeLength, parseAzerbaijanPhone } from '../../auth/phone.ts'
+import {
+  callingCodeFor,
+  defaultPhoneCountry,
+  isPhoneCountry,
+  otpCodeLength,
+  parsePhone,
+  phoneCountries,
+  type PhoneCountry,
+} from '../../auth/phone.ts'
 import { translateApiError } from '../../i18n/translateError.ts'
+import { readNavigatorLanguages } from '../../i18n/supportedLocales.ts'
 import { useAuthStore } from '../../stores/authStore.ts'
+import { useUiStore } from '../../stores/uiStore.ts'
 import { fieldClass, primaryButtonClass } from '../../ui/classes.ts'
 
 export function PhoneEntryPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
+  const locale = useUiStore((state) => state.locale)
   const startPending = useAuthStore((state) => state.startPending)
+  const [country, setCountry] = useState<PhoneCountry | ''>(() =>
+    defaultPhoneCountry({
+      locale: useUiStore.getState().locale,
+      navigatorLanguages: readNavigatorLanguages(),
+    }),
+  )
   const [nationalNumber, setNationalNumber] = useState('')
   const [error, setError] = useState<string | null>(null)
   const sendCode = useMutation({
@@ -23,7 +40,7 @@ export function PhoneEntryPage() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const parsed = parseAzerbaijanPhone(nationalNumber)
+    const parsed = parsePhone(nationalNumber, country)
     if (!parsed.ok) {
       setError(t(messageKeyForCode(parsed.code)))
       return
@@ -55,8 +72,32 @@ export function PhoneEntryPage() {
           <label htmlFor="country-code" className="font-semibold">
             {t('phone.countryLabel')}
           </label>
-          <select id="country-code" name="country" className={fieldClass} defaultValue="AZ">
-            <option value="AZ">{t('phone.countryOption')}</option>
+          <select
+            id="country-code"
+            name="country"
+            className={fieldClass}
+            value={country}
+            onChange={(event) => {
+              const next = event.target.value
+              setCountry(isPhoneCountry(next) ? next : '')
+              setError(null)
+            }}
+          >
+            <option value="">{t('phone.countryPlaceholder')}</option>
+            {phoneCountries
+              .map((item) => ({
+                ...item,
+                label: t('phone.countryOption', {
+                  country: t(`phone.countries.${item.code}`),
+                  callingCode: item.callingCode,
+                }),
+              }))
+              .sort((left, right) => left.label.localeCompare(right.label, locale))
+              .map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.label}
+                </option>
+              ))}
           </select>
         </div>
         <div className="flex flex-col gap-2">
@@ -76,10 +117,13 @@ export function PhoneEntryPage() {
             aria-describedby={error ? 'phone-hint phone-error' : 'phone-hint'}
             onChange={(event) => {
               setNationalNumber(event.target.value)
+              setError(null)
             }}
           />
           <p id="phone-hint" className="text-sm leading-relaxed">
-            {t('phone.hint')}
+            {country
+              ? t('phone.hint', { country: t(`phone.countries.${country}`), callingCode: callingCodeFor(country) })
+              : t('phone.hintEmpty')}
           </p>
         </div>
         {error ? (

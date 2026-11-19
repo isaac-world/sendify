@@ -38,7 +38,7 @@ When the connection string or any key is empty, the host starts without opening 
 
 ## Web app
 
-From `src/sendify-web`, `npm run dev` serves the app on port 5173 and proxies `/api` to `http://localhost:5048`. Start the API with `dotnet run --project src/Sendify.Api --launch-profile http` in another terminal. Sign in with an Azerbaijan number and copy the code from the API log. The verify screen shows the last 4 digits. Details and the optional `VITE_API_BASE_URL` setting are in [src/sendify-web/README.md](../../src/sendify-web/README.md).
+From `src/sendify-web`, `npm run dev` serves the app on port 5173 and proxies `/api` to `http://localhost:5048`. Start the API with `dotnet run --project src/Sendify.Api --launch-profile http` in another terminal. Sign in with a supported country number, for example an Azerbaijan number, and copy the code from the API log. The verify screen shows the last 4 digits. Details and the optional `VITE_API_BASE_URL` setting are in [src/sendify-web/README.md](../../src/sendify-web/README.md).
 
 The first visit follows the browser language and falls back to English. The header lists English, Azerbaijani, Russian, Ukrainian, Georgian, Turkish, Uzbek, Turkmen, and Kazakh. The choice is stored in `localStorage`. Strings live in `public/locales/{lang}/translation.json`. `npm run lint` fails when a key in `en` is missing from another locale. `npm test` runs Vitest.
 

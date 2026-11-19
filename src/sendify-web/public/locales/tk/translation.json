@@ -12,7 +12,7 @@
   },
   "home": {
     "title": "Bukjany eýýäm ýola çykan biri bilen iberiň.",
-    "body": "Azerbaýjan telefon belgisi bilen giriň. Syýahat bildirişi, iberiş haýyşy we habarlaşmak indiki üýtgeşmede geler.",
+    "body": "Telefon belgiňiz bilen giriň. Syýahat bildirişi, iberiş haýyşy we habarlaşmak indiki üýtgeşmede geler.",
     "signIn": "Telefon belgisi bilen dowam ediň",
     "continue": "Panele geçiň"
   },
@@ -46,13 +46,26 @@
   },
   "phone": {
     "title": "Telefon belgiňizi giriziň",
-    "body": "Sendify Azerbaýjan mobil belgisine {{length}} sanly kod iberýär.",
+    "body": "Sendify girizen telefon belgiňize {{length}} sanly kod iberýär.",
     "countryLabel": "Ýurt kody",
-    "countryOption": "Azerbaýjan, +994",
+    "countryOption": "{{country}}, {{callingCode}}",
     "numberLabel": "Telefon belgisi",
-    "hint": "Milli format, mysal üçin 050 123 45 67. Prefiksler: 050, 051, 055, 060, 070, 077, 099.",
+    "hint": "{{country}} üçin belgini milli formatda giriziň. {{callingCode}} goşulýar.",
     "submit": "Kody iber",
-    "submitting": "Kod iberilýär"
+    "submitting": "Kod iberilýär",
+    "countryPlaceholder": "Ýurt saýlaň",
+    "countries": {
+      "AZ": "Azerbaýjan",
+      "GE": "Gruziýa",
+      "KZ": "Gazagystan",
+      "PL": "Polşa",
+      "RU": "Russiýa",
+      "TM": "Türkmenistan",
+      "TR": "Türkiýe",
+      "UA": "Ukraina",
+      "UZ": "Özbegistan"
+    },
+    "hintEmpty": "Ýurt saýlaň, soňra belgini milli formatda giriziň."
   },
   "otp": {
     "title": "Kody giriziň",
@@ -91,7 +104,8 @@
     "network": "Hyzmata birigip bolmady.",
     "phone": {
       "required": "Telefon belgisini giriziň.",
-      "invalid": "Dogry Azerbaýjan mobil belgisini giriziň."
+      "invalid": "Saýlanan ýurt üçin dogry telefon belgisini giriziň.",
+      "country_required": "Ýurt saýlaň."
     },
     "user": {
       "phone_already_registered": "Bu belgi eýýäm hasaba alyndy. Täzeden girmek entek ýok."

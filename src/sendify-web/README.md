@@ -36,7 +36,7 @@ Leave the variable empty to use the proxy. Use `http://localhost:8080` when the 
 
 1. Start the API with `ASPNETCORE_ENVIRONMENT=Development`. The http launch profile does that.
 2. Open the app and choose **Sign in**.
-3. Leave the country code on Azerbaijan, +994. Enter a national number such as `050 123 45 67`.
+3. Choose a country. The list is Azerbaijan, Georgia, Kazakhstan, Poland, Russia, Turkey, Turkmenistan, Ukraine, and Uzbekistan. A browser region such as `pl-PL` selects Poland. English with no matching region leaves the country empty. Enter a national number, for example `050 123 45 67` for Azerbaijan or `512 345 678` for Poland.
 4. In the API log, copy the code from `Development OTP for phone ending {Last4} is {Code}`. The HTTP response does not contain the code.
 5. Enter the 6-digit code. The screen shows the last 4 digits of the number and a 5-minute countdown.
 6. A correct code opens the placeholder dashboard. The header shows the same last 4 digits. **Sign out** returns to the home page.

@@ -39,6 +39,8 @@ function sessionFixture() {
 describe('auth screens', () => {
   beforeEach(async () => {
     sessionStorage.clear()
+    Object.defineProperty(navigator, 'language', { configurable: true, value: 'en-US' })
+    Object.defineProperty(navigator, 'languages', { configurable: true, value: ['en-US', 'en'] })
     localStorage.setItem(localeStorageKey, 'en')
     await i18n.changeLanguage('en')
     useAuthStore.setState({ status: 'anonymous', session: null, pendingOtp: null })
@@ -78,15 +80,29 @@ describe('auth screens', () => {
     const user = userEvent.setup()
     renderApp('/login')
 
-    expect(await screen.findByRole('combobox', { name: 'Country code' })).toHaveValue('AZ')
+    const country = await screen.findByRole('combobox', { name: 'Country code' })
+    expect(country).toHaveValue('')
+    expect(screen.getByRole('option', { name: 'Poland, +48' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Ukraine, +380' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Georgia, +995' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Turkey, +90' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Uzbekistan, +998' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Turkmenistan, +993' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Kazakhstan, +7' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Russia, +7' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Send code' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Choose a country.')
+
+    await user.selectOptions(country, 'AZ')
     await user.click(screen.getByRole('button', { name: 'Send code' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Enter a phone number.')
 
     await user.type(screen.getByLabelText('Phone number'), '123')
     await user.click(screen.getByRole('button', { name: 'Send code' }))
-    expect(await screen.findByRole('alert')).toHaveTextContent('Enter a valid Azerbaijan mobile number.')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Enter a valid phone number for the selected country.')
 
     await user.clear(screen.getByLabelText('Phone number'))
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     await user.type(screen.getByLabelText('Phone number'), '0501234567')
     await user.click(screen.getByRole('button', { name: 'Send code' }))
 
@@ -109,6 +125,7 @@ describe('auth screens', () => {
     const user = userEvent.setup()
     renderApp('/login')
 
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'AZ')
     await user.type(await screen.findByLabelText('Phone number'), '0501234567')
     await user.click(screen.getByRole('button', { name: 'Send code' }))
 
@@ -124,6 +141,7 @@ describe('auth screens', () => {
     const user = userEvent.setup()
     renderApp('/login')
 
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'AZ')
     await user.type(await screen.findByLabelText('Phone number'), '050 123 45 67')
     await user.click(screen.getByRole('button', { name: 'Send code' }))
     const code = await screen.findByLabelText('Verification code')
@@ -153,6 +171,7 @@ describe('auth screens', () => {
     const user = userEvent.setup()
     renderApp('/login')
 
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'AZ')
     await user.type(await screen.findByLabelText('Phone number'), '0551234567')
     await user.click(screen.getByRole('button', { name: 'Send code' }))
     await screen.findByRole('heading', { name: 'Enter the code' })
@@ -162,11 +181,27 @@ describe('auth screens', () => {
     expect(screen.getByRole('button', { name: 'Resend code' })).toBeDisabled()
   })
 
+  it('sends a code to a Polish number and shows only the last 4 digits', async () => {
+    const user = userEvent.setup()
+    renderApp('/login')
+
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'PL')
+    await user.type(screen.getByLabelText('Phone number'), '512345678')
+    await user.click(screen.getByRole('button', { name: 'Send code' }))
+
+    expect(await screen.findByRole('heading', { name: 'Enter the code' })).toBeInTheDocument()
+    expect(document.body.textContent).toContain('5678')
+    expect(document.body.textContent).not.toContain('512345678')
+    expect(document.body.textContent).not.toContain('+48512345678')
+    expect(sendRegistrationOtp).toHaveBeenCalledWith('+48512345678')
+  })
+
   it('signs in, opens the placeholder dashboard, and signs out', async () => {
     vi.mocked(verifyRegistrationOtp).mockResolvedValue(tokens)
     const user = userEvent.setup()
     renderApp('/login')
 
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'AZ')
     await user.type(await screen.findByLabelText('Phone number'), '0501234567')
     await user.click(screen.getByRole('button', { name: 'Send code' }))
     await user.type(await screen.findByLabelText('Verification code'), '123456')

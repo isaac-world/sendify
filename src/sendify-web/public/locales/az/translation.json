@@ -12,7 +12,7 @@
   },
   "home": {
     "title": "Bağlamanı artıq səyahət edən biri ilə göndər.",
-    "body": "Azərbaycan telefon nömrəsi ilə daxil olun. Səfər elanı, göndəriş sorğusu və əlaqə sonrakı dəyişiklikdə gəlir.",
+    "body": "Telefon nömrənizlə daxil olun. Səfər elanı, göndəriş sorğusu və əlaqə sonrakı dəyişiklikdə gəlir.",
     "signIn": "Telefon nömrəsi ilə davam et",
     "continue": "Panelə keç"
   },
@@ -46,13 +46,26 @@
   },
   "phone": {
     "title": "Telefon nömrənizi daxil edin",
-    "body": "Sendify Azərbaycan mobil nömrəsinə {{length}} rəqəmli kod göndərir.",
+    "body": "Sendify daxil etdiyiniz telefon nömrəsinə {{length}} rəqəmli kod göndərir.",
     "countryLabel": "Ölkə kodu",
-    "countryOption": "Azərbaycan, +994",
+    "countryOption": "{{country}}, {{callingCode}}",
     "numberLabel": "Telefon nömrəsi",
-    "hint": "Milli format, məsələn 050 123 45 67. Prefikslər: 050, 051, 055, 060, 070, 077, 099.",
+    "hint": "{{country}} üçün nömrəni milli formatda daxil edin. {{callingCode}} əlavə olunur.",
     "submit": "Kodu göndər",
-    "submitting": "Kod göndərilir"
+    "submitting": "Kod göndərilir",
+    "countryPlaceholder": "Ölkə seçin",
+    "countries": {
+      "AZ": "Azərbaycan",
+      "GE": "Gürcüstan",
+      "KZ": "Qazaxıstan",
+      "PL": "Polşa",
+      "RU": "Rusiya",
+      "TM": "Türkmənistan",
+      "TR": "Türkiyə",
+      "UA": "Ukrayna",
+      "UZ": "Özbəkistan"
+    },
+    "hintEmpty": "Ölkə seçin, sonra nömrəni milli formatda daxil edin."
   },
   "otp": {
     "title": "Kodu daxil edin",
@@ -91,7 +104,8 @@
     "network": "Xidmətə qoşulmaq olmadı.",
     "phone": {
       "required": "Telefon nömrəsini daxil edin.",
-      "invalid": "Düzgün Azərbaycan mobil nömrəsi daxil edin."
+      "invalid": "Seçilmiş ölkə üçün düzgün telefon nömrəsi daxil edin.",
+      "country_required": "Ölkə seçin."
     },
     "user": {
       "phone_already_registered": "Bu nömrə artıq qeydiyyatdan keçib. Yenidən daxil olmaq hələ mümkün deyil."

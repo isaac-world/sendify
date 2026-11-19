@@ -12,7 +12,7 @@
   },
   "home": {
     "title": "Posilkani allaqachon yoʻlga chiqqan kishi bilan yuboring.",
-    "body": "Ozarbayjon telefon raqami bilan kiring. Sayohat eʼloni, yuborish soʻrovi va aloqa keyingi oʻzgarishda keladi.",
+    "body": "Telefon raqamingiz bilan kiring. Sayohat eʼloni, yuborish soʻrovi va aloqa keyingi oʻzgarishda keladi.",
     "signIn": "Telefon raqami bilan davom eting",
     "continue": "Panelga oʻting"
   },
@@ -46,13 +46,26 @@
   },
   "phone": {
     "title": "Telefon raqamingizni kiriting",
-    "body": "Sendify Ozarbayjon mobil raqamiga {{length}} raqamli kod yuboradi.",
+    "body": "Sendify siz kiritgan telefon raqamiga {{length}} raqamli kod yuboradi.",
     "countryLabel": "Mamlakat kodi",
-    "countryOption": "Ozarbayjon, +994",
+    "countryOption": "{{country}}, {{callingCode}}",
     "numberLabel": "Telefon raqami",
-    "hint": "Milliy format, masalan 050 123 45 67. Prefikslar: 050, 051, 055, 060, 070, 077, 099.",
+    "hint": "{{country}} uchun raqamni milliy formatda kiriting. {{callingCode}} qoʻshiladi.",
     "submit": "Kodni yuborish",
-    "submitting": "Kod yuborilmoqda"
+    "submitting": "Kod yuborilmoqda",
+    "countryPlaceholder": "Mamlakatni tanlang",
+    "countries": {
+      "AZ": "Ozarbayjon",
+      "GE": "Gruziya",
+      "KZ": "Qozogʻiston",
+      "PL": "Polsha",
+      "RU": "Rossiya",
+      "TM": "Turkmaniston",
+      "TR": "Turkiya",
+      "UA": "Ukraina",
+      "UZ": "Oʻzbekiston"
+    },
+    "hintEmpty": "Mamlakatni tanlang, soʻng raqamni milliy formatda kiriting."
   },
   "otp": {
     "title": "Kodni kiriting",
@@ -91,7 +104,8 @@
     "network": "Xizmatga ulanib boʻlmadi.",
     "phone": {
       "required": "Telefon raqamini kiriting.",
-      "invalid": "Toʻgʻri Ozarbayjon mobil raqamini kiriting."
+      "invalid": "Tanlangan mamlakat uchun toʻgʻri telefon raqamini kiriting.",
+      "country_required": "Mamlakatni tanlang."
     },
     "user": {
       "phone_already_registered": "Bu raqam allaqachon roʻyxatdan oʻtgan. Qayta kirish hali mavjud emas."

@@ -322,7 +322,7 @@ cd src/sendify-web
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). Sign in from the home page with an Azerbaijan number. The API log prints the code. The verify screen shows the last 4 digits. A correct code opens the placeholder dashboard. `/traveler` and `/sender` are placeholders. The dev server proxies `/api` to `http://localhost:5048`. Set `VITE_API_BASE_URL` in `src/sendify-web/.env` when the browser should call the API directly. The steps are in [src/sendify-web/README.md](../../src/sendify-web/README.md).
+Open [http://localhost:5173](http://localhost:5173). Sign in from the home page with a supported country number, for example an Azerbaijan number. The API log prints the code. The verify screen shows the last 4 digits. A correct code opens the placeholder dashboard. `/traveler` and `/sender` are placeholders. The dev server proxies `/api` to `http://localhost:5048`. Set `VITE_API_BASE_URL` in `src/sendify-web/.env` when the browser should call the API directly. The steps are in [src/sendify-web/README.md](../../src/sendify-web/README.md).
 
 Run tests. See the next section.
 

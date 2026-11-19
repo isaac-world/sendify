@@ -12,7 +12,7 @@
   },
   "home": {
     "title": "Paketi zaten yola çıkan biriyle gönderin.",
-    "body": "Azerbaycan telefon numarasıyla giriş yapın. Yolculuk ilanı, gönderi isteği ve iletişim sonraki değişiklikte gelir.",
+    "body": "Telefon numaranızla giriş yapın. Yolculuk ilanı, gönderi isteği ve iletişim sonraki değişiklikte gelir.",
     "signIn": "Telefon numarasıyla devam et",
     "continue": "Panoya git"
   },
@@ -46,13 +46,26 @@
   },
   "phone": {
     "title": "Telefon numaranızı girin",
-    "body": "Sendify bir Azerbaycan cep numarasına {{length}} haneli bir kod gönderir.",
+    "body": "Sendify girdiğiniz telefon numarasına {{length}} haneli bir kod gönderir.",
     "countryLabel": "Ülke kodu",
-    "countryOption": "Azerbaycan, +994",
+    "countryOption": "{{country}}, {{callingCode}}",
     "numberLabel": "Telefon numarası",
-    "hint": "Ulusal biçim, örneğin 050 123 45 67. Ön ekler: 050, 051, 055, 060, 070, 077, 099.",
+    "hint": "{{country}} için numarayı ulusal biçimde girin. {{callingCode}} sizin için eklenir.",
     "submit": "Kodu gönder",
-    "submitting": "Kod gönderiliyor"
+    "submitting": "Kod gönderiliyor",
+    "countryPlaceholder": "Ülke seçin",
+    "countries": {
+      "AZ": "Azerbaycan",
+      "GE": "Gürcistan",
+      "KZ": "Kazakistan",
+      "PL": "Polonya",
+      "RU": "Rusya",
+      "TM": "Türkmenistan",
+      "TR": "Türkiye",
+      "UA": "Ukrayna",
+      "UZ": "Özbekistan"
+    },
+    "hintEmpty": "Bir ülke seçin, sonra numarayı ulusal biçimde girin."
   },
   "otp": {
     "title": "Kodu girin",
@@ -91,7 +104,8 @@
     "network": "Hizmete ulaşılamadı.",
     "phone": {
       "required": "Bir telefon numarası girin.",
-      "invalid": "Geçerli bir Azerbaycan cep numarası girin."
+      "invalid": "Seçilen ülke için geçerli bir telefon numarası girin.",
+      "country_required": "Bir ülke seçin."
     },
     "user": {
       "phone_already_registered": "Bu numara zaten kayıtlı. Yeniden giriş henüz yok."
