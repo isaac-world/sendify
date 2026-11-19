@@ -36,9 +36,11 @@ OpenAPI is `http://localhost:5048/openapi/v1.json`. Swagger UI is `http://localh
 
 When the connection string or any key is empty, the host starts without opening PostgreSQL. Requests under `/api` then return 503 `api.not_configured`. Compose passes the connection string and the three keys into the API and bot containers. The database host name inside Compose is `postgres`.
 
-## Web shell
+## Web app
 
-From `src/sendify-web`, `npm run dev` serves the shell. English, Azerbaijani, and Russian strings live in `public/locales/{lang}/translation.json`. `npm run lint` fails when a key in `en` is missing from `az` or `ru`.
+From `src/sendify-web`, `npm run dev` serves the app on port 5173 and proxies `/api` to `http://localhost:5048`. Start the API with `dotnet run --project src/Sendify.Api --launch-profile http` in another terminal. Sign in with an Azerbaijan number and copy the code from the API log. The verify screen shows the last 4 digits. Details and the optional `VITE_API_BASE_URL` setting are in [src/sendify-web/README.md](../../src/sendify-web/README.md).
+
+Azerbaijani is the default language. English and Russian are in the header. The choice is stored in `localStorage`. Strings live in `public/locales/{lang}/translation.json`. `npm run lint` fails when a key in `en` is missing from `az` or `ru`. `npm test` runs Vitest.
 
 ## Dev Container
 

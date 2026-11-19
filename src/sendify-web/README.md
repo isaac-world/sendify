@@ -1,5 +1,76 @@
 # sendify-web
 
-React, TypeScript, and Vite shell for the Sendify web app.
+React, TypeScript, and Vite app for Sendify v1. This pull request covers language, the API client, the shell, and phone registration. Trip and send-request screens are placeholders.
 
-Local setup, including how this app fits next to PostgreSQL, is in the [onboarding guide](../../docs/guides/onboarding.md) and the repository [README](../../README.md).
+## Run it against the local API
+
+Use a Dev Container terminal. Node.js 22 is already in the container. The API http profile listens on port 5048. Vite listens on port 5173.
+
+Terminal 1, from the repository root:
+
+```bash
+dotnet run --project src/Sendify.Api --launch-profile http
+```
+
+Terminal 2:
+
+```bash
+cd src/sendify-web
+npm ci
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173).
+
+`npm run dev` proxies `/api` to `http://localhost:5048`. The browser stays on port 5173, so the request is same-origin. The API CORS list already allows `http://localhost:5173` and `http://localhost:4173`. This app does not change that list.
+
+To call the API directly instead of through the proxy, copy `.env.example` to `.env` in this folder and set:
+
+```bash
+VITE_API_BASE_URL=http://localhost:5048
+```
+
+Leave the variable empty to use the proxy. Use `http://localhost:8080` when the API is the Compose container. Vite reads `src/sendify-web/.env`. It does not read the repository root `.env`. The root `.env.example` names the same variable so it is easy to find.
+
+## Try registration
+
+1. Start the API with `ASPNETCORE_ENVIRONMENT=Development`. The http launch profile does that.
+2. Open the app and choose **Sign in**.
+3. Leave the country code on Azerbaijan, +994. Enter a national number such as `050 123 45 67`.
+4. In the API log, copy the code from `Development OTP for phone ending {Last4} is {Code}`. The HTTP response does not contain the code.
+5. Enter the 6-digit code. The screen shows the last 4 digits of the number and a 5-minute countdown.
+6. A correct code opens the placeholder dashboard. The header shows the same last 4 digits. **Sign out** returns to the home page.
+
+The API allows 3 codes per phone per hour. The third wrong code locks that code. A fourth send in the same hour returns 429 `otp.rate_limited`. Outside Development, send returns 503 `otp.delivery_unavailable` until an SMS provider is configured.
+
+A number that is already registered returns 409 `user.phone_already_registered`. There is no separate login route. `POST /api/v1/auth/refresh` continues a session that this browser tab already has.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Vite on port 5173, with `/api` proxied to port 5048. |
+| `npm test` | Vitest. Component tests cover the auth screens. |
+| `npm run lint` | oxlint, then a check that every English translation key exists in `az` and `ru`. |
+| `npm run build` | `tsc -b` and the production bundle. |
+| `npm run preview` | Serves the production bundle on port 4173. Set `VITE_API_BASE_URL` for that server. The dev proxy is not used. |
+
+## Language
+
+Azerbaijani (`az`) is the default. English and Russian are available from the language control in the header. The choice is stored in `localStorage` under `sendify.locale`. Strings live in `public/locales/{az,en,ru}/translation.json`. User-facing text goes through `t()`.
+
+## API client
+
+`src/api/endpoints.ts` calls the 13 `/api/v1` routes. The access token stays in memory. The refresh token is kept for this browser tab and sent to `POST /api/v1/auth/refresh`. The API returns that token in JSON. It does not set an httpOnly cookie, and CORS does not allow credentials. A 401 from a signed-in call refreshes once and retries. Logout calls `POST /api/v1/auth/logout` and then drops the local session.
+
+Error codes from `application/problem+json` are mapped to translation keys such as `errors.otp.delivery_unavailable`. The UI does not show the server's sentence.
+
+## Routes
+
+| Path | Who can open it |
+| --- | --- |
+| `/` | Anyone |
+| `/about` | Anyone |
+| `/login` | Signed-out people |
+| `/login/verify` | Signed-out people, after a code is sent |
+| `/dashboard`, `/traveler`, `/sender` | Signed-in people. These three pages are placeholders. |

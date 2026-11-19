@@ -436,7 +436,7 @@ Build in phase order. Do not skip a phase that the release you are shipping depe
 
 The web app shipped in this phase is v1.
 
-- [ ] Auth screens (phone entry → OTP → onboarding)
+- [x] Auth screens (phone entry → OTP → onboarding)
 - [ ] Traveler dashboard + trip posting form
 - [ ] Sender dashboard + send request form
 - [ ] Match cards with Contact button + channel sheet
