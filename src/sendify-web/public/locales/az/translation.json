@@ -47,6 +47,7 @@
   "phone": {
     "title": "Telefon nömrənizi daxil edin",
     "body": "Sendify daxil etdiyiniz telefon nömrəsinə {{length}} rəqəmli kod göndərir.",
+    "accountNote": "Eyni kod hesab yaradır və ya sizi daxil edir.",
     "countryLabel": "Ölkə kodu",
     "countryOption": "{{country}}, {{callingCode}}",
     "numberLabel": "Telefon nömrəsi",
@@ -106,9 +107,6 @@
       "required": "Telefon nömrəsini daxil edin.",
       "invalid": "Seçilmiş ölkə üçün düzgün telefon nömrəsi daxil edin.",
       "country_required": "Ölkə seçin."
-    },
-    "user": {
-      "phone_already_registered": "Bu nömrə artıq qeydiyyatdan keçib. Yenidən daxil olmaq hələ mümkün deyil."
     },
     "otp": {
       "expired": "Bu kodun vaxtı bitib. Yeni kod istəyin.",

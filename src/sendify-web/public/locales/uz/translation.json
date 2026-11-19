@@ -47,6 +47,7 @@
   "phone": {
     "title": "Telefon raqamingizni kiriting",
     "body": "Sendify siz kiritgan telefon raqamiga {{length}} raqamli kod yuboradi.",
+    "accountNote": "Xuddi shu kod hisob yaratadi yoki tizimga kiradi.",
     "countryLabel": "Mamlakat kodi",
     "countryOption": "{{country}}, {{callingCode}}",
     "numberLabel": "Telefon raqami",
@@ -106,9 +107,6 @@
       "required": "Telefon raqamini kiriting.",
       "invalid": "Tanlangan mamlakat uchun toʻgʻri telefon raqamini kiriting.",
       "country_required": "Mamlakatni tanlang."
-    },
-    "user": {
-      "phone_already_registered": "Bu raqam allaqachon roʻyxatdan oʻtgan. Qayta kirish hali mavjud emas."
     },
     "otp": {
       "expired": "Bu kodning muddati tugagan. Yangi kod soʻrang.",

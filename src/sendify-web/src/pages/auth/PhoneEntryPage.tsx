@@ -67,6 +67,7 @@ export function PhoneEntryPage() {
     <section className="flex max-w-md flex-col gap-4">
       <h1 className="text-3xl font-semibold text-balance">{t('phone.title')}</h1>
       <p className="text-lg leading-relaxed">{t('phone.body', { length: otpCodeLength })}</p>
+      <p className="text-lg leading-relaxed">{t('phone.accountNote')}</p>
       <form className="flex flex-col gap-4" noValidate onSubmit={onSubmit}>
         <div className="flex flex-col gap-2">
           <label htmlFor="country-code" className="font-semibold">

@@ -47,6 +47,7 @@
   "phone": {
     "title": "Telefon belgiňizi giriziň",
     "body": "Sendify girizen telefon belgiňize {{length}} sanly kod iberýär.",
+    "accountNote": "Şol bir kod hasap döredýär ýa-da içeri girizýär.",
     "countryLabel": "Ýurt kody",
     "countryOption": "{{country}}, {{callingCode}}",
     "numberLabel": "Telefon belgisi",
@@ -106,9 +107,6 @@
       "required": "Telefon belgisini giriziň.",
       "invalid": "Saýlanan ýurt üçin dogry telefon belgisini giriziň.",
       "country_required": "Ýurt saýlaň."
-    },
-    "user": {
-      "phone_already_registered": "Bu belgi eýýäm hasaba alyndy. Täzeden girmek entek ýok."
     },
     "otp": {
       "expired": "Bu koduň möhleti gutardy. Täze kod soraň.",
