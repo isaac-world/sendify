@@ -196,6 +196,49 @@ describe('auth screens', () => {
     expect(sendRegistrationOtp).toHaveBeenCalledWith('+48512345678')
   })
 
+  it('explains that the same code creates an account or signs in', async () => {
+    const user = userEvent.setup()
+    renderApp('/login')
+
+    expect(await screen.findByText('The same code creates an account or signs you in.')).toBeInTheDocument()
+    expect(screen.queryByText(/already registered/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/not available yet/i)).not.toBeInTheDocument()
+
+    await user.click(await screen.findByRole('button', { name: 'Azerbaijani' }))
+    expect(await screen.findByText('Eyni kod hesab yaradır və ya sizi daxil edir.')).toBeInTheDocument()
+  })
+
+  it('signs a returning person in again after sign-out', async () => {
+    vi.mocked(verifyRegistrationOtp).mockResolvedValue(tokens)
+    const user = userEvent.setup()
+    renderApp('/login')
+
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'AZ')
+    await user.type(await screen.findByLabelText('Phone number'), '0501234567')
+    await user.click(screen.getByRole('button', { name: 'Send code' }))
+    await user.type(await screen.findByLabelText('Verification code'), '123456')
+    await user.click(screen.getByRole('button', { name: 'Verify' }))
+    expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Sign out' }))
+    await user.click(await screen.findByRole('link', { name: 'Sign in' }))
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'AZ')
+    await user.type(await screen.findByLabelText('Phone number'), '0501234567')
+    await user.click(screen.getByRole('button', { name: 'Send code' }))
+
+    expect(screen.queryByText(/already registered/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Signing in again is not available/i)).not.toBeInTheDocument()
+    await user.type(await screen.findByLabelText('Verification code'), '654321')
+    await user.click(screen.getByRole('button', { name: 'Verify' }))
+
+    expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
+    expect(sendRegistrationOtp).toHaveBeenCalledTimes(2)
+    expect(sendRegistrationOtp).toHaveBeenNthCalledWith(1, '+994501234567')
+    expect(sendRegistrationOtp).toHaveBeenNthCalledWith(2, '+994501234567')
+    expect(verifyRegistrationOtp).toHaveBeenNthCalledWith(1, '+994501234567', '123456')
+    expect(verifyRegistrationOtp).toHaveBeenNthCalledWith(2, '+994501234567', '654321')
+  })
+
   it('signs in, opens the placeholder dashboard, and signs out', async () => {
     vi.mocked(verifyRegistrationOtp).mockResolvedValue(tokens)
     const user = userEvent.setup()

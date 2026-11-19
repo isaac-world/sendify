@@ -6,7 +6,7 @@ Accepted. Open Question #2 (Twilio, AWS SNS, or Telegram OTP) stays open.
 
 ## Context
 
-Registration sends a one-time code to an E.164 phone number. The product is free at launch, and no SMS provider is chosen. A paid provider SDK would pick a vendor and add cost before that decision.
+Sign-in and registration share one OTP send to an E.164 phone number. The product is free at launch, and no SMS provider is chosen. A paid provider SDK would pick a vendor and add cost before that decision.
 
 OTP codes and full phone numbers must not appear in production logs. The stored phone is the encrypted E.164 value. API responses show the last 4 digits.
 

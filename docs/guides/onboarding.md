@@ -311,7 +311,7 @@ In Development the API log prints:
 Development OTP for phone ending 4567 is 123456
 ```
 
-The message template is `Development OTP for phone ending {Last4} is {Code}`. The HTTP response does not contain the code. Copy the code from the API log into `POST /api/v1/auth/otp/verify`. Outside Development the sender is `UnconfiguredOtpSender` and the API returns 503 `otp.delivery_unavailable`.
+The message template is `Development OTP for phone ending {Last4} is {Code}`. The HTTP response does not contain the code. Copy the code from the API log into `POST /api/v1/auth/otp/verify`. The same send and verify calls create an account for a new number and sign in an existing number. The send response looks the same either way. Outside Development the sender is `UnconfiguredOtpSender` and the API returns 503 `otp.delivery_unavailable`.
 
 The API returns 503 `api.not_configured` for `/api` when the connection string or any of the three `SENDIFY_*` keys is empty. Setup writes those values into the container shell.
 
@@ -322,7 +322,7 @@ cd src/sendify-web
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). Sign in from the home page with a supported country number, for example an Azerbaijan number. The API log prints the code. The verify screen shows the last 4 digits. A correct code opens the placeholder dashboard. `/traveler` and `/sender` are placeholders. The dev server proxies `/api` to `http://localhost:5048`. Set `VITE_API_BASE_URL` in `src/sendify-web/.env` when the browser should call the API directly. The steps are in [src/sendify-web/README.md](../../src/sendify-web/README.md).
+Open [http://localhost:5173](http://localhost:5173). Sign in from the home page with a supported country number, for example an Azerbaijan number. The API log prints the code. The verify screen shows the last 4 digits. A correct code opens the placeholder dashboard. Sign out, then use the same number and a new code from the log to sign in again. `/traveler` and `/sender` are placeholders. The dev server proxies `/api` to `http://localhost:5048`. Set `VITE_API_BASE_URL` in `src/sendify-web/.env` when the browser should call the API directly. The steps are in [src/sendify-web/README.md](../../src/sendify-web/README.md).
 
 Run tests. See the next section.
 
@@ -465,7 +465,9 @@ Checked in `src/Sendify.Domain/Common/Policies.cs`, `OtpChallenge`, and `Request
 | Wrong tries | 3 (`OtpPolicy.MaxAttempts`) | The third wrong code locks the challenge. That response is 429 `otp.locked`. |
 | Sends | 3 per phone per hour (`OtpPolicy.MaxSendsPerWindow`, `OtpPolicy.SendWindow`) | The count is challenges for that phone with `CreatedAt` after now minus one hour. A fourth send in that hour returns 429 `otp.rate_limited`. |
 
-Access tokens last 15 minutes. Refresh tokens last 30 days.
+A phone that already has an account still receives a code. The send body is `{ "expiresAt" }` for a new number and for an existing number. Verify then creates the user or signs in the existing user and returns new access and refresh tokens.
+
+Access tokens last 15 minutes. Refresh tokens last 30 days. A new sign-in does not revoke refresh tokens that are still active.
 
 ## 7. Troubleshooting
 

@@ -105,7 +105,7 @@ namespace Sendify.Application.Tests.Features.Auth
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Auth/UserRegistration.feature.ndjson", 7);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Auth/UserRegistration.feature.ndjson", 8);
         }
         
         async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.InitializeAsync()
@@ -133,15 +133,15 @@ namespace Sendify.Application.Tests.Features.Auth
             await this.TestTearDownAsync();
         }
         
-        [global::Xunit.SkippableFactAttribute(DisplayName="Valid Azerbaijan number registers and returns tokens")]
+        [global::Xunit.SkippableFactAttribute(DisplayName="New user registers")]
         [global::Xunit.TraitAttribute("FeatureTitle", "User registration via mobile OTP")]
-        [global::Xunit.TraitAttribute("Description", "Valid Azerbaijan number registers and returns tokens")]
-        public async global::System.Threading.Tasks.Task ValidAzerbaijanNumberRegistersAndReturnsTokens()
+        [global::Xunit.TraitAttribute("Description", "New user registers")]
+        public async global::System.Threading.Tasks.Task NewUserRegisters()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "0";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Valid Azerbaijan number registers and returns tokens", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("New user registers", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
 #line 3
@@ -287,15 +287,15 @@ namespace Sendify.Application.Tests.Features.Auth
             await this.ScenarioCleanupAsync();
         }
         
-        [global::Xunit.SkippableFactAttribute(DisplayName="Duplicate registration of an existing user is rejected")]
+        [global::Xunit.SkippableFactAttribute(DisplayName="Existing user can request an OTP")]
         [global::Xunit.TraitAttribute("FeatureTitle", "User registration via mobile OTP")]
-        [global::Xunit.TraitAttribute("Description", "Duplicate registration of an existing user is rejected")]
-        public async global::System.Threading.Tasks.Task DuplicateRegistrationOfAnExistingUserIsRejected()
+        [global::Xunit.TraitAttribute("Description", "Existing user can request an OTP")]
+        public async global::System.Threading.Tasks.Task ExistingUserCanRequestAnOTP()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "4";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Duplicate registration of an existing user is rejected", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Existing user can request an OTP", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
 #line 29
@@ -315,10 +315,50 @@ namespace Sendify.Application.Tests.Features.Auth
     await testRunner.WhenAsync("the sender requests a registration OTP for \"+994501234567\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 32
-    await testRunner.ThenAsync("the request is rejected with code \"user.phone_already_registered\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+    await testRunner.ThenAsync("the OTP request is accepted", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
 #line 33
     await testRunner.AndAsync("the existing user remains the only user for that phone", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::Xunit.SkippableFactAttribute(DisplayName="Existing user signs in again")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "User registration via mobile OTP")]
+        [global::Xunit.TraitAttribute("Description", "Existing user signs in again")]
+        public async global::System.Threading.Tasks.Task ExistingUserSignsInAgain()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "5";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Existing user signs in again", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 35
+  this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 36
+    await testRunner.GivenAsync("a user is already registered with phone \"+994501234567\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line hidden
+#line 37
+    await testRunner.WhenAsync("the sender requests a registration OTP for \"+994501234567\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 38
+    await testRunner.AndAsync("the sender submits the issued OTP code", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 39
+    await testRunner.ThenAsync("the existing user remains the only user for that phone", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 40
+    await testRunner.AndAsync("a new access token and refresh token are issued for the same user", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

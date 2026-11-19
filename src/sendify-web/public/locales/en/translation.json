@@ -47,6 +47,7 @@
   "phone": {
     "title": "Enter your phone number",
     "body": "Sendify sends a {{length}}-digit code to the phone number you enter.",
+    "accountNote": "The same code creates an account or signs you in.",
     "countryLabel": "Country code",
     "countryOption": "{{country}}, {{callingCode}}",
     "numberLabel": "Phone number",
@@ -106,9 +107,6 @@
       "required": "Enter a phone number.",
       "invalid": "Enter a valid phone number for the selected country.",
       "country_required": "Choose a country."
-    },
-    "user": {
-      "phone_already_registered": "This number is already registered. Signing in again is not available yet."
     },
     "otp": {
       "expired": "This code has expired. Request a new code.",

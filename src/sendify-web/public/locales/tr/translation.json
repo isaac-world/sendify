@@ -47,6 +47,7 @@
   "phone": {
     "title": "Telefon numaranızı girin",
     "body": "Sendify girdiğiniz telefon numarasına {{length}} haneli bir kod gönderir.",
+    "accountNote": "Aynı kod bir hesap oluşturur veya oturum açar.",
     "countryLabel": "Ülke kodu",
     "countryOption": "{{country}}, {{callingCode}}",
     "numberLabel": "Telefon numarası",
@@ -106,9 +107,6 @@
       "required": "Bir telefon numarası girin.",
       "invalid": "Seçilen ülke için geçerli bir telefon numarası girin.",
       "country_required": "Bir ülke seçin."
-    },
-    "user": {
-      "phone_already_registered": "Bu numara zaten kayıtlı. Yeniden giriş henüz yok."
     },
     "otp": {
       "expired": "Bu kodun süresi doldu. Yeni bir kod isteyin.",

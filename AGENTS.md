@@ -51,6 +51,7 @@ Always use these exact terms in code, tests, docs, and conversations:
 ### 4.1 Registration & Auth
 
 - Mobile number is the primary identity (OTP-based verification)
+- The same OTP send and verify endpoints serve a new number and an existing number. Send does not reveal which one it is. Verify creates the user when the number is new, and signs in the existing user otherwise. Both receive new access and refresh tokens
 - No password required at MVP; add social login later
 - JWT-based session tokens; refresh token rotation
 
@@ -139,7 +140,7 @@ Matching is **bidirectional**: both dashboards query the same logic.
 
 ### 5.3 Frontend — Mobile (iOS & Android) — after v1
 
-- **Not part of v1.** These two native apps follow later (Phase 5), after the Telegram bot (Phase 4). For the Azerbaijan-first market, the bot may be more useful than mobile in the first release.
+- **Not part of v1.** These two native apps follow later (Phase 5), after the Telegram bot (Phase 4). The launch is not limited to Azerbaijan. v1 remains the web app.
 - **Two native apps** — no cross-platform framework; native look, feel and platform APIs on each OS
   - **Android:** Kotlin + Jetpack Compose
   - **iOS:** Swift + SwiftUI
@@ -152,7 +153,7 @@ Matching is **bidirectional**: both dashboards query the same logic.
 - Hosted as a hosted service inside the backend solution
 - Supports: registration, posting trips, posting send requests, viewing matches
 - Webhook-based (no polling in prod)
-- Planned in Phase 4, before native mobile (Phase 5). For the Azerbaijan-first market, the bot may be more useful than mobile in the first release. v1 remains the web app; this priority does not pull mobile into v1.
+- Planned in Phase 4, before native mobile (Phase 5). The launch is not limited to Azerbaijan. v1 remains the web app; this order does not pull mobile into v1.
 
 ### 5.5 Persistence (recommended, open to revision)
 
@@ -402,7 +403,7 @@ docs(arch): add C4 container diagram
 
 Build in phase order. Do not skip a phase that the release you are shipping depends on.
 
-**Release sequence.** The web app is **v1**. Phase 4 (Telegram bot) stays before Phase 5 (native mobile). For the Azerbaijan-first market, the Telegram bot may be more useful than mobile in the first release, so the Android and iOS apps are not part of v1 and are not a v1 blocker. Those two native apps — Android (Kotlin / Jetpack Compose) and iOS (Swift / SwiftUI) — follow later. Phases 6 and 7 take v1 (the web app) to staging and production without waiting on Phase 5. The bot stays in the first-release sequence, ahead of mobile. Week labels below are planning estimates; they do not put mobile inside v1.
+**Release sequence.** The web app is **v1**. The launch is not limited to Azerbaijan. Phase 4 (Telegram bot) stays before Phase 5 (native mobile), so the Android and iOS apps are not part of v1 and are not a v1 blocker. Those two native apps — Android (Kotlin / Jetpack Compose) and iOS (Swift / SwiftUI) — follow later. Phases 6 and 7 take v1 (the web app) to staging and production without waiting on Phase 5. The bot stays in the first-release sequence, ahead of mobile. Week labels below are planning estimates; they do not put mobile inside v1.
 
 ### Phase 0 — Foundation (Week 1)
 
@@ -423,7 +424,7 @@ Build in phase order. Do not skip a phase that the release you are shipping depe
 
 ### Phase 2 — API MVP (Weeks 3–4)
 
-- [x] OTP registration endpoint (`POST /api/v1/auth/otp/send`, `/verify`), plus `POST /api/v1/auth/refresh` and `POST /api/v1/auth/logout`
+- [x] OTP send and verify (`POST /api/v1/auth/otp/send`, `/verify`) for a new or existing phone, plus `POST /api/v1/auth/refresh` and `POST /api/v1/auth/logout`
 - [x] Trip create, public read, and owner status change. No list-all, field update, or delete route
 - [x] Send request create, public read, and owner close. No list-all, field update, or delete route
 - [x] Matches endpoint (`GET /api/v1/trips/{id}/matches`, `GET /api/v1/send-requests/{id}/matches`)
@@ -445,7 +446,7 @@ The web app shipped in this phase is v1.
 
 ### Phase 4 — Telegram Bot (Week 7)
 
-This phase stays before native mobile (Phase 5). For the Azerbaijan-first market, the bot may be more useful than mobile in the first release.
+This phase stays before native mobile (Phase 5). The launch is not limited to Azerbaijan. v1 remains the web app.
 
 - [ ] Bot registration flow
 - [ ] Post trip via bot
@@ -516,6 +517,7 @@ When generating any code for this project:
 - JWT access tokens expire in 15 minutes; refresh tokens in 30 days
 - All endpoints except `/auth/*` require a valid JWT
 - Phone numbers are stored encrypted at rest (the normalised E.164 value) so the real number can be used for OTP and contact deeplinks. A one-way hash is not sufficient for those flows. The UI shows only the last 4 digits.
+- OTP send returns the same response for a new number and an existing number. It does not reveal whether the phone is registered
 - Rate limiting on OTP send: max 3 requests per phone per hour
 - HTTPS enforced in all environments except `localhost`
 - Input validation via FluentValidation on all API request DTOs
@@ -526,6 +528,8 @@ When generating any code for this project:
 ## 14. Localisation & Internationalisation
 
 ### 14.1 Supported Locales at v1
+
+The launch is not limited to Azerbaijan. The web app reads the browser or system language list and uses the first supported locale. English is the fallback when none match. Translations other than English still need a native-speaker review before launch (Open Question #7).
 
 |Locale code|Language|Script|Direction|Priority|
 |---|---|---|---|---|
@@ -550,7 +554,7 @@ When generating any code for this project:
 **Backend (C#)**
 
 - Use `IStringLocalizer<T>` and `IStringLocalizerFactory` throughout Application and API layers.
-- Resource files: `Resources/` folder per project, named `{ClassName}.az.resx`, `{ClassName}.ru.resx` (English is the neutral/fallback, no suffix).
+- Resource files: `Resources/` folder per project, named `{ClassName}.az.resx`, `{ClassName}.ru.resx` (English is the neutral/fallback, no suffix). Web catalogs exist for every launch locale. Backend `DomainErrors` resources are still English, Azerbaijani, and Russian.
 - Never hardcode user-facing strings anywhere in C# code — not in exception messages, validation errors, or API responses.
 - Validation error messages from FluentValidation must also be localised.
 
@@ -563,19 +567,19 @@ When generating any code for this project:
 
 **Mobile — Android (Kotlin + Jetpack Compose)**
 
-- Use Android string resources: `res/values/strings.xml` (English, default/fallback), `res/values-az/strings.xml`, `res/values-ru/strings.xml`.
+- Use Android string resources for every launch locale: `res/values/strings.xml` (English, fallback), plus `values-az`, `values-ru`, `values-uk`, `values-ka`, `values-tr`, `values-uz`, `values-tk`, and `values-kk`. Uzbek is Latin. Kazakh is Cyrillic.
 - Read strings with `stringResource(R.string.key)` in composables; no string literals in UI code.
 - Follow the device locale on first launch; apply the user's profile override via per-app language preferences (`AppCompatDelegate.setApplicationLocales`).
 
 **Mobile — iOS (Swift + SwiftUI)**
 
-- Use a String Catalog (`Localizable.xcstrings`) with `en` (development language / fallback), `az`, and `ru`.
+- Use a String Catalog (`Localizable.xcstrings`) with `en` (development language / fallback) and the other launch locales: `az`, `ru`, `uk`, `ka`, `tr`, `uz` (Latin), `tk`, and `kk` (Cyrillic).
 - Use `Text("key")` / `String(localized:)`; no hardcoded user-facing strings.
 - Follow `Locale.current` on first launch; apply the user's profile override in-app.
 
 **Telegram Bot**
 
-- Detect language from Telegram's `LanguageCode` field on the `User` object (`az`, `ru`, or default `en`).
+- Detect language from Telegram's `LanguageCode` field on the `User` object. Use the first supported launch locale (`az`, `en`, `ru`, `uk`, `ka`, `tr`, `uz`, `tk`, `kk`). English is the fallback.
 - Same `IStringLocalizer` backend infrastructure — bot is a hosted service in the same solution.
 
 ### 14.3 Azerbaijani-Specific Considerations
@@ -625,12 +629,28 @@ The matching engine resolves both `fromCity` and `toCity` through the alias tabl
 
 ### 14.5 Phone Numbers
 
-- Azerbaijan country code: **+994**
-- Local mobile prefixes: 050, 051, 055, 060, 070, 077, 099
-- Normalise on input to **E.164**. An Azerbaijan number is `+994XXXXXXXXX`. E.164 is the canonical format.
-- The web sign-in country list is Azerbaijan (`AZ`, +994), Georgia (`GE`, +995), Kazakhstan (`KZ`, +7), Poland (`PL`, +48), Russia (`RU`, +7), Turkey (`TR`, +90), Turkmenistan (`TM`, +993), Ukraine (`UA`, +380), and Uzbekistan (`UZ`, +998). Poland is included with the countries that match the launch languages. English has no single country. A supported browser region selects the country; otherwise the UI language does. The screen sends E.164 for the selected country. `PhoneNumber.Parse` on the API still accepts any valid libphonenumber value.
+Phone sign-up is not limited to +994. The person enters a national number for a selected country. The client and the API send and store that number as **E.164**.
+
+The web phone picker offers:
+
+|Country|Region|Calling code|
+|---|---|---|
+|Azerbaijan|`AZ`|+994|
+|Georgia|`GE`|+995|
+|Kazakhstan|`KZ`|+7|
+|Poland|`PL`|+48|
+|Russia|`RU`|+7|
+|Turkey|`TR`|+90|
+|Turkmenistan|`TM`|+993|
+|Ukraine|`UA`|+380|
+|Uzbekistan|`UZ`|+998|
+
+Poland is included with the countries that match the launch languages. English has no single country. A supported browser region selects the country; otherwise the UI language does. The screen sends E.164 for the selected country. `PhoneNumber.Parse` on the API accepts any valid libphonenumber value, including a number the picker does not offer.
+
+Azerbaijan mobile numbers use the national prefixes 050, 051, 055, 060, 070, 077, and 099. An Azerbaijan number in E.164 is `+994XXXXXXXXX`. Other countries use their own national format through libphonenumber.
+
 - Store that E.164 value **encrypted at rest**. OTP and contact deeplinks (WhatsApp, Telegram, SMS, Call, Email) need the real number, so the stored value must be reversible. A one-way hash cannot be decrypted and would break those flows.
-- Show only the last 4 digits in the UI. National format (`055 XXX XX XX`) remains the libphonenumber formatting rule for parsing, validation, and formatting.
+- Show only the last 4 digits in the UI.
 - Use `libphonenumber-csharp` (backend) and `libphonenumber-js` (web/React) for parsing, validation, and formatting
 - Send OTP SMS to the decrypted E.164 number, and build contact deeplinks from that same value
 
@@ -662,7 +682,7 @@ The matching engine resolves both `fromCity` and `toCity` through the alias tabl
 
 ### 14.9 Content & UX Notes
 
-- All marketing copy, onboarding text, and error messages must be reviewed by a native speaker of each launch language before v1 launch
+- All marketing copy, onboarding text, and error messages must be reviewed by a native speaker of each launch language other than English before v1 launch. Open Question #7 tracks that review. English is the source language.
 - Avoid idioms in English source strings — keep them literal so translation is unambiguous
 - Right-to-left layout is **not** required at v1 but the CSS must not hard-code `left`/`right` directional properties — use logical properties (`margin-inline-start`, `padding-inline-end`) from day one so RTL can be added later without a rewrite
 
@@ -678,6 +698,7 @@ The matching engine resolves both `fromCity` and `toCity` through the alias tabl
 |4|Monetisation model (ads, premium features, transaction fee)|Product|Open|
 |5|GDPR / data-residency requirements (pre-launch legal deliverables are listed in Phase 6; this question stays open)|Legal|Open|
 |6|App Store / Play Store account setup timeline|Team|Open|
+|7|Native-speaker review, before launch, of every translation other than English (`az`, `ru`, `uk`, `ka`, `tr`, `uz` Latin, `tk`, `kk` Cyrillic)|Product|Open|
 
 ---
 

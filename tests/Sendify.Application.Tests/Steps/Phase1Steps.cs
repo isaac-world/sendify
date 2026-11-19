@@ -122,6 +122,31 @@ public sealed class Phase1Steps(AppHarness world)
     public void ThenOnlyOneUser() =>
         world.Database.Users.Should().ContainSingle(user => user.PhoneNumber.Value == world.Phone);
 
+    [Then("the OTP request is accepted")]
+    public void ThenOtpAccepted()
+    {
+        world.Results.Otp!.IsSuccess.Should().BeTrue();
+        world.OtpSender.Sent.Should().NotBeEmpty();
+        world.OtpSender.Sent[^1].Phone.Should().Be(world.Phone);
+    }
+
+    [Then("a new access token and refresh token are issued for the same user")]
+    public void ThenNewTokensForSameUser()
+    {
+        world.Results.Registration!.IsSuccess.Should().BeTrue();
+        var session = world.Results.Registration.Value;
+        var user = world.Database.Users.Should().ContainSingle(item => item.PhoneNumber.Value == world.Phone).Subject;
+        session.UserId.Should().Be(user.Id);
+        session.PhoneLast4.Should().Be(user.PhoneLast4);
+        session.AccessToken.Should().NotBeNullOrWhiteSpace();
+        session.RefreshToken.Should().NotBeNullOrWhiteSpace();
+        session.AccessTokenExpiresAt.Should().Be(world.Clock.UtcNow.Add(AuthPolicy.AccessTokenLifetime));
+        session.RefreshTokenExpiresAt.Should().Be(world.Clock.UtcNow.Add(AuthPolicy.RefreshTokenLifetime));
+        world.Database.RefreshTokens.Should().HaveCount(2);
+        world.Database.RefreshTokens.Should().Contain(token =>
+            token.UserId == user.Id && token.TokenHash == Domain.Entities.RefreshToken.Hash(session.RefreshToken));
+    }
+
     [Given("a registered traveler")]
     public async Task GivenTraveler() => world.Traveler = await world.AddUserAsync("+994501234567");
 

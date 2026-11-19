@@ -38,11 +38,11 @@ public sealed class VerifyRegistrationOtpHandler
     }
 
     /// <summary>
-    /// Verifies a registration code and creates the user plus access and refresh tokens.
+    /// Verifies a code. A new phone creates the user. An existing phone signs in. Both receive new access and refresh tokens.
     /// </summary>
     /// <param name="command">The phone number and the code the person entered.</param>
     /// <param name="cancellationToken">Token that cancels the operation.</param>
-    /// <returns>The new user id and tokens, or a localised error when the code is expired, wrong, or locked.</returns>
+    /// <returns>The user id and tokens. A missing, expired, wrong, or locked code returns a localised error. The success result does not say whether the account was just created.</returns>
     public async Task<AppResult<RegistrationSession>> Handle(
         VerifyRegistrationOtpCommand command,
         CancellationToken cancellationToken)
@@ -54,12 +54,9 @@ public sealed class VerifyRegistrationOtpHandler
         }
 
         var challenge = await _challenges.FindLatestAsync(phone.Value, cancellationToken);
-        var existing = await _users.FindByPhoneAsync(phone.Value, cancellationToken);
         if (challenge is null)
         {
-            return ApplicationErrors.Fail<RegistrationSession>(
-                existing is null ? ErrorCodes.OtpNotFound : ErrorCodes.UserPhoneAlreadyRegistered,
-                _text);
+            return ApplicationErrors.Fail<RegistrationSession>(ErrorCodes.OtpNotFound, _text);
         }
 
         var status = challenge.Verify(command.Code, _clock.UtcNow);
@@ -69,37 +66,47 @@ public sealed class VerifyRegistrationOtpHandler
             return ApplicationErrors.Fail<RegistrationSession>(CodeFor(status), _text);
         }
 
+        var existing = await _users.FindByPhoneAsync(phone.Value, cancellationToken);
         if (existing is not null)
         {
-            return ApplicationErrors.Fail<RegistrationSession>(ErrorCodes.UserPhoneAlreadyRegistered, _text);
+            return await IssueSessionAsync(existing, cancellationToken);
         }
 
-        var user = User.Register(phone.Value, _clock.UtcNow);
-        if (user.IsFailure)
+        var created = User.Register(phone.Value, _clock.UtcNow);
+        if (created.IsFailure)
         {
-            return ApplicationErrors.FromDomain<RegistrationSession>(Result<RegistrationSession>.Fail(user.Errors), _text);
+            return ApplicationErrors.FromDomain<RegistrationSession>(Result<RegistrationSession>.Fail(created.Errors), _text);
         }
-
-        var issuedAt = _clock.UtcNow;
-        var accessExpiresAt = issuedAt.Add(AuthPolicy.AccessTokenLifetime);
-        var accessToken = _accessTokens.Issue(user.Value.Id, user.Value.PhoneLast4, issuedAt, accessExpiresAt);
-        var rawRefresh = RefreshToken.GenerateRawToken();
-        var refresh = RefreshToken.Issue(user.Value.Id, RefreshToken.Hash(rawRefresh), issuedAt);
 
         try
         {
-            await _users.AddAsync(user.Value, cancellationToken);
-            await _refreshTokens.AddAsync(refresh, cancellationToken);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            await _users.AddAsync(created.Value, cancellationToken);
+            return await IssueSessionAsync(created.Value, cancellationToken);
         }
         catch (DuplicatePhoneException)
         {
-            return ApplicationErrors.Fail<RegistrationSession>(ErrorCodes.UserPhoneAlreadyRegistered, _text);
-        }
+            var raced = await _users.FindByPhoneAsync(phone.Value, cancellationToken);
+            if (raced is null)
+            {
+                return ApplicationErrors.Fail<RegistrationSession>(ErrorCodes.Unexpected, _text);
+            }
 
+            return await IssueSessionAsync(raced, cancellationToken);
+        }
+    }
+
+    private async Task<AppResult<RegistrationSession>> IssueSessionAsync(User user, CancellationToken cancellationToken)
+    {
+        var issuedAt = _clock.UtcNow;
+        var accessExpiresAt = issuedAt.Add(AuthPolicy.AccessTokenLifetime);
+        var accessToken = _accessTokens.Issue(user.Id, user.PhoneLast4, issuedAt, accessExpiresAt);
+        var rawRefresh = RefreshToken.GenerateRawToken();
+        var refresh = RefreshToken.Issue(user.Id, RefreshToken.Hash(rawRefresh), issuedAt);
+        await _refreshTokens.AddAsync(refresh, cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
         return AppResult<RegistrationSession>.Ok(new RegistrationSession(
-            user.Value.Id,
-            user.Value.PhoneLast4,
+            user.Id,
+            user.PhoneLast4,
             accessToken,
             accessExpiresAt,
             rawRefresh,
