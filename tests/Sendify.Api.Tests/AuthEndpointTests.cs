@@ -96,28 +96,41 @@ public sealed class AuthEndpointTests
         var secondTask = _client.PostAsJsonAsync("/api/v1/auth/otp/verify", new VerifyOtpRequest(phone, code));
         using var first = await firstTask;
         using var second = await secondTask;
-        var firstText = await first.Content.ReadAsStringAsync();
-        var secondText = await second.Content.ReadAsStringAsync();
-
-        first.StatusCode.Should().Be(HttpStatusCode.OK, firstText);
-        second.StatusCode.Should().BeOneOf(HttpStatusCode.OK, HttpStatusCode.Unauthorized);
-        firstText.Should().NotContain(phone);
-        secondText.Should().NotContain(phone);
-
-        var created = JsonSerializer.Deserialize<TokenResponse>(firstText, JsonSerializerOptions.Web);
-        created.Should().NotBeNull();
-        created!.PhoneLast4.Should().Be(phone[^4..]);
-        if (second.StatusCode == HttpStatusCode.OK)
+        var outcomes = new[]
         {
-            var signedIn = JsonSerializer.Deserialize<TokenResponse>(secondText, JsonSerializerOptions.Web);
-            signedIn!.UserId.Should().Be(created.UserId);
-            signedIn.RefreshToken.Should().NotBe(created.RefreshToken);
+            (Status: first.StatusCode, Text: await first.Content.ReadAsStringAsync()),
+            (Status: second.StatusCode, Text: await second.Content.ReadAsStringAsync()),
+        };
+
+        outcomes.Should().OnlyContain(outcome =>
+            outcome.Status == HttpStatusCode.OK || outcome.Status == HttpStatusCode.Unauthorized);
+        foreach (var outcome in outcomes)
+        {
+            outcome.Text.Should().NotContain(phone);
         }
-        else
+
+        var created = new List<TokenResponse>();
+        foreach (var outcome in outcomes)
         {
-            using var problem = JsonDocument.Parse(secondText);
+            if (outcome.Status == HttpStatusCode.OK)
+            {
+                var session = JsonSerializer.Deserialize<TokenResponse>(outcome.Text, JsonSerializerOptions.Web);
+                session.Should().NotBeNull();
+                session!.PhoneLast4.Should().Be(phone[^4..]);
+                created.Add(session);
+                continue;
+            }
+
+            using var problem = JsonDocument.Parse(outcome.Text);
             problem.RootElement.GetProperty("errors")[0].GetProperty("code").GetString()
                 .Should().Be(ErrorCodes.OtpAlreadyUsed);
+        }
+
+        created.Should().NotBeEmpty();
+        created.Select(session => session.UserId).Distinct().Should().ContainSingle();
+        if (created.Count == 2)
+        {
+            created[0].RefreshToken.Should().NotBe(created[1].RefreshToken);
         }
     }
 
