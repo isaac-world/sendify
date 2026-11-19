@@ -1,0 +1,129 @@
+{
+  "app": {
+    "name": "Sendify",
+    "tagline": "Posilkani allaqachon shu safarni qilayotgan sayohatchi bilan moslang."
+  },
+  "nav": {
+    "label": "Asosiy",
+    "home": "Bosh sahifa",
+    "about": "Haqida",
+    "signIn": "Kirish",
+    "dashboard": "Panel"
+  },
+  "home": {
+    "title": "Posilkani allaqachon yoʻlga chiqqan kishi bilan yuboring.",
+    "body": "Ozarbayjon telefon raqami bilan kiring. Sayohat eʼloni, yuborish soʻrovi va aloqa keyingi oʻzgarishda keladi.",
+    "signIn": "Telefon raqami bilan davom eting",
+    "continue": "Panelga oʻting"
+  },
+  "about": {
+    "title": "Bitta hisob, ikkita rol",
+    "body": "Bir kishi yuboruvchi va sayohatchi sifatida harakat qilishi mumkin. Sendify sayohatni yuborish soʻrovi bilan moslaydi. U toʻlov olmaydi va posilkani tashimaydi."
+  },
+  "locale": {
+    "label": "Til",
+    "loading": "Tillar yuklanmoqda.",
+    "error": "Tillar yuklanmadi.",
+    "en": "Inglizcha",
+    "az": "Ozarbayjoncha",
+    "ru": "Ruscha",
+    "uk": "Ukraincha",
+    "ka": "Gruzincha",
+    "tr": "Turkcha",
+    "uz": "Oʻzbekcha",
+    "tk": "Turkmancha",
+    "kk": "Qozoqcha"
+  },
+  "notFound": {
+    "title": "Bu sahifa yoʻq.",
+    "body": "Havola ushbu qobiqdagi birorta sahifaga mos kelmaydi."
+  },
+  "auth": {
+    "signOut": "Chiqish",
+    "signingOut": "Chiqilmoqda",
+    "signedInAs": "Kirdingiz, raqam {{last4}} bilan tugaydi",
+    "sessionLoading": "Seans tekshirilmoqda."
+  },
+  "phone": {
+    "title": "Telefon raqamingizni kiriting",
+    "body": "Sendify Ozarbayjon mobil raqamiga {{length}} raqamli kod yuboradi.",
+    "countryLabel": "Mamlakat kodi",
+    "countryOption": "Ozarbayjon, +994",
+    "numberLabel": "Telefon raqami",
+    "hint": "Milliy format, masalan 050 123 45 67. Prefikslar: 050, 051, 055, 060, 070, 077, 099.",
+    "submit": "Kodni yuborish",
+    "submitting": "Kod yuborilmoqda"
+  },
+  "otp": {
+    "title": "Kodni kiriting",
+    "body": "{{last4}} bilan tugaydigan raqam uchun {{length}} raqamli kodni kiriting. Kod {{minutes}} daqiqa amal qiladi.",
+    "codeLabel": "Tasdiqlash kodi",
+    "submit": "Tasdiqlash",
+    "submitting": "Kod tekshirilmoqda",
+    "expiresIn": "Kod muddati {{time}} dan keyin tugaydi",
+    "expired": "Bu kodning muddati tugagan. Yangi kod soʻrang.",
+    "resend": "Kodni qayta yuborish",
+    "resending": "Yangi kod yuborilmoqda",
+    "sendsUsed": "Shu soatda {{max}} koddan {{count}} tasi ishlatildi.",
+    "resendLimit": "Shu soatda {{max}} ta kod ishlatdingiz. Keyinroq qayta urinib koʻring.",
+    "attempts": "{{maxAttempts}} marta urinib koʻrishingiz mumkin. Uchinchi notoʻgʻri kod bu kodni qulflaydi.",
+    "changeNumber": "Boshqa raqam ishlatish"
+  },
+  "placeholder": {
+    "badge": "Placeholder"
+  },
+  "dashboard": {
+    "title": "Panel",
+    "body": "Bu sahifa vaqtincha. Sayohatchi paneli va yuboruvchi paneli bu versiyada yoʻq.",
+    "linksLabel": "Vaqtinchalik sahifalar",
+    "travelerLink": "Sayohatchi sahifasi",
+    "senderLink": "Yuboruvchi sahifasi"
+  },
+  "traveler": {
+    "title": "Sayohatchi",
+    "body": "Bu sahifa vaqtincha. Sayohat eʼloni bu versiyada yoʻq."
+  },
+  "sender": {
+    "title": "Yuboruvchi",
+    "body": "Bu sahifa vaqtincha. Yuborish soʻrovi bu versiyada yoʻq."
+  },
+  "errors": {
+    "network": "Xizmatga ulanib boʻlmadi.",
+    "phone": {
+      "required": "Telefon raqamini kiriting.",
+      "invalid": "Toʻgʻri Ozarbayjon mobil raqamini kiriting."
+    },
+    "user": {
+      "phone_already_registered": "Bu raqam allaqachon roʻyxatdan oʻtgan. Qayta kirish hali mavjud emas."
+    },
+    "otp": {
+      "expired": "Bu kodning muddati tugagan. Yangi kod soʻrang.",
+      "incorrect": "Bu kod notoʻgʻri.",
+      "locked": "Notoʻgʻri urinishlar juda koʻp. Bu kod qulflangan.",
+      "not_found": "Kod kiritishdan oldin kod soʻrang.",
+      "rate_limited": "Bir soatda faqat 3 ta kod soʻrashingiz mumkin. Keyinroq qayta urinib koʻring.",
+      "already_used": "Bu kod allaqachon ishlatilgan. Yangi kod soʻrang.",
+      "code_invalid": "6 raqamli kodni kiriting.",
+      "delivery_unavailable": "Tasdiqlash kodi yuborilmadi. Keyinroq qayta urinib koʻring."
+    },
+    "refresh_token": {
+      "required": "Seans topilmadi. Qayta kiring.",
+      "already_revoked": "Seans endi yaroqsiz. Qayta kiring.",
+      "invalid": "Seans endi yaroqsiz. Qayta kiring.",
+      "expired": "Seans muddati tugagan. Qayta kiring.",
+      "reused": "Seans xavfsizlik uchun tugatildi. Qayta kiring."
+    },
+    "auth": {
+      "required": "Davom etish uchun kiring."
+    },
+    "request": {
+      "invalid": "Soʻrov yaroqsiz."
+    },
+    "unexpected": {
+      "error": "Xatolik yuz berdi. Qayta urinib koʻring."
+    },
+    "api": {
+      "not_configured": "Xizmat hozir mavjud emas."
+    }
+  }
+}

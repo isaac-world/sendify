@@ -205,9 +205,9 @@ npm test
 npm run dev
 ```
 
-The dev server is [http://localhost:5173](http://localhost:5173) and proxies `/api` to the API on port 5048. Azerbaijani is the default language. The language control stores the choice for the next visit. Azerbaijani, Russian, and English strings are in `public/locales`. Sign-in steps are in [src/sendify-web/README.md](src/sendify-web/README.md).
+The dev server is [http://localhost:5173](http://localhost:5173) and proxies `/api` to the API on port 5048. The first visit follows the browser language and falls back to English. The language control stores the choice for the next visit. Launch languages are English, Azerbaijani, Russian, Ukrainian, Georgian, Turkish, Uzbek, Turkmen, and Kazakh, in `public/locales`. Sign-in steps are in [src/sendify-web/README.md](src/sendify-web/README.md).
 
-`npm test` runs Vitest. `npm run lint` checks the scripts and confirms every English key exists in `az` and `ru`. `npm run build` type-checks and builds the bundle.
+`npm test` runs Vitest. `npm run lint` checks the scripts and confirms every English key exists in each other locale. `npm run build` type-checks and builds the bundle.
 
 ## Tests and CI
 

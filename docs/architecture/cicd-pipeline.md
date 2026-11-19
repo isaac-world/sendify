@@ -26,7 +26,7 @@ flowchart TD
 
 - `backend build and lint`: `dotnet build Sendify.slnx` and `dotnet format Sendify.slnx --verify-no-changes`
 - `backend tests`: `dotnet test Sendify.slnx --configuration Release`, which runs the xUnit and Reqnroll suites and the API integration tests against PostgreSQL in Testcontainers (`postgres:16.15-alpine`)
-- `web lint and build`: oxlint, a check that `az` and `ru` contain every English translation key, Vitest, and `tsc` plus the Vite build
+- `web lint and build`: oxlint, a check that every other locale contains every English translation key, Vitest, and `tsc` plus the Vite build
 
 Reqnroll runs inside `backend tests` on the pull request. It is not a separate job, and it does not wait for a merge to `main`.
 

@@ -1,15 +1,16 @@
 import { useQuery } from '@tanstack/react-query'
 
-export const supportedLocales = [
-  { code: 'az', labelKey: 'locale.az' },
-  { code: 'en', labelKey: 'locale.en' },
-  { code: 'ru', labelKey: 'locale.ru' },
-] as const
+import { supportedLocales } from './i18n/supportedLocales.ts'
+
+export const localeChoices = supportedLocales.map((code) => ({
+  code,
+  labelKey: `locale.${code}`,
+}))
 
 export function useSupportedLocales() {
   return useQuery({
     queryKey: ['supported-locales'],
-    queryFn: () => supportedLocales,
+    queryFn: () => localeChoices,
     staleTime: Infinity,
   })
 }

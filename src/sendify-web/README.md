@@ -51,13 +51,13 @@ A number that is already registered returns 409 `user.phone_already_registered`.
 | --- | --- |
 | `npm run dev` | Vite on port 5173, with `/api` proxied to port 5048. |
 | `npm test` | Vitest. Component tests cover the auth screens. |
-| `npm run lint` | oxlint, then a check that every English translation key exists in `az` and `ru`. |
+| `npm run lint` | oxlint, then a check that every English translation key exists in each other locale. |
 | `npm run build` | `tsc -b` and the production bundle. |
 | `npm run preview` | Serves the production bundle on port 4173. Set `VITE_API_BASE_URL` for that server. The dev proxy is not used. |
 
 ## Language
 
-Azerbaijani (`az`) is the default. English and Russian are available from the language control in the header. The choice is stored in `localStorage` under `sendify.locale`. Strings live in `public/locales/{az,en,ru}/translation.json`. User-facing text goes through `t()`.
+On the first visit the app uses the first supported language in the browser list. English is the fallback when none match. The header language control offers English, Azerbaijani, Russian, Ukrainian, Georgian, Turkish, Uzbek, Turkmen, and Kazakh. The choice is stored in `localStorage` under `sendify.locale` and wins on the next visit. Strings live in `public/locales/{en,az,ru,uk,ka,tr,uz,tk,kk}/translation.json`. User-facing text goes through `t()`.
 
 ## API client
 

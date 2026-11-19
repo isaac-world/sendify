@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { logout, sendRegistrationOtp, verifyRegistrationOtp } from '../../api/endpoints.ts'
 import { ApiRequestError } from '../../api/errors.ts'
-import i18n, { defaultLocale, localeStorageKey } from '../../i18n/index.ts'
+import i18n, { fallbackLocale, localeStorageKey } from '../../i18n/index.ts'
 import { useAuthStore } from '../../stores/authStore.ts'
 import { renderApp } from '../../test/renderApp.tsx'
 
@@ -49,8 +49,19 @@ describe('auth screens', () => {
     vi.mocked(logout).mockResolvedValue(undefined)
   })
 
-  it('defaults the product language to Azerbaijani', () => {
-    expect(defaultLocale).toBe('az')
+  it('falls back to English when the browser language is not a launch locale', () => {
+    expect(fallbackLocale).toBe('en')
+  })
+
+  it('switches to Ukrainian and stores the choice', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+
+    await user.click(await screen.findByRole('button', { name: 'Ukrainian' }))
+
+    expect(await screen.findByRole('heading', { name: 'Надішліть посилку з тим, хто вже їде.' })).toBeInTheDocument()
+    expect(localStorage.getItem(localeStorageKey)).toBe('uk')
+    expect(document.documentElement.lang).toBe('uk')
   })
 
   it('switches language and stores the choice', async () => {

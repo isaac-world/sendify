@@ -26,7 +26,13 @@
     "error": "Dillər yüklənmədi.",
     "en": "İngilis",
     "az": "Azərbaycan",
-    "ru": "Rus"
+    "ru": "Rus",
+    "uk": "Ukraynaca",
+    "ka": "Gürcücə",
+    "tr": "Türkcə",
+    "uz": "Özbəkcə",
+    "tk": "Türkməncə",
+    "kk": "Qazaxca"
   },
   "notFound": {
     "title": "Bu səhifə yoxdur.",

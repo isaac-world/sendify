@@ -1,0 +1,129 @@
+{
+  "app": {
+    "name": "Sendify",
+    "tagline": "Bukjany eýýäm bu syýahaty edýän syýahatçy bilen deňleşdiriň."
+  },
+  "nav": {
+    "label": "Esasy",
+    "home": "Baş sahypa",
+    "about": "Barada",
+    "signIn": "Girmek",
+    "dashboard": "Panel"
+  },
+  "home": {
+    "title": "Bukjany eýýäm ýola çykan biri bilen iberiň.",
+    "body": "Azerbaýjan telefon belgisi bilen giriň. Syýahat bildirişi, iberiş haýyşy we habarlaşmak indiki üýtgeşmede geler.",
+    "signIn": "Telefon belgisi bilen dowam ediň",
+    "continue": "Panele geçiň"
+  },
+  "about": {
+    "title": "Bir hasap, iki rol",
+    "body": "Bir adam iberiji we syýahatçy hökmünde hereket edip biler. Sendify syýahaty iberiş haýyşy bilen deňleşdirýär. Ol töleg almaýar we bukjany daşamaýar."
+  },
+  "locale": {
+    "label": "Dil",
+    "loading": "Diller ýüklenýär.",
+    "error": "Diller ýüklenmedi.",
+    "en": "Iňlisçe",
+    "az": "Azerbaýjança",
+    "ru": "Rusça",
+    "uk": "Ukrainçe",
+    "ka": "Gruzinçe",
+    "tr": "Türkçe",
+    "uz": "Özbekçe",
+    "tk": "Türkmençe",
+    "kk": "Gazakça"
+  },
+  "notFound": {
+    "title": "Bu sahypa ýok.",
+    "body": "Baglanyşyk bu gabykdaky hiç bir sahypa gabat gelmeýär."
+  },
+  "auth": {
+    "signOut": "Çykmak",
+    "signingOut": "Çykylýar",
+    "signedInAs": "Girildi, belgi {{last4}} bilen gutarýar",
+    "sessionLoading": "Sessiýa barlanýar."
+  },
+  "phone": {
+    "title": "Telefon belgiňizi giriziň",
+    "body": "Sendify Azerbaýjan mobil belgisine {{length}} sanly kod iberýär.",
+    "countryLabel": "Ýurt kody",
+    "countryOption": "Azerbaýjan, +994",
+    "numberLabel": "Telefon belgisi",
+    "hint": "Milli format, mysal üçin 050 123 45 67. Prefiksler: 050, 051, 055, 060, 070, 077, 099.",
+    "submit": "Kody iber",
+    "submitting": "Kod iberilýär"
+  },
+  "otp": {
+    "title": "Kody giriziň",
+    "body": "{{last4}} bilen gutarýan belgi üçin {{length}} sanly kody giriziň. Kod {{minutes}} minut hereket edýär.",
+    "codeLabel": "Tassyklama kody",
+    "submit": "Tassykla",
+    "submitting": "Kod barlanýar",
+    "expiresIn": "Koduň möhleti {{time}} soň gutarýar",
+    "expired": "Bu koduň möhleti gutardy. Täze kod soraň.",
+    "resend": "Kody täzeden iber",
+    "resending": "Täze kod iberilýär",
+    "sendsUsed": "Bu sagat {{max}} koddan {{count}} ulanyldy.",
+    "resendLimit": "Bu sagat {{max}} kod ulandyňyz. Soňrak täzeden synanyşyň.",
+    "attempts": "{{maxAttempts}} gezek synanyşyp bilersiňiz. Üçünji nädogry kod bu kody gulplaýar.",
+    "changeNumber": "Başga belgi ulan"
+  },
+  "placeholder": {
+    "badge": "Placeholder"
+  },
+  "dashboard": {
+    "title": "Panel",
+    "body": "Bu sahypa wagtlaýyn. Syýahatçy paneli we iberiji paneli bu wersiýada ýok.",
+    "linksLabel": "Wagtlaýyn sahypalar",
+    "travelerLink": "Syýahatçy sahypasy",
+    "senderLink": "Iberiji sahypasy"
+  },
+  "traveler": {
+    "title": "Syýahatçy",
+    "body": "Bu sahypa wagtlaýyn. Syýahat bildirişi bu wersiýada ýok."
+  },
+  "sender": {
+    "title": "Iberiji",
+    "body": "Bu sahypa wagtlaýyn. Iberiş haýyşy bu wersiýada ýok."
+  },
+  "errors": {
+    "network": "Hyzmata birigip bolmady.",
+    "phone": {
+      "required": "Telefon belgisini giriziň.",
+      "invalid": "Dogry Azerbaýjan mobil belgisini giriziň."
+    },
+    "user": {
+      "phone_already_registered": "Bu belgi eýýäm hasaba alyndy. Täzeden girmek entek ýok."
+    },
+    "otp": {
+      "expired": "Bu koduň möhleti gutardy. Täze kod soraň.",
+      "incorrect": "Bu kod dogry däl.",
+      "locked": "Nädogry synanyşyklar gaty köp. Bu kod gulplanan.",
+      "not_found": "Kod girizmezden ozal kod soraň.",
+      "rate_limited": "Bir sagatda diňe 3 kod sorap bilersiňiz. Soňrak täzeden synanyşyň.",
+      "already_used": "Bu kod eýýäm ulanyldy. Täze kod soraň.",
+      "code_invalid": "6 sanly kody giriziň.",
+      "delivery_unavailable": "Tassyklama kody iberilmedi. Soňrak täzeden synanyşyň."
+    },
+    "refresh_token": {
+      "required": "Sessiýa tapylmady. Täzeden giriň.",
+      "already_revoked": "Sessiýa indi hereket etmeýär. Täzeden giriň.",
+      "invalid": "Sessiýa indi hereket etmeýär. Täzeden giriň.",
+      "expired": "Sessiýanyň möhleti gutardy. Täzeden giriň.",
+      "reused": "Sessiýa howpsuzlyk üçin gutardy. Täzeden giriň."
+    },
+    "auth": {
+      "required": "Dowam etmek üçin giriň."
+    },
+    "request": {
+      "invalid": "Haýyş dogry däl."
+    },
+    "unexpected": {
+      "error": "Näsazlyk boldy. Täzeden synanyşyň."
+    },
+    "api": {
+      "not_configured": "Hyzmat häzir elýeterli däl."
+    }
+  }
+}

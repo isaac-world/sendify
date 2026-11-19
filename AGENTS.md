@@ -529,15 +529,21 @@ When generating any code for this project:
 
 |Locale code|Language|Script|Direction|Priority|
 |---|---|---|---|---|
-|`en`|English|Latin|LTR|Fallback / default|
-|`az`|Azerbaijani|Latin (modern standard)|LTR|Primary target audience|
-|`ru`|Russian|Cyrillic|LTR|Secondary (common in AZ)|
+|`en`|English|Latin|LTR|Fallback when no supported language matches|
+|`az`|Azerbaijani|Latin (modern standard)|LTR|Launch locale|
+|`ru`|Russian|Cyrillic|LTR|Launch locale|
+|`uk`|Ukrainian|Cyrillic|LTR|Launch locale|
+|`ka`|Georgian|Mkhedruli|LTR|Launch locale|
+|`tr`|Turkish|Latin|LTR|Launch locale|
+|`uz`|Uzbek|Latin|LTR|Launch locale|
+|`tk`|Turkmen|Latin|LTR|Launch locale|
+|`kk`|Kazakh|Cyrillic|LTR|Launch locale|
 
-- **No RTL support required** at v1 (all three locales are LTR).
-- Azerbaijani **Cyrillic script is out of scope**; Latin only.
-- The app detects the device/browser locale on first launch and selects the closest supported locale, falling back to `en` if unrecognised.
+- **No RTL support required** at v1 (these locales are LTR).
+- Azerbaijani **Cyrillic script is out of scope**; Latin only. Uzbek is Latin. Kazakh is Cyrillic.
+- On the first visit, match the first supported language in the browser language list. A saved choice wins on later visits. Fall back to `en` only when the saved choice and the browser list have no supported language. Do not prefer Azerbaijani over the browser language.
 - Users can override the locale in their profile settings at any time.
-- All locale codes must conform to **BCP 47** (`az`, `az-AZ`, `ru`, `ru-RU`, `en`, `en-US`).
+- All locale codes must conform to **BCP 47** (`en`, `en-US`, `az`, `az-AZ`, `ru`, `ru-RU`, `uk`, `uk-UA`, `ka`, `ka-GE`, `tr`, `tr-TR`, `uz`, `uz-UZ`, `tk`, `tk-TM`, `kk`, `kk-KZ`).
 
 ### 14.2 String Externalisation
 
@@ -551,7 +557,7 @@ When generating any code for this project:
 **Web (React)**
 
 - Library: `i18next` + `react-i18next` + `i18next-browser-languagedetector`
-- Translation files: `public/locales/{lang}/translation.json` (one file per language at MVP; split by namespace if file exceeds 300 keys)
+- Translation files: `public/locales/{lang}/translation.json` for `en`, `az`, `ru`, `uk`, `ka`, `tr`, `uz`, `tk`, and `kk` (one file per language at MVP; split by namespace if file exceeds 300 keys)
 - Use the `t('key')` hook exclusively; no string literals in JSX.
 - Run `i18next-scanner` as a pre-commit hook to catch missing keys.
 
@@ -651,11 +657,11 @@ The matching engine resolves both `fromCity` and `toCity` through the alias tabl
 - Source of truth language: **English** (all new strings added in English first)
 - Translation memory tool: **Tolgee** (free self-hosted) or **Weblate** — pick one and add to Phase 0 setup
 - `.resx` and `translation.json` files are auto-exported from the translation tool; do not edit them manually in PRs
-- Add a CI check that fails the build if any translation key present in `en` is missing from `az` or `ru`
+- Add a CI check that fails the build if any translation key present in `en` is missing from another supported web locale
 
 ### 14.9 Content & UX Notes
 
-- All marketing copy, onboarding text, and error messages must be reviewed by a native Azerbaijani speaker before v1 launch
+- All marketing copy, onboarding text, and error messages must be reviewed by a native speaker of each launch language before v1 launch
 - Avoid idioms in English source strings — keep them literal so translation is unambiguous
 - Right-to-left layout is **not** required at v1 but the CSS must not hard-code `left`/`right` directional properties — use logical properties (`margin-inline-start`, `padding-inline-end`) from day one so RTL can be added later without a rewrite
 

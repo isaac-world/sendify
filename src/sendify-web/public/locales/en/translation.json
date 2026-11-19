@@ -26,7 +26,13 @@
     "error": "Languages could not be loaded.",
     "en": "English",
     "az": "Azerbaijani",
-    "ru": "Russian"
+    "ru": "Russian",
+    "uk": "Ukrainian",
+    "ka": "Georgian",
+    "tr": "Turkish",
+    "uz": "Uzbek",
+    "tk": "Turkmen",
+    "kk": "Kazakh"
   },
   "notFound": {
     "title": "This page is not available.",

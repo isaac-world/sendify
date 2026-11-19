@@ -1,0 +1,129 @@
+{
+  "app": {
+    "name": "Sendify",
+    "tagline": "Bir paketi bu yolculuğu zaten yapan bir gezginle eşleştirin."
+  },
+  "nav": {
+    "label": "Ana",
+    "home": "Ana sayfa",
+    "about": "Hakkında",
+    "signIn": "Giriş yap",
+    "dashboard": "Pano"
+  },
+  "home": {
+    "title": "Paketi zaten yola çıkan biriyle gönderin.",
+    "body": "Azerbaycan telefon numarasıyla giriş yapın. Yolculuk ilanı, gönderi isteği ve iletişim sonraki değişiklikte gelir.",
+    "signIn": "Telefon numarasıyla devam et",
+    "continue": "Panoya git"
+  },
+  "about": {
+    "title": "Bir hesap, iki rol",
+    "body": "Bir kişi gönderen ve gezgin olarak hareket edebilir. Sendify bir yolculuğu bir gönderi isteğiyle eşleştirir. Ödeme almaz ve paketi taşımaz."
+  },
+  "locale": {
+    "label": "Dil",
+    "loading": "Diller yükleniyor.",
+    "error": "Diller yüklenemedi.",
+    "en": "İngilizce",
+    "az": "Azerbaycanca",
+    "ru": "Rusça",
+    "uk": "Ukraynaca",
+    "ka": "Gürcüce",
+    "tr": "Türkçe",
+    "uz": "Özbekçe",
+    "tk": "Türkmence",
+    "kk": "Kazakça"
+  },
+  "notFound": {
+    "title": "Bu sayfa yok.",
+    "body": "Bağlantı bu kabuktaki bir sayfayla eşleşmiyor."
+  },
+  "auth": {
+    "signOut": "Çıkış yap",
+    "signingOut": "Çıkış yapılıyor",
+    "signedInAs": "Giriş yaptınız, numara {{last4}} ile bitiyor",
+    "sessionLoading": "Oturum kontrol ediliyor."
+  },
+  "phone": {
+    "title": "Telefon numaranızı girin",
+    "body": "Sendify bir Azerbaycan cep numarasına {{length}} haneli bir kod gönderir.",
+    "countryLabel": "Ülke kodu",
+    "countryOption": "Azerbaycan, +994",
+    "numberLabel": "Telefon numarası",
+    "hint": "Ulusal biçim, örneğin 050 123 45 67. Ön ekler: 050, 051, 055, 060, 070, 077, 099.",
+    "submit": "Kodu gönder",
+    "submitting": "Kod gönderiliyor"
+  },
+  "otp": {
+    "title": "Kodu girin",
+    "body": "{{last4}} ile biten numara için {{length}} haneli kodu girin. Kod {{minutes}} dakika geçerlidir.",
+    "codeLabel": "Doğrulama kodu",
+    "submit": "Doğrula",
+    "submitting": "Kod kontrol ediliyor",
+    "expiresIn": "Kodun süresi {{time}} sonra dolar",
+    "expired": "Bu kodun süresi doldu. Yeni bir kod isteyin.",
+    "resend": "Kodu yeniden gönder",
+    "resending": "Yeni kod gönderiliyor",
+    "sendsUsed": "Bu saatte {{max}} koddan {{count}} kullanıldı.",
+    "resendLimit": "Bu saatte {{max}} kod kullandınız. Daha sonra yeniden deneyin.",
+    "attempts": "{{maxAttempts}} kez deneyebilirsiniz. Üçüncü yanlış kod bu kodu kilitler.",
+    "changeNumber": "Başka bir numara kullan"
+  },
+  "placeholder": {
+    "badge": "Placeholder"
+  },
+  "dashboard": {
+    "title": "Pano",
+    "body": "Bu sayfa bir yer tutucudur. Gezgin panosu ve gönderen panosu bu sürümde yoktur.",
+    "linksLabel": "Yer tutucu sayfalar",
+    "travelerLink": "Gezgin yer tutucusu",
+    "senderLink": "Gönderen yer tutucusu"
+  },
+  "traveler": {
+    "title": "Gezgin",
+    "body": "Bu sayfa bir yer tutucudur. Yolculuk ilanı bu sürümde yoktur."
+  },
+  "sender": {
+    "title": "Gönderen",
+    "body": "Bu sayfa bir yer tutucudur. Gönderi isteği bu sürümde yoktur."
+  },
+  "errors": {
+    "network": "Hizmete ulaşılamadı.",
+    "phone": {
+      "required": "Bir telefon numarası girin.",
+      "invalid": "Geçerli bir Azerbaycan cep numarası girin."
+    },
+    "user": {
+      "phone_already_registered": "Bu numara zaten kayıtlı. Yeniden giriş henüz yok."
+    },
+    "otp": {
+      "expired": "Bu kodun süresi doldu. Yeni bir kod isteyin.",
+      "incorrect": "Bu kod doğru değil.",
+      "locked": "Çok fazla yanlış deneme. Bu kod kilitlendi.",
+      "not_found": "Kod girmeden önce bir kod isteyin.",
+      "rate_limited": "Saatte yalnızca 3 kod isteyebilirsiniz. Daha sonra yeniden deneyin.",
+      "already_used": "Bu kod zaten kullanıldı. Yeni bir kod isteyin.",
+      "code_invalid": "6 haneli kodu girin.",
+      "delivery_unavailable": "Doğrulama kodu gönderilemedi. Daha sonra yeniden deneyin."
+    },
+    "refresh_token": {
+      "required": "Oturumunuz yok. Yeniden giriş yapın.",
+      "already_revoked": "Oturumunuz artık geçerli değil. Yeniden giriş yapın.",
+      "invalid": "Oturumunuz artık geçerli değil. Yeniden giriş yapın.",
+      "expired": "Oturumunuzun süresi doldu. Yeniden giriş yapın.",
+      "reused": "Oturumunuz güvenlik için sonlandırıldı. Yeniden giriş yapın."
+    },
+    "auth": {
+      "required": "Devam etmek için giriş yapın."
+    },
+    "request": {
+      "invalid": "İstek geçerli değil."
+    },
+    "unexpected": {
+      "error": "Bir sorun oluştu. Yeniden deneyin."
+    },
+    "api": {
+      "not_configured": "Hizmet şu anda kullanılamıyor."
+    }
+  }
+}

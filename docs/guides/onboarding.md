@@ -443,7 +443,7 @@ Three jobs start with no `needs` link. They use `ubuntu-latest`.
 
 The required names come from the branch protection summary on `main`. `backend tests` is not in that list. The workflow file does not install Docker and does not start Compose. The API tests start their own container, so that job needs a Docker daemon on the runner. The same job has succeeded on `ubuntu-latest`.
 
-`npm run lint` is oxlint plus a check that every English key exists in `az` and `ru`. `npm test` runs Vitest. `npm run build` is `tsc -b` and the Vite build.
+`npm run lint` is oxlint plus a check that every English key exists in each other locale. `npm test` runs Vitest. `npm run build` is `tsc -b` and the Vite build.
 
 There is no second workflow file. Reqnroll is part of `dotnet test` on the pull request. It is not a job that waits for `main`. Playwright is not in the workflow. The diagram in [docs/architecture/cicd-pipeline.md](../architecture/cicd-pipeline.md) includes later deploy steps. Those steps are the target pipeline. They are not jobs in the repository today.
 
