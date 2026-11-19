@@ -19,7 +19,7 @@ Every route except the auth routes and the two public reads requires a bearer ac
 
 Phone numbers in responses are the last 4 digits. The contact deeplink is the exception: WhatsApp, Telegram, SMS, and Call links contain the traveler's E.164 number, and an email link contains the traveler's email. That is what the native app needs to open. Trip and send-request JSON never include the full number or the email.
 
-Registration is for a new phone. A second send for a phone that already has an account returns 409 `user.phone_already_registered`. There is no separate login route. `POST /api/v1/auth/refresh` continues a session. Reusing a refresh token that was already rotated revokes the remaining tokens in that family.
+`POST /api/v1/auth/otp/send` and `POST /api/v1/auth/otp/verify` are the sign-in flow for a new phone and for an existing phone. There is no separate login route. Send returns the same `200` body for both. It does not say whether the number is already registered. Verify creates the user when the number is new, and signs in the existing user otherwise. Both receive a new access token and refresh token. The verify body does not add a field for that distinction. `POST /api/v1/auth/refresh` continues a session. Reusing a refresh token that was already rotated revokes the remaining tokens in that family. A new sign-in does not revoke refresh tokens that are still active.
 
 Status changes are last-write-wins. Two overlapping updates do not use a row version.
 
@@ -52,9 +52,9 @@ curl -s -X POST http://localhost:5048/api/v1/auth/otp/verify \
   -d '{"phoneNumber":"+994501234567","code":"123456"}'
 ```
 
-The verify body is `accessToken`, `refreshToken`, `expiresAt`, `refreshTokenExpiresAt`, `userId`, and `phoneLast4`.
+The verify body is `accessToken`, `refreshToken`, `expiresAt`, `refreshTokenExpiresAt`, `userId`, and `phoneLast4`. For an existing phone, `userId` is that account. The paths stay `/api/v1/auth/otp/send` and `/api/v1/auth/otp/verify`.
 
-Wrong, expired, reused, or unknown codes and refresh tokens are 401. The third wrong attempt, and a fourth send inside an hour, are 429. Logout of an already-revoked refresh token is 401 `refresh_token.invalid`. Presenting a rotated refresh token again is 401 `refresh_token.reused` and revokes the family.
+Wrong, expired, reused, or unknown codes and refresh tokens are 401. A verify call with no code on file is 401 `otp.not_found` whether or not the phone has an account. The third wrong attempt, and a fourth send inside an hour, are 429. Those limits apply to a new phone and to an existing phone. Logout of an already-revoked refresh token is 401 `refresh_token.invalid`. Presenting a rotated refresh token again is 401 `refresh_token.reused` and revokes the family.
 
 ## Trips
 

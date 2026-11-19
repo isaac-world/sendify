@@ -10,4 +10,4 @@ The diagrams below are the source for the Sendify shape. The domain model, the i
 | [Matching flow](matching-flow.md) | The seven conditions that make a match |
 | [Contact journey](user-journey-contact.md) | A sender contacting a traveler |
 | [CI/CD pipeline](cicd-pipeline.md) | Pull request, main, staging, and production |
-| [OTP delivery](adr-0001-otp-delivery.md) | Why registration SMS stays behind `IOtpSender` |
+| [OTP delivery](adr-0001-otp-delivery.md) | Why OTP SMS stays behind `IOtpSender` |

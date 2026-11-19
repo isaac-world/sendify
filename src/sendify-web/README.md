@@ -32,7 +32,7 @@ VITE_API_BASE_URL=http://localhost:5048
 
 Leave the variable empty to use the proxy. Use `http://localhost:8080` when the API is the Compose container. Vite reads `src/sendify-web/.env`. It does not read the repository root `.env`. The root `.env.example` names the same variable so it is easy to find.
 
-## Try registration
+## Try sign-in
 
 1. Start the API with `ASPNETCORE_ENVIRONMENT=Development`. The http launch profile does that.
 2. Open the app and choose **Sign in**.
@@ -43,7 +43,7 @@ Leave the variable empty to use the proxy. Use `http://localhost:8080` when the 
 
 The API allows 3 codes per phone per hour. The third wrong code locks that code. A fourth send in the same hour returns 429 `otp.rate_limited`. Outside Development, send returns 503 `otp.delivery_unavailable` until an SMS provider is configured.
 
-A number that is already registered returns 409 `user.phone_already_registered`. There is no separate login route. `POST /api/v1/auth/refresh` continues a session that this browser tab already has.
+The same phone and code create an account or sign in an existing account. The send response is the same in both cases. There is no separate login route. After **Sign out**, enter the same number and a new code from the API log. `POST /api/v1/auth/refresh` continues a session that this browser tab already has.
 
 ## Scripts
 
