@@ -145,5 +145,12 @@
     "api": {
       "not_configured": "Hizmet şu anda kullanılamıyor."
     }
+  },
+  "theme": {
+    "label": "Tema",
+    "current": "Tema: {{theme}}",
+    "system": "Sistem",
+    "light": "Açık",
+    "dark": "Koyu"
   }
 }

@@ -37,6 +37,24 @@
   --text-label--font-weight: 600;
 }
 
+html {
+  color-scheme: light;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Unlayered so these replace the theme-layer tokens on the same element. */
+html.dark {
+  color-scheme: dark;
+  --color-ink: #f4f1ea;
+  --color-paper: #1c1917;
+  --color-line: #726b62;
+  --color-accent: #14a064;
+  --color-accent-ink: #1c1917;
+  --color-danger: #fb7185;
+  --color-support: #a8a29e;
+}
+
 body {
   margin: 0;
 }

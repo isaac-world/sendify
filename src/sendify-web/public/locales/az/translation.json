@@ -145,5 +145,12 @@
     "api": {
       "not_configured": "Xidmət hazırda əlçatan deyil."
     }
+  },
+  "theme": {
+    "label": "Mövzu",
+    "current": "Mövzu: {{theme}}",
+    "system": "Sistem",
+    "light": "İşıqlı",
+    "dark": "Qaranlıq"
   }
 }

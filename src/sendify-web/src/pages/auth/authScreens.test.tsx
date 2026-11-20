@@ -322,6 +322,7 @@ describe('auth screens', () => {
     expect(screen.getByRole('link', { name: 'Sendify' })).toHaveAttribute('href', '/')
     expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/')
     expect(screen.getByRole('button', { name: 'Language: English' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Theme: System' })).toBeInTheDocument()
   })
 
   it('explains that the same code creates an account or signs in', async () => {

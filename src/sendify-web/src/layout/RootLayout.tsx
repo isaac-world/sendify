@@ -5,9 +5,11 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 
 import { useAuthStore } from '../stores/authStore.ts'
 import { useUiStore } from '../stores/uiStore.ts'
+import { applyTheme, watchSystemTheme } from '../theme/theme.ts'
 import { iconButtonClass, navLinkClass, popupClass } from '../ui/classes.ts'
 import { AuthControls } from './AuthControls.tsx'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
+import { ThemeSwitcher } from './ThemeSwitcher.tsx'
 import { useDismiss } from './useDismiss.ts'
 import { useMinWidth } from './useMinWidth.ts'
 
@@ -97,6 +99,7 @@ function Logo() {
 export function RootLayout() {
   const { t, ready } = useTranslation()
   const locale = useUiStore((state) => state.locale)
+  const theme = useUiStore((state) => state.theme)
   const hydrate = useAuthStore((state) => state.hydrate)
   const location = useLocation()
   const wide = useMinWidth(wideHeaderMinWidth)
@@ -120,6 +123,18 @@ export function RootLayout() {
     }
   }, [locale, ready, t])
 
+  useEffect(() => {
+    applyTheme(theme)
+  }, [theme])
+
+  useEffect(() => {
+    return watchSystemTheme(() => {
+      if (useUiStore.getState().theme === 'system') {
+        applyTheme('system')
+      }
+    })
+  }, [])
+
   if (!ready) {
     return <main aria-busy="true" className="min-h-svh bg-paper" />
   }
@@ -137,7 +152,8 @@ export function RootLayout() {
             <MobileNav />
           )}
           <div className="ms-auto flex items-center gap-1">
-            <LanguageSwitcher />
+            <ThemeSwitcher showLabel={wide} />
+            <LanguageSwitcher showLabel={wide || authChrome} />
             {authChrome ? null : <AuthControls />}
           </div>
         </div>

@@ -145,5 +145,12 @@
     "api": {
       "not_configured": "Xizmat hozir mavjud emas."
     }
+  },
+  "theme": {
+    "label": "Mavzu",
+    "current": "Mavzu: {{theme}}",
+    "system": "Tizim",
+    "light": "Yorugʻ",
+    "dark": "Qorongʻi"
   }
 }

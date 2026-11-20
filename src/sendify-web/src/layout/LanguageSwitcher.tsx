@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { localeChoices } from '../locales.ts'
 import { useUiStore } from '../stores/uiStore.ts'
-import { menuItemClass, menuTriggerClass, popupClass } from '../ui/classes.ts'
+import { iconButtonClass, menuItemClass, menuTriggerClass, popupClass } from '../ui/classes.ts'
 import { useDismiss } from './useDismiss.ts'
 
 function GlobeIcon() {
@@ -16,7 +16,11 @@ function GlobeIcon() {
   )
 }
 
-export function LanguageSwitcher() {
+type LanguageSwitcherProps = {
+  showLabel?: boolean
+}
+
+export function LanguageSwitcher({ showLabel = true }: LanguageSwitcherProps) {
   const { t } = useTranslation()
   const locale = useUiStore((state) => state.locale)
   const setLocale = useUiStore((state) => state.setLocale)
@@ -64,7 +68,7 @@ export function LanguageSwitcher() {
       <button
         ref={triggerRef}
         type="button"
-        className={menuTriggerClass}
+        className={showLabel ? menuTriggerClass : iconButtonClass}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
@@ -85,7 +89,7 @@ export function LanguageSwitcher() {
         }}
       >
         <GlobeIcon />
-        <span className="max-w-[7rem] truncate min-[840px]:max-w-none">{current.endonym}</span>
+        {showLabel ? <span className="max-w-[7rem] truncate min-[840px]:max-w-none">{current.endonym}</span> : null}
       </button>
       {open ? (
         <ul
@@ -126,9 +130,7 @@ export function LanguageSwitcher() {
                 >
                   <span>{item.endonym}</span>
                   {selected ? (
-                    <span aria-hidden="true" className="text-accent">
-                      ✓
-                    </span>
+                    <span aria-hidden="true">✓</span>
                   ) : null}
                 </button>
               </li>

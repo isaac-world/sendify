@@ -145,5 +145,12 @@
     "api": {
       "not_configured": "The service is not available right now."
     }
+  },
+  "theme": {
+    "label": "Theme",
+    "current": "Theme: {{theme}}",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
   }
 }

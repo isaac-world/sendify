@@ -145,5 +145,12 @@
     "api": {
       "not_configured": "Hyzmat häzir elýeterli däl."
     }
+  },
+  "theme": {
+    "label": "Tema",
+    "current": "Tema: {{theme}}",
+    "system": "Ulgam",
+    "light": "Ýagty",
+    "dark": "Garaňky"
   }
 }
