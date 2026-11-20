@@ -1,16 +1,19 @@
-import { useQuery } from '@tanstack/react-query'
+import { supportedLocales, type SupportedLocale } from './i18n/supportedLocales.ts'
 
-import { supportedLocales } from './i18n/supportedLocales.ts'
+/** Endonyms stay in this table so they do not change with the UI language. */
+export const localeEndonyms: Record<SupportedLocale, string> = {
+  en: 'English',
+  az: 'Azərbaycan',
+  ru: 'Русский',
+  uk: 'Українська',
+  ka: 'ქართული',
+  tr: 'Türkçe',
+  uz: 'Oʻzbekcha',
+  tk: 'Türkmen',
+  kk: 'Қазақша',
+}
 
 export const localeChoices = supportedLocales.map((code) => ({
   code,
-  labelKey: `locale.${code}`,
+  endonym: localeEndonyms[code],
 }))
-
-export function useSupportedLocales() {
-  return useQuery({
-    queryKey: ['supported-locales'],
-    queryFn: () => localeChoices,
-    staleTime: Infinity,
-  })
-}

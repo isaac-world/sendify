@@ -5,8 +5,8 @@ export function AboutPage() {
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="text-3xl font-semibold text-balance">{t('about.title')}</h1>
-      <p className="max-w-2xl text-lg leading-relaxed">{t('about.body')}</p>
+      <h1 className="text-title text-balance">{t('about.title')}</h1>
+      <p className="max-w-2xl text-body">{t('about.body')}</p>
     </section>
   )
 }

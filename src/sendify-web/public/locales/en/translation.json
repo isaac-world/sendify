@@ -8,11 +8,13 @@
     "home": "Home",
     "about": "About",
     "signIn": "Sign in",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "home": {
     "title": "Send a parcel with someone who is already traveling.",
-    "body": "Sign in with your phone number. Posting a trip, posting a send request, and contact come in a later change.",
     "signIn": "Continue with your phone number",
     "continue": "Go to the dashboard"
   },
@@ -22,6 +24,7 @@
   },
   "locale": {
     "label": "Language",
+    "current": "Language: {{language}}",
     "loading": "Loading languages.",
     "error": "Languages could not be loaded.",
     "en": "English",
@@ -39,12 +42,14 @@
     "body": "The link does not match a page in this shell."
   },
   "auth": {
+    "account": "Account",
     "signOut": "Sign out",
     "signingOut": "Signing out",
     "signedInAs": "Signed in, number ending {{last4}}",
     "sessionLoading": "Checking your session."
   },
   "phone": {
+    "back": "Back",
     "title": "Enter your phone number",
     "body": "Sendify sends a {{length}}-digit code to the phone number you enter.",
     "accountNote": "The same code creates an account or signs you in.",
@@ -71,12 +76,15 @@
   "otp": {
     "title": "Enter the code",
     "body": "Enter the {{length}}-digit code for the number ending {{last4}}. The code is valid for {{minutes}} minutes.",
+    "sentTo": "Code sent to the number ending {{last4}}.",
+    "hint": "Enter the 6-digit code from the message.",
     "codeLabel": "Verification code",
     "submit": "Verify",
     "submitting": "Checking the code",
     "expiresIn": "Code expires in {{time}}",
     "expired": "This code has expired. Request a new code.",
     "resend": "Resend code",
+    "resendIn": "Resend code in {{seconds}}s",
     "resending": "Sending a new code",
     "sendsUsed": "{{count}} of {{max}} codes used this hour.",
     "resendLimit": "You have used {{max}} codes this hour. Try again later.",

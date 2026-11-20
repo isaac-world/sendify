@@ -17,9 +17,9 @@ function Placeholder({
 
   return (
     <section className="flex flex-col gap-4">
-      <p className="text-sm font-semibold uppercase tracking-wide text-accent">{t('placeholder.badge')}</p>
-      <h1 className="text-3xl font-semibold text-balance">{title}</h1>
-      <p className="max-w-2xl text-lg leading-relaxed">{body}</p>
+      <p className="text-label uppercase tracking-wide text-accent">{t('placeholder.badge')}</p>
+      <h1 className="text-title text-balance">{title}</h1>
+      <p className="max-w-2xl text-body">{body}</p>
       {children}
     </section>
   )

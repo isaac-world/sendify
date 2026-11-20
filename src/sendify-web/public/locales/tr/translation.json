@@ -8,11 +8,13 @@
     "home": "Ana sayfa",
     "about": "Hakkında",
     "signIn": "Giriş yap",
-    "dashboard": "Pano"
+    "dashboard": "Pano",
+    "menu": "Menü",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat"
   },
   "home": {
     "title": "Paketi zaten yola çıkan biriyle gönderin.",
-    "body": "Telefon numaranızla giriş yapın. Yolculuk ilanı, gönderi isteği ve iletişim sonraki değişiklikte gelir.",
     "signIn": "Telefon numarasıyla devam et",
     "continue": "Panoya git"
   },
@@ -32,7 +34,8 @@
     "tr": "Türkçe",
     "uz": "Özbekçe",
     "tk": "Türkmence",
-    "kk": "Kazakça"
+    "kk": "Kazakça",
+    "current": "Dil: {{language}}"
   },
   "notFound": {
     "title": "Bu sayfa yok.",
@@ -42,7 +45,8 @@
     "signOut": "Çıkış yap",
     "signingOut": "Çıkış yapılıyor",
     "signedInAs": "Giriş yaptınız, numara {{last4}} ile bitiyor",
-    "sessionLoading": "Oturum kontrol ediliyor."
+    "sessionLoading": "Oturum kontrol ediliyor.",
+    "account": "Hesap"
   },
   "phone": {
     "title": "Telefon numaranızı girin",
@@ -66,7 +70,8 @@
       "UA": "Ukrayna",
       "UZ": "Özbekistan"
     },
-    "hintEmpty": "Bir ülke seçin, sonra numarayı ulusal biçimde girin."
+    "hintEmpty": "Bir ülke seçin, sonra numarayı ulusal biçimde girin.",
+    "back": "Geri"
   },
   "otp": {
     "title": "Kodu girin",
@@ -81,7 +86,10 @@
     "sendsUsed": "Bu saatte {{max}} koddan {{count}} kullanıldı.",
     "resendLimit": "Bu saatte {{max}} kod kullandınız. Daha sonra yeniden deneyin.",
     "attempts": "{{maxAttempts}} kez deneyebilirsiniz. Üçüncü yanlış kod bu kodu kilitler.",
-    "changeNumber": "Başka bir numara kullan"
+    "changeNumber": "Başka bir numara kullan",
+    "sentTo": "Kod, {{last4}} ile biten numaraya gönderildi.",
+    "hint": "İletideki 6 haneli kodu girin.",
+    "resendIn": "Kodu {{seconds}} saniye sonra yeniden gönder"
   },
   "placeholder": {
     "badge": "Placeholder"

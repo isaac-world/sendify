@@ -1,10 +1,23 @@
 export const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper'
 
-export const navLinkClass = `rounded-sm text-ink no-underline ${focusRing} aria-[current=page]:text-accent aria-[current=page]:underline`
+export const navLinkClass = `inline-flex min-h-target items-center rounded-button px-3 text-label text-ink no-underline ${focusRing} aria-[current=page]:text-accent aria-[current=page]:underline`
 
-export const fieldClass = `min-h-11 w-full border border-line bg-paper ps-3 pe-3 text-ink ${focusRing}`
+export const fieldClass = `box-border h-target w-full rounded-field border border-line bg-paper px-3 text-body text-ink focus-visible:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`
 
-export const primaryButtonClass = `min-h-11 border border-accent bg-accent ps-4 pe-4 font-semibold text-accent-ink ${focusRing} disabled:cursor-not-allowed disabled:opacity-60`
+export const fieldShellClass = `box-border flex h-target w-full items-center gap-2 rounded-field border border-line bg-paper px-3 focus-within:border-ink focus-within:ring-2 focus-within:ring-inset focus-within:ring-ink`
 
-export const secondaryButtonClass = `min-h-11 border border-line bg-paper ps-3 pe-3 text-ink ${focusRing} disabled:cursor-not-allowed disabled:opacity-60 aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-ink`
+export const primaryButtonClass = `inline-flex min-h-target items-center justify-center rounded-button border border-accent bg-accent px-5 text-label text-accent-ink no-underline ${focusRing} disabled:cursor-not-allowed disabled:opacity-60`
+
+export const secondaryButtonClass = `inline-flex min-h-target items-center justify-center rounded-button border border-line bg-paper px-4 text-label text-ink no-underline ${focusRing} disabled:cursor-not-allowed disabled:opacity-60`
+
+export const menuTriggerClass = `inline-flex h-target max-w-full shrink-0 items-center gap-2 rounded-button border border-line bg-paper px-3 text-label text-ink ${focusRing}`
+
+export const iconButtonClass = `inline-flex size-target shrink-0 items-center justify-center rounded-button border border-line bg-paper text-ink ${focusRing}`
+
+export const menuItemClass = `flex min-h-target w-full items-center rounded-field px-3 text-start text-body font-normal text-ink ${focusRing} hover:bg-line aria-selected:bg-line`
+
+export const popupClass =
+  'absolute z-30 mt-1 min-w-56 rounded-field border border-line bg-paper p-1 shadow-sm'
+
+export const quietTextClass = 'text-[14px] font-normal leading-snug text-support'

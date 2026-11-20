@@ -8,11 +8,13 @@
     "home": "Baş sahypa",
     "about": "Barada",
     "signIn": "Girmek",
-    "dashboard": "Panel"
+    "dashboard": "Panel",
+    "menu": "Menýu",
+    "openMenu": "Menýuny aç",
+    "closeMenu": "Menýuny ýap"
   },
   "home": {
     "title": "Bukjany eýýäm ýola çykan biri bilen iberiň.",
-    "body": "Telefon belgiňiz bilen giriň. Syýahat bildirişi, iberiş haýyşy we habarlaşmak indiki üýtgeşmede geler.",
     "signIn": "Telefon belgisi bilen dowam ediň",
     "continue": "Panele geçiň"
   },
@@ -32,7 +34,8 @@
     "tr": "Türkçe",
     "uz": "Özbekçe",
     "tk": "Türkmençe",
-    "kk": "Gazakça"
+    "kk": "Gazakça",
+    "current": "Dil: {{language}}"
   },
   "notFound": {
     "title": "Bu sahypa ýok.",
@@ -42,7 +45,8 @@
     "signOut": "Çykmak",
     "signingOut": "Çykylýar",
     "signedInAs": "Girildi, belgi {{last4}} bilen gutarýar",
-    "sessionLoading": "Sessiýa barlanýar."
+    "sessionLoading": "Sessiýa barlanýar.",
+    "account": "Hasap"
   },
   "phone": {
     "title": "Telefon belgiňizi giriziň",
@@ -66,7 +70,8 @@
       "UA": "Ukraina",
       "UZ": "Özbegistan"
     },
-    "hintEmpty": "Ýurt saýlaň, soňra belgini milli formatda giriziň."
+    "hintEmpty": "Ýurt saýlaň, soňra belgini milli formatda giriziň.",
+    "back": "Yza"
   },
   "otp": {
     "title": "Kody giriziň",
@@ -81,7 +86,10 @@
     "sendsUsed": "Bu sagat {{max}} koddan {{count}} ulanyldy.",
     "resendLimit": "Bu sagat {{max}} kod ulandyňyz. Soňrak täzeden synanyşyň.",
     "attempts": "{{maxAttempts}} gezek synanyşyp bilersiňiz. Üçünji nädogry kod bu kody gulplaýar.",
-    "changeNumber": "Başga belgi ulan"
+    "changeNumber": "Başga belgi ulan",
+    "sentTo": "Kod {{last4}} bilen gutarýan belge iberildi.",
+    "hint": "Habardaky 6 sanly kody giriziň.",
+    "resendIn": "Kody {{seconds}} sekuntdan täzeden iber"
   },
   "placeholder": {
     "badge": "Placeholder"

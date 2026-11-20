@@ -8,11 +8,13 @@
     "home": "Ana səhifə",
     "about": "Haqqında",
     "signIn": "Daxil ol",
-    "dashboard": "Panel"
+    "dashboard": "Panel",
+    "menu": "Menyu",
+    "openMenu": "Menyunu aç",
+    "closeMenu": "Menyunu bağla"
   },
   "home": {
     "title": "Bağlamanı artıq səyahət edən biri ilə göndər.",
-    "body": "Telefon nömrənizlə daxil olun. Səfər elanı, göndəriş sorğusu və əlaqə sonrakı dəyişiklikdə gəlir.",
     "signIn": "Telefon nömrəsi ilə davam et",
     "continue": "Panelə keç"
   },
@@ -32,7 +34,8 @@
     "tr": "Türkcə",
     "uz": "Özbəkcə",
     "tk": "Türkməncə",
-    "kk": "Qazaxca"
+    "kk": "Qazaxca",
+    "current": "Dil: {{language}}"
   },
   "notFound": {
     "title": "Bu səhifə yoxdur.",
@@ -42,7 +45,8 @@
     "signOut": "Çıxış",
     "signingOut": "Çıxış edilir",
     "signedInAs": "Daxil olmusunuz, nömrə {{last4}} ilə bitir",
-    "sessionLoading": "Sessiya yoxlanılır."
+    "sessionLoading": "Sessiya yoxlanılır.",
+    "account": "Hesab"
   },
   "phone": {
     "title": "Telefon nömrənizi daxil edin",
@@ -66,7 +70,8 @@
       "UA": "Ukrayna",
       "UZ": "Özbəkistan"
     },
-    "hintEmpty": "Ölkə seçin, sonra nömrəni milli formatda daxil edin."
+    "hintEmpty": "Ölkə seçin, sonra nömrəni milli formatda daxil edin.",
+    "back": "Geri"
   },
   "otp": {
     "title": "Kodu daxil edin",
@@ -81,7 +86,10 @@
     "sendsUsed": "Bu saat ərzində {{max}} koddan {{count}} istifadə olunub.",
     "resendLimit": "Bu saat ərzində {{max}} kod istifadə etmisiniz. Sonra yenidən cəhd edin.",
     "attempts": "{{maxAttempts}} dəfə cəhd edə bilərsiniz. Üçüncü səhv kod bu kodu kilidləyir.",
-    "changeNumber": "Başqa nömrə istifadə et"
+    "changeNumber": "Başqa nömrə istifadə et",
+    "sentTo": "Kod {{last4}} ilə bitən nömrəyə göndərildi.",
+    "hint": "Mesajdakı 6 rəqəmli kodu daxil edin.",
+    "resendIn": "Kodu {{seconds}} saniyə sonra yenidən göndər"
   },
   "placeholder": {
     "badge": "Placeholder"

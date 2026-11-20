@@ -18,6 +18,23 @@
   --color-accent: #0f6b4c;
   --color-accent-ink: #f7fffb;
   --color-danger: #9f1239;
+  --color-support: #57534e;
+
+  /* 4px spacing scale. Named steps: 1 = 4px, 2 = 8px, 3 = 12px, 4 = 16px. */
+  --spacing: 4px;
+  --spacing-target: 48px;
+
+  --radius-field: 12px;
+  --radius-button: 20px;
+
+  --text-title: 28px;
+  --text-title--line-height: 1.25;
+  --text-title--font-weight: 600;
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-label: 14px;
+  --text-label--line-height: 1.25;
+  --text-label--font-weight: 600;
 }
 
 body {
