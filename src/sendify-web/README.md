@@ -1,6 +1,6 @@
 # sendify-web
 
-React, TypeScript, and Vite app for Sendify v1. This pull request covers language, the API client, the shell, and phone registration. Trip and send-request screens are placeholders.
+React, TypeScript, and Vite app for Sendify v1. The screens in the tree are language, theme, the API client, the shell, and phone registration. Trip and send-request screens are placeholders.
 
 ## Run it against the local API
 
@@ -36,9 +36,9 @@ Leave the variable empty to use the proxy. Use `http://localhost:8080` when the 
 
 1. Start the API with `ASPNETCORE_ENVIRONMENT=Development`. The http launch profile does that.
 2. Open the app and choose **Sign in**.
-3. Choose a country. The list is Azerbaijan, Georgia, Kazakhstan, Poland, Russia, Turkey, Turkmenistan, Ukraine, and Uzbekistan. A browser region such as `pl-PL` selects Poland. English with no matching region leaves the country empty. Enter a national number, for example `050 123 45 67` for Azerbaijan or `512 345 678` for Poland.
+3. Choose a country. The list is Azerbaijan, Georgia, Kazakhstan, Poland, Russia, Turkey, Turkmenistan, Ukraine, and Uzbekistan. A browser region such as `pl-PL` selects Poland. English with no matching region leaves the country empty. Choose Poland and enter `512 345 678`. The app sends `+48512345678`.
 4. In the API log, copy the code from `Development OTP for phone ending {Last4} is {Code}`. The HTTP response does not contain the code.
-5. Enter the 6-digit code. The screen shows the last 4 digits of the number and a 5-minute countdown.
+5. Enter the 6-digit code. The screen shows the last 4 digits of the number and a 5-minute countdown. Resend waits 30 seconds on this screen. The API still allows 3 codes per phone per hour.
 6. A correct code opens the placeholder dashboard. The header shows the same last 4 digits. **Sign out** returns to the home page.
 
 The API allows 3 codes per phone per hour. The third wrong code locks that code. A fourth send in the same hour returns 429 `otp.rate_limited`. Outside Development, send returns 503 `otp.delivery_unavailable` until an SMS provider is configured.
@@ -57,7 +57,7 @@ The same phone and code create an account or sign in an existing account. The se
 
 ## Language
 
-On the first visit the app uses the first supported language in the browser list. English is the fallback when none match. The header language control offers English, Azerbaijani, Russian, Ukrainian, Georgian, Turkish, Uzbek, Turkmen, and Kazakh. The choice is stored in `localStorage` under `sendify.locale` and wins on the next visit. Strings live in `public/locales/{en,az,ru,uk,ka,tr,uz,tk,kk}/translation.json`. User-facing text goes through `t()`.
+On the first visit the app uses the first supported language in the browser list. English is the fallback when none match. The language menu shows each language in its own name: English, Azərbaycan, Русский, Українська, ქართული, Türkçe, Oʻzbekcha, Türkmen, Қазақша. The choice is stored in `localStorage` under `sendify.locale` and wins on the next visit. The theme control stores `system`, `light`, or `dark` under `sendify.theme`. Strings live in `public/locales/{en,az,ru,uk,ka,tr,uz,tk,kk}/translation.json`. User-facing text goes through `t()`.
 
 ## API client
 

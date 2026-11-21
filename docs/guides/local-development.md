@@ -38,9 +38,9 @@ When the connection string or any key is empty, the host starts without opening 
 
 ## Web app
 
-From `src/sendify-web`, `npm run dev` serves the app on port 5173 and proxies `/api` to `http://localhost:5048`. Start the API with `dotnet run --project src/Sendify.Api --launch-profile http` in another terminal. Sign in with a supported country number, for example an Azerbaijan number, and copy the code from the API log. The verify screen shows the last 4 digits. The same number can sign in again after sign-out. The send response does not say whether the number is new. Details and the optional `VITE_API_BASE_URL` setting are in [src/sendify-web/README.md](../../src/sendify-web/README.md).
+From `src/sendify-web`, `npm run dev` serves the app on port 5173 and proxies `/api` to `http://localhost:5048`. Start the API with `dotnet run --project src/Sendify.Api --launch-profile http` in another terminal. On the English screen, choose Poland and enter `512 345 678` (`+48512345678`). Copy the code from the API log. The verify screen shows the last 4 digits. Resend waits 30 seconds on that screen. The API still allows 3 codes per phone per hour. The same number can sign in again after sign-out. The send response does not say whether the number is new. Details and the optional `VITE_API_BASE_URL` setting are in [src/sendify-web/README.md](../../src/sendify-web/README.md).
 
-The first visit follows the browser language and falls back to English. The header lists English, Azerbaijani, Russian, Ukrainian, Georgian, Turkish, Uzbek, Turkmen, and Kazakh. The choice is stored in `localStorage`. Strings live in `public/locales/{lang}/translation.json`. `npm run lint` fails when a key in `en` is missing from another locale. `npm test` runs Vitest.
+The first visit follows the browser language and falls back to English. The language menu shows each language in its own name (English, Azərbaycan, Русский, Українська, ქართული, Türkçe, Oʻzbekcha, Türkmen, Қазақша). The choice is stored in `localStorage` under `sendify.locale`. The theme control stores `system`, `light`, or `dark` under `sendify.theme`. Strings live in `public/locales/{lang}/translation.json`. `npm run lint` fails when a key in `en` is missing from another locale. `npm test` runs Vitest.
 
 ## Dev Container
 

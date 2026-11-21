@@ -1,8 +1,8 @@
 # ADR 0001: OTP delivery stays behind a port
 
-## Status
-
-Accepted. Open Question #2 (Twilio, AWS SNS, or Telegram OTP) stays open.
+- Status: Accepted
+- Date: 2026-11-12
+- Pull request: [#87](https://github.com/isaac-world/sendify/pull/87)
 
 ## Context
 
@@ -19,11 +19,18 @@ OTP codes and full phone numbers must not appear in production logs. The stored 
 
 The exception message is the error code `otp.delivery_unavailable`. The API maps that to HTTP 503. The response body does not contain the code or the phone number.
 
-## Adding a provider later
+## Alternatives considered
+
+- Choosing Twilio, AWS SNS, or Telegram OTP now. Left open. This is Open Question #2 in `AGENTS.md`.
+- Logging the full phone number or the code outside Development. Rejected. Production logs must not contain either value.
+
+## Consequences
+
+A real provider can be added later without changing the send and verify routes:
 
 1. Implement `IOtpSender.SendAsync`.
 2. Register that implementation instead of `UnconfiguredOtpSender` in `SendifyApiBuilder`.
 3. Read provider credentials from configuration. Do not log the code or the full phone number.
 4. Keep `DevelopmentOtpSender` for local runs so developers do not need a provider account.
 
-No provider package is referenced until Open Question #2 is decided.
+No provider package is referenced until Open Question #2 is decided. Local sign-in copies the code from the Development log. See the [API note](../api/README.md).
