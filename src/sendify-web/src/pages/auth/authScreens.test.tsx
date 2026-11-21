@@ -1,10 +1,12 @@
-import { screen } from '@testing-library/react'
+import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { logout, sendRegistrationOtp, verifyRegistrationOtp } from '../../api/endpoints.ts'
 import { ApiRequestError } from '../../api/errors.ts'
+import { resendCooldownSeconds } from '../../auth/resendCooldown.ts'
 import i18n, { fallbackLocale, localeStorageKey } from '../../i18n/index.ts'
+import { localeEndonyms } from '../../locales.ts'
 import { useAuthStore } from '../../stores/authStore.ts'
 import { renderApp } from '../../test/renderApp.tsx'
 
@@ -23,6 +25,29 @@ const tokens = {
   refreshTokenExpiresAt: '2026-07-15T12:00:00.000Z',
   userId: 'user-1',
   phoneLast4: '4567',
+}
+
+const endonyms = [
+  localeEndonyms.en,
+  localeEndonyms.az,
+  localeEndonyms.ru,
+  localeEndonyms.uk,
+  localeEndonyms.ka,
+  localeEndonyms.tr,
+  localeEndonyms.uz,
+  localeEndonyms.tk,
+  localeEndonyms.kk,
+]
+
+async function openLanguageMenu(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(await screen.findByRole('button', { name: /Language:|Dil:/ }))
+  return screen.findByRole('listbox', { name: /Language|Dil/ })
+}
+
+async function passResendCooldown() {
+  await act(async () => {
+    vi.advanceTimersByTime(resendCooldownSeconds * 1000)
+  })
 }
 
 function sessionFixture() {
@@ -59,21 +84,65 @@ describe('auth screens', () => {
     const user = userEvent.setup()
     renderApp('/')
 
-    await user.click(await screen.findByRole('button', { name: 'Ukrainian' }))
+    await openLanguageMenu(user)
+    await user.click(await screen.findByRole('option', { name: 'Українська' }))
 
     expect(await screen.findByRole('heading', { name: 'Надішліть посилку з тим, хто вже їде.' })).toBeInTheDocument()
     expect(localStorage.getItem(localeStorageKey)).toBe('uk')
     expect(document.documentElement.lang).toBe('uk')
   })
 
-  it('switches language and stores the choice', async () => {
+  it('lists language endonyms and keeps them stable after a switch', async () => {
     const user = userEvent.setup()
     renderApp('/')
 
-    await user.click(await screen.findByRole('button', { name: 'Azerbaijani' }))
+    expect(screen.getByRole('link', { name: 'Continue with your phone number' })).toHaveClass('bg-accent')
+    expect(screen.queryByText(/later change/i)).not.toBeInTheDocument()
+
+    expect(localeEndonyms).toEqual({
+      en: 'English',
+      az: 'Azərbaycan',
+      ru: 'Русский',
+      uk: 'Українська',
+      ka: 'ქართული',
+      tr: 'Türkçe',
+      uz: 'Oʻzbekcha',
+      tk: 'Türkmen',
+      kk: 'Қазақша',
+    })
+
+    await openLanguageMenu(user)
+    for (const name of endonyms) {
+      expect(screen.getByRole('option', { name })).toBeInTheDocument()
+    }
+    expect(screen.queryByRole('option', { name: 'Ukrainian' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Azerbaijani' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('option', { name: 'Azərbaycan' }))
 
     expect(await screen.findByRole('heading', { name: /Bağlamanı artıq səyahət edən biri/ })).toBeInTheDocument()
     expect(localStorage.getItem(localeStorageKey)).toBe('az')
+
+    await user.click(await screen.findByRole('button', { name: 'Dil: Azərbaycan' }))
+    expect(screen.getByRole('option', { name: 'English' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Oʻzbekcha' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'İngilis' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Uzbek' })).not.toBeInTheDocument()
+  })
+
+  it('selects a language from the menu with the keyboard', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+
+    const trigger = await screen.findByRole('button', { name: 'Language: English' })
+    trigger.focus()
+    await user.keyboard('{ArrowDown}')
+    expect(screen.getByRole('listbox', { name: 'Language' })).toBeInTheDocument()
+    await user.keyboard('{ArrowDown}')
+    await user.keyboard('{Enter}')
+
+    expect(localStorage.getItem(localeStorageKey)).toBe('az')
+    expect(await screen.findByRole('heading', { name: /Bağlamanı artıq səyahət edən biri/ })).toBeInTheDocument()
   })
 
   it('validates an Azerbaijan number and shows only the last 4 digits', async () => {
@@ -94,6 +163,7 @@ describe('auth screens', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Choose a country.')
 
     await user.selectOptions(country, 'AZ')
+    expect(screen.getByText('+994')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Send code' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Enter a phone number.')
 
@@ -107,6 +177,15 @@ describe('auth screens', () => {
     await user.click(screen.getByRole('button', { name: 'Send code' }))
 
     expect(await screen.findByRole('heading', { name: 'Enter the code' })).toBeInTheDocument()
+    expect(screen.getByText('Code sent to the number ending 4567.')).toBeInTheDocument()
+    expect(screen.getByText('Enter the 6-digit code from the message.')).toBeInTheDocument()
+    const codeInput = screen.getByLabelText('Verification code')
+    expect(codeInput).toHaveAttribute('type', 'text')
+    expect(codeInput).toHaveAttribute('inputmode', 'numeric')
+    expect(codeInput).toHaveAttribute('autocomplete', 'one-time-code')
+    expect(codeInput).toHaveAttribute('maxlength', '6')
+    expect(codeInput).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Resend code in 30s' })).toBeDisabled()
     expect(screen.getByText(/Code expires in [45]:\d{2}/)).toBeInTheDocument()
     expect(screen.getByText('1 of 3 codes used this hour.')).toBeInTheDocument()
     expect(screen.getByText(/You can try 3 times/)).toBeInTheDocument()
@@ -135,50 +214,86 @@ describe('auth screens', () => {
   })
 
   it('shows an incorrect code, then lockout, and stops after 3 sends', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
     vi.mocked(verifyRegistrationOtp)
       .mockRejectedValueOnce(new ApiRequestError(401, 'otp.incorrect', [{ code: 'otp.incorrect', message: 'raw' }]))
       .mockRejectedValueOnce(new ApiRequestError(429, 'otp.locked', [{ code: 'otp.locked', message: 'raw lock' }]))
     const user = userEvent.setup()
-    renderApp('/login')
+    try {
+      renderApp('/login')
 
-    await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'AZ')
-    await user.type(await screen.findByLabelText('Phone number'), '050 123 45 67')
-    await user.click(screen.getByRole('button', { name: 'Send code' }))
-    const code = await screen.findByLabelText('Verification code')
-    await user.type(code, '000000')
-    await user.click(screen.getByRole('button', { name: 'Verify' }))
-    expect(await screen.findByRole('alert')).toHaveTextContent('That code is not correct.')
+      await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'AZ')
+      await user.type(await screen.findByLabelText('Phone number'), '050 123 45 67')
+      await user.click(screen.getByRole('button', { name: 'Send code' }))
+      const code = await screen.findByLabelText('Verification code')
+      await user.type(code, '000000')
+      await user.click(screen.getByRole('button', { name: 'Verify' }))
+      expect(await screen.findByRole('alert')).toHaveTextContent('That code is not correct.')
 
-    await user.clear(code)
-    await user.type(code, '111111')
-    await user.click(screen.getByRole('button', { name: 'Verify' }))
-    expect(await screen.findByRole('alert')).toHaveTextContent('Too many incorrect attempts. This code is locked.')
-    expect(screen.getByLabelText('Verification code')).toBeDisabled()
+      await user.clear(code)
+      await user.type(code, '111111')
+      await user.click(screen.getByRole('button', { name: 'Verify' }))
+      expect(await screen.findByRole('alert')).toHaveTextContent('Too many incorrect attempts. This code is locked.')
+      expect(screen.getByLabelText('Verification code')).toBeDisabled()
 
-    await user.click(screen.getByRole('button', { name: 'Resend code' }))
-    expect(await screen.findByText('2 of 3 codes used this hour.')).toBeInTheDocument()
-    expect(screen.getByLabelText('Verification code')).toBeEnabled()
-    await user.click(screen.getByRole('button', { name: 'Resend code' }))
-    expect(await screen.findByText('You have used 3 codes this hour. Try again later.')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Resend code' })).toBeDisabled()
-    expect(sendRegistrationOtp).toHaveBeenCalledTimes(3)
+      await passResendCooldown()
+      await user.click(screen.getByRole('button', { name: 'Resend code' }))
+      expect(await screen.findByText('2 of 3 codes used this hour.')).toBeInTheDocument()
+      expect(screen.getByLabelText('Verification code')).toBeEnabled()
+      await passResendCooldown()
+      await user.click(screen.getByRole('button', { name: 'Resend code' }))
+      expect(await screen.findByText('You have used 3 codes this hour. Try again later.')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /Resend code/ })).toBeDisabled()
+      expect(sendRegistrationOtp).toHaveBeenCalledTimes(3)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('disables resend when the API reports the hourly limit', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
     vi.mocked(sendRegistrationOtp)
       .mockResolvedValueOnce({ expiresAt })
       .mockRejectedValueOnce(new ApiRequestError(429, 'otp.rate_limited', [{ code: 'otp.rate_limited', message: 'raw' }]))
     const user = userEvent.setup()
-    renderApp('/login')
+    try {
+      renderApp('/login')
 
-    await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'AZ')
-    await user.type(await screen.findByLabelText('Phone number'), '0551234567')
-    await user.click(screen.getByRole('button', { name: 'Send code' }))
-    await screen.findByRole('heading', { name: 'Enter the code' })
-    await user.click(screen.getByRole('button', { name: 'Resend code' }))
+      await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'AZ')
+      await user.type(await screen.findByLabelText('Phone number'), '0551234567')
+      await user.click(screen.getByRole('button', { name: 'Send code' }))
+      await screen.findByRole('heading', { name: 'Enter the code' })
+      await passResendCooldown()
+      await user.click(screen.getByRole('button', { name: 'Resend code' }))
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('You can request only 3 codes per hour. Try again later.')
-    expect(screen.getByRole('button', { name: 'Resend code' })).toBeDisabled()
+      expect(await screen.findByRole('alert')).toHaveTextContent('You can request only 3 codes per hour. Try again later.')
+      expect(screen.getByRole('button', { name: 'Resend code' })).toBeDisabled()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('waits 30 seconds before resend can be used', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
+    const user = userEvent.setup()
+    try {
+      renderApp('/login')
+      await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'AZ')
+      await user.type(await screen.findByLabelText('Phone number'), '0501234567')
+      await user.click(screen.getByRole('button', { name: 'Send code' }))
+
+      expect(await screen.findByRole('button', { name: 'Resend code in 30s' })).toBeDisabled()
+      await act(async () => {
+        vi.advanceTimersByTime(29_000)
+      })
+      expect(screen.getByRole('button', { name: 'Resend code in 1s' })).toBeDisabled()
+      await act(async () => {
+        vi.advanceTimersByTime(1_000)
+      })
+      expect(screen.getByRole('button', { name: 'Resend code' })).toBeEnabled()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('sends a code to a Polish number and shows only the last 4 digits', async () => {
@@ -196,6 +311,20 @@ describe('auth screens', () => {
     expect(sendRegistrationOtp).toHaveBeenCalledWith('+48512345678')
   })
 
+  it('uses the logo, back link, and language menu on the phone screen', async () => {
+    renderApp('/login')
+
+    expect(await screen.findByRole('heading', { name: 'Enter your phone number' })).toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Home' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'About' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Sign in' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Sendify' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('button', { name: 'Language: English' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Theme: System' })).toBeInTheDocument()
+  })
+
   it('explains that the same code creates an account or signs in', async () => {
     const user = userEvent.setup()
     renderApp('/login')
@@ -204,7 +333,8 @@ describe('auth screens', () => {
     expect(screen.queryByText(/already registered/i)).not.toBeInTheDocument()
     expect(screen.queryByText(/not available yet/i)).not.toBeInTheDocument()
 
-    await user.click(await screen.findByRole('button', { name: 'Azerbaijani' }))
+    await openLanguageMenu(user)
+    await user.click(await screen.findByRole('option', { name: 'Azərbaycan' }))
     expect(await screen.findByText('Eyni kod hesab yaradır və ya sizi daxil edir.')).toBeInTheDocument()
   })
 
@@ -220,7 +350,8 @@ describe('auth screens', () => {
     await user.click(screen.getByRole('button', { name: 'Verify' }))
     expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Sign out' }))
+    await user.click(screen.getByRole('button', { name: 'Account' }))
+    await user.click(screen.getByRole('menuitem', { name: 'Sign out' }))
     await user.click(await screen.findByRole('link', { name: 'Sign in' }))
     await user.selectOptions(await screen.findByRole('combobox', { name: 'Country code' }), 'AZ')
     await user.type(await screen.findByLabelText('Phone number'), '0501234567')
@@ -252,16 +383,25 @@ describe('auth screens', () => {
 
     expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
     expect(screen.getByText('Placeholder')).toBeInTheDocument()
+    expect(screen.queryByText('Signed in, number ending 4567')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Account' }))
+    expect(screen.getByRole('menu', { name: 'Signed in, number ending 4567' })).toBeInTheDocument()
     expect(screen.getByText('Signed in, number ending 4567')).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', { name: 'Sign out' })).toBeInTheDocument()
     expect(document.body.textContent).not.toContain('+994501234567')
     expect(sessionStorage.getItem('sendify.refreshSession')).toContain('refresh-token')
     expect(sessionStorage.getItem('sendify.refreshSession')).not.toContain('access-token')
+    await user.keyboard('{Escape}')
+    expect(screen.queryByText('Signed in, number ending 4567')).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('link', { name: 'Home' }))
     expect(await screen.findByRole('heading', { name: /Send a parcel/ })).toBeInTheDocument()
-    expect(screen.getAllByText('Signed in, number ending 4567')).toHaveLength(2)
+    expect(screen.getByRole('link', { name: 'Go to the dashboard' })).toHaveClass('bg-accent')
+    expect(screen.queryByText(/later change/i)).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Sign out' }))
+    await user.click(screen.getByRole('button', { name: 'Account' }))
+    expect(screen.getByText('Signed in, number ending 4567')).toBeInTheDocument()
+    await user.click(screen.getByRole('menuitem', { name: 'Sign out' }))
     expect(await screen.findByRole('link', { name: 'Sign in' })).toBeInTheDocument()
     expect(logout).toHaveBeenCalledOnce()
     expect(sessionStorage.getItem('sendify.refreshSession')).toBeNull()

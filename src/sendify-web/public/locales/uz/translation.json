@@ -8,11 +8,13 @@
     "home": "Bosh sahifa",
     "about": "Haqida",
     "signIn": "Kirish",
-    "dashboard": "Panel"
+    "dashboard": "Panel",
+    "menu": "Menyu",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish"
   },
   "home": {
     "title": "Posilkani allaqachon yoʻlga chiqqan kishi bilan yuboring.",
-    "body": "Telefon raqamingiz bilan kiring. Sayohat eʼloni, yuborish soʻrovi va aloqa keyingi oʻzgarishda keladi.",
     "signIn": "Telefon raqami bilan davom eting",
     "continue": "Panelga oʻting"
   },
@@ -32,7 +34,8 @@
     "tr": "Turkcha",
     "uz": "Oʻzbekcha",
     "tk": "Turkmancha",
-    "kk": "Qozoqcha"
+    "kk": "Qozoqcha",
+    "current": "Til: {{language}}"
   },
   "notFound": {
     "title": "Bu sahifa yoʻq.",
@@ -42,7 +45,8 @@
     "signOut": "Chiqish",
     "signingOut": "Chiqilmoqda",
     "signedInAs": "Kirdingiz, raqam {{last4}} bilan tugaydi",
-    "sessionLoading": "Seans tekshirilmoqda."
+    "sessionLoading": "Seans tekshirilmoqda.",
+    "account": "Hisob"
   },
   "phone": {
     "title": "Telefon raqamingizni kiriting",
@@ -66,7 +70,8 @@
       "UA": "Ukraina",
       "UZ": "Oʻzbekiston"
     },
-    "hintEmpty": "Mamlakatni tanlang, soʻng raqamni milliy formatda kiriting."
+    "hintEmpty": "Mamlakatni tanlang, soʻng raqamni milliy formatda kiriting.",
+    "back": "Orqaga"
   },
   "otp": {
     "title": "Kodni kiriting",
@@ -81,7 +86,10 @@
     "sendsUsed": "Shu soatda {{max}} koddan {{count}} tasi ishlatildi.",
     "resendLimit": "Shu soatda {{max}} ta kod ishlatdingiz. Keyinroq qayta urinib koʻring.",
     "attempts": "{{maxAttempts}} marta urinib koʻrishingiz mumkin. Uchinchi notoʻgʻri kod bu kodni qulflaydi.",
-    "changeNumber": "Boshqa raqam ishlatish"
+    "changeNumber": "Boshqa raqam ishlatish",
+    "sentTo": "Kod {{last4}} bilan tugaydigan raqamga yuborildi.",
+    "hint": "Xabardagi 6 raqamli kodni kiriting.",
+    "resendIn": "Kodni {{seconds}} soniyadan keyin qayta yuborish"
   },
   "placeholder": {
     "badge": "Placeholder"
@@ -137,5 +145,12 @@
     "api": {
       "not_configured": "Xizmat hozir mavjud emas."
     }
+  },
+  "theme": {
+    "label": "Mavzu",
+    "current": "Mavzu: {{theme}}",
+    "system": "Tizim",
+    "light": "Yorugʻ",
+    "dark": "Qorongʻi"
   }
 }

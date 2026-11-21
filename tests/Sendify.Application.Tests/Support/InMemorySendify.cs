@@ -101,11 +101,23 @@ public sealed class InMemoryOtpChallengeRepository(InMemoryDatabase database) : 
     public Task<OtpChallenge?> FindLatestAsync(PhoneNumber phoneNumber, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        return Task.FromResult(database.OtpChallenges
-            .Where(challenge => challenge.PhoneNumber == phoneNumber)
-            .OrderByDescending(challenge => challenge.CreatedAt)
-            .ThenByDescending(challenge => challenge.Id)
-            .FirstOrDefault());
+        // Equal CreatedAt values are common while the fake clock is still. A version-7 id
+        // is not ordered inside one millisecond, so the later list entry is the latest.
+        OtpChallenge? latest = null;
+        foreach (var challenge in database.OtpChallenges)
+        {
+            if (challenge.PhoneNumber != phoneNumber)
+            {
+                continue;
+            }
+
+            if (latest is null || challenge.CreatedAt >= latest.CreatedAt)
+            {
+                latest = challenge;
+            }
+        }
+
+        return Task.FromResult(latest);
     }
 
     public Task<int> CountCreatedSinceAsync(PhoneNumber phoneNumber, DateTimeOffset since, CancellationToken cancellationToken)

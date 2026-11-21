@@ -1,16 +1,17 @@
 import { useMutation } from '@tanstack/react-query'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 
 import { sendRegistrationOtp, verifyRegistrationOtp } from '../../api/endpoints.ts'
 import { ApiRequestError, isApiRequestError } from '../../api/errors.ts'
 import { formatRemaining } from '../../auth/countdown.ts'
-import { otpCodeLength, otpLifetimeMinutes, otpMaxAttempts, otpMaxSendsPerHour } from '../../auth/phone.ts'
+import { otpCodeLength, otpMaxAttempts, otpMaxSendsPerHour } from '../../auth/phone.ts'
+import { resendCooldownSeconds, useSecondCountdown } from '../../auth/resendCooldown.ts'
 import { safeReturnPath } from '../../auth/returnPath.ts'
 import { translateApiError } from '../../i18n/translateError.ts'
 import { useAuthStore } from '../../stores/authStore.ts'
-import { fieldClass, navLinkClass, primaryButtonClass, secondaryButtonClass } from '../../ui/classes.ts'
+import { fieldClass, navLinkClass, primaryButtonClass, quietTextClass, secondaryButtonClass } from '../../ui/classes.ts'
 
 function useCountdown(expiresAt: string | undefined) {
   const [now, setNow] = useState(() => Date.now())
@@ -47,9 +48,12 @@ export function OtpVerificationPage() {
   const applyTokens = useAuthStore((state) => state.applyTokens)
   const clearPending = useAuthStore((state) => state.clearPending)
   const remaining = useCountdown(expiresAt)
+  const codeRef = useRef<HTMLInputElement>(null)
   const [code, setCode] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [locked, setLocked] = useState(false)
+  const [resendGeneration, setResendGeneration] = useState(0)
+  const resendWait = useSecondCountdown(resendCooldownSeconds, resendGeneration)
   const sendLimitReached = sendsUsed >= otpMaxSendsPerHour
 
   const resend = useMutation({
@@ -69,9 +73,11 @@ export function OtpVerificationPage() {
     },
     onSuccess: (response) => {
       noteResend(response.expiresAt)
+      setResendGeneration((value) => value + 1)
       setLocked(false)
       setError(null)
       setCode('')
+      codeRef.current?.focus()
     },
     onError: (reason) => {
       if (isApiRequestError(reason) && reason.code === 'otp.rate_limited') {
@@ -103,6 +109,10 @@ export function OtpVerificationPage() {
     },
   })
 
+  useEffect(() => {
+    codeRef.current?.focus()
+  }, [])
+
   if (!phoneLast4 || !expiresAt) {
     return <Navigate to="/login" replace />
   }
@@ -118,32 +128,42 @@ export function OtpVerificationPage() {
     verify.mutate(code)
   }
 
+  const resendDisabled = sendLimitReached || resend.isPending || resendWait > 0
+  const resendLabel = resend.isPending
+    ? t('otp.resending')
+    : resendWait > 0
+      ? t('otp.resendIn', { seconds: resendWait })
+      : t('otp.resend')
+
   return (
     <section className="flex max-w-md flex-col gap-4">
-      <h1 className="text-3xl font-semibold text-balance">{t('otp.title')}</h1>
-      <p className="text-lg leading-relaxed">
-        {t('otp.body', { last4: phoneLast4, length: otpCodeLength, minutes: otpLifetimeMinutes })}
-      </p>
-      <p>{remaining.expired ? t('otp.expired') : t('otp.expiresIn', { time: remaining.time })}</p>
-      <p>{t('otp.attempts', { maxAttempts: otpMaxAttempts })}</p>
-      <form className="flex flex-col gap-4" noValidate onSubmit={onSubmit}>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="otp-code" className="font-semibold">
+      <h1 className="text-title text-balance">{t('otp.title')}</h1>
+      <p className="text-body">{t('otp.sentTo', { last4: phoneLast4 })}</p>
+      <p className="text-body">{remaining.expired ? t('otp.expired') : t('otp.expiresIn', { time: remaining.time })}</p>
+      <form className="flex flex-col gap-3" noValidate onSubmit={onSubmit}>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="otp-code" className="text-label">
             {t('otp.codeLabel')}
           </label>
+          <p id="otp-hint" className={quietTextClass}>
+            {t('otp.hint')}
+          </p>
           <input
+            ref={codeRef}
             id="otp-code"
             name="code"
             type="text"
             inputMode="numeric"
             autoComplete="one-time-code"
             autoCapitalize="none"
+            autoFocus
+            spellCheck={false}
             maxLength={otpCodeLength}
             pattern="[0-9]{6}"
-            className={fieldClass}
+            className={`${fieldClass} mt-2 text-center tracking-[0.25em]`}
             value={code}
             aria-invalid={error ? true : undefined}
-            aria-describedby={error ? 'otp-error' : undefined}
+            aria-describedby={error ? 'otp-hint otp-error' : 'otp-hint'}
             disabled={locked || verify.isPending}
             onChange={(event) => {
               setCode(event.target.value.replace(/\D/g, '').slice(0, otpCodeLength))
@@ -155,28 +175,31 @@ export function OtpVerificationPage() {
             {error}
           </p>
         ) : null}
-        <button type="submit" className={primaryButtonClass} disabled={locked || verify.isPending}>
+        <button type="submit" className={`${primaryButtonClass} w-full`} disabled={locked || verify.isPending}>
           {verify.isPending ? t('otp.submitting') : t('otp.submit')}
         </button>
       </form>
-      {sendLimitReached ? (
-        <p>{t('otp.resendLimit', { max: otpMaxSendsPerHour })}</p>
-      ) : (
-        <p>{t('otp.sendsUsed', { count: sendsUsed, max: otpMaxSendsPerHour })}</p>
-      )}
       <button
         type="button"
-        className={secondaryButtonClass}
-        disabled={sendLimitReached || resend.isPending}
+        className={`${secondaryButtonClass} w-full`}
+        disabled={resendDisabled}
         onClick={() => {
           resend.mutate()
         }}
       >
-        {resend.isPending ? t('otp.resending') : t('otp.resend')}
+        {resendLabel}
       </button>
+      <div className="flex flex-col gap-1">
+        <p className={quietTextClass}>{t('otp.attempts', { maxAttempts: otpMaxAttempts })}</p>
+        <p className={quietTextClass}>
+          {sendLimitReached
+            ? t('otp.resendLimit', { max: otpMaxSendsPerHour })
+            : t('otp.sendsUsed', { count: sendsUsed, max: otpMaxSendsPerHour })}
+        </p>
+      </div>
       <Link
         to="/login"
-        className={navLinkClass}
+        className={`${navLinkClass} self-start`}
         onClick={() => {
           clearPending()
         }}

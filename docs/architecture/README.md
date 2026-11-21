@@ -11,3 +11,4 @@ The diagrams below are the source for the Sendify shape. The domain model, the i
 | [Contact journey](user-journey-contact.md) | A sender contacting a traveler |
 | [CI/CD pipeline](cicd-pipeline.md) | Pull request, main, staging, and production |
 | [OTP delivery](adr-0001-otp-delivery.md) | Why OTP SMS stays behind `IOtpSender` |
+| [Design tokens](../design/tokens.md) | Colors, type, spacing, radius, and touch size for web, and later for Compose and SwiftUI |
