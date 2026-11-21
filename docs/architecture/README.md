@@ -37,7 +37,7 @@ A pull request that adds, removes, or renames a doc updates this index in the sa
 | [ADR 0009 — Reqnroll](adr-0009-reqnroll.md) | Reqnroll for behaviour specs; Playwright stays a separate layer |
 | [ADR 0010 — Solution file](adr-0010-solution-file.md) | `Sendify.slnx` is the solution CI and the Dev Container use |
 | [ADR 0011 — Dev Container](adr-0011-dev-container.md) | The editor container is the toolchain; PostgreSQL stays in Compose |
-| [ADR 0012 — Design tokens](adr-0012-tailwind-design-tokens.md) | Tailwind tokens, with Material 3 and Apple HIG sizes |
+| [ADR 0012 — Design tokens](adr-0012-tailwind-design-tokens.md) | Tailwind tokens. The UI follows Material 3, the Apple HIG, and Fluent |
 | [ADR 0013 — Language endonyms](adr-0013-language-endonyms.md) | The language menu shows each language in its own name |
 | [ADR 0014 — Theme](adr-0014-theme.md) | `sendify.theme` stores `system`, `light`, or `dark` |
 | [ADR 0015 — OTP resend limits](adr-0015-otp-resend-limits.md) | 30 seconds on the verification screen; 3 codes per hour on the server |

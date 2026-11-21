@@ -24,7 +24,7 @@ The web shell that is in the tree today covers language, theme, the API client, 
 ## Alternatives considered
 
 - Shipping Android and iOS inside v1. Not the plan. Phases 6 and 7 take the web app to staging and production without those apps.
-- One shared mobile UI. Not the plan. `AGENTS.md` asks for two native apps and no cross-platform framework. The repository has no .NET MAUI project, and no issue or commit adds or removes one.
+- .NET MAUI for the mobile apps. The owner considered it earlier and dropped it in favour of two native apps: Kotlin with Jetpack Compose, and Swift with SwiftUI.
 - Building the Telegram bot before the web app. Not the plan. The bot stays after the web MVP and before the native apps.
 
 ## Consequences

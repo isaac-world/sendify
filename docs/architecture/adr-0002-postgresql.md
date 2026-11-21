@@ -24,6 +24,7 @@ Where that PostgreSQL runs in staging or production is Open Question #1 (Supabas
 
 ## Alternatives considered
 
+- A blockchain or blockchain-style database. The owner rejected it in favour of plain PostgreSQL, to keep costs and complexity low.
 - Picking Supabase, Railway, or a self-hosted server in this decision. Left open on purpose. Open Question #1 stays open.
 - Redis, or file storage for parcel photos. Not part of the current system. `AGENTS.md` allows Redis later if queries get slow. Parcel photos are Open Question #3.
 
