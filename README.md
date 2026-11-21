@@ -227,16 +227,18 @@ Pull requests to `main` run `.github/workflows/pr.yml`. The jobs are `backend bu
 
 ## Phase 2 behaviour
 
-- `POST /api/v1/auth/otp/send` and `/verify` register a new phone. `POST /api/v1/auth/refresh` rotates the refresh token. `POST /api/v1/auth/logout` revokes the presented token. Development logs the code with the last 4 digits only. Other environments return 503 until an `IOtpSender` is registered. See [ADR 0001](docs/architecture/adr-0001-otp-delivery.md).
+- `POST /api/v1/auth/otp/send` and `/verify` create an account for a new phone and sign in an existing phone. The send response looks the same either way. `POST /api/v1/auth/refresh` rotates the refresh token. `POST /api/v1/auth/logout` revokes the presented token. Development logs the code with the last 4 digits only. Other environments return 503 until an `IOtpSender` is registered. See [ADR 0001](docs/architecture/adr-0001-otp-delivery.md) and [ADR 0005](docs/architecture/adr-0005-phone-otp-jwt.md).
 - Trips support create, public read, and owner status changes (`Active`, `Occupied`, `Cancelled`). Send requests support create, public read, and owner close. There is no list-all, field update, or delete route.
 - `GET /api/v1/send-requests/{id}/matches` and `GET /api/v1/trips/{id}/matches` are owner-only. They omit trips past `expires_at`.
 - `POST /api/v1/contact-events` returns a deeplink. WhatsApp, Telegram, SMS, and Call links include the traveler's number. Email links include the address. Other responses show the last 4 digits.
 
 ## Documentation
 
+The [architecture index](docs/architecture/README.md) lists every doc.
+
 - [Onboarding](docs/guides/onboarding.md)
-- [Architecture index](docs/architecture/README.md)
 - [Local development notes](docs/guides/local-development.md)
+- [Deployment](docs/guides/deployment.md) — what runs today, and the hosting choices that are still open
 - [API note](docs/api/README.md)
 
 ## Later phases

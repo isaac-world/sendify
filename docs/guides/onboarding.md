@@ -322,7 +322,7 @@ cd src/sendify-web
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). Sign in from the home page with a supported country number, for example an Azerbaijan number. The API log prints the code. The verify screen shows the last 4 digits. A correct code opens the placeholder dashboard. Sign out, then use the same number and a new code from the log to sign in again. `/traveler` and `/sender` are placeholders. The dev server proxies `/api` to `http://localhost:5048`. Set `VITE_API_BASE_URL` in `src/sendify-web/.env` when the browser should call the API directly. The steps are in [src/sendify-web/README.md](../../src/sendify-web/README.md).
+Open [http://localhost:5173](http://localhost:5173). Sign in from the home page. On the English screen, choose Poland and enter `512 345 678`. The API log prints the code. The verify screen shows the last 4 digits. Resend waits 30 seconds on that screen. A correct code opens the placeholder dashboard. Sign out, then use the same number and a new code from the log to sign in again. `/traveler` and `/sender` are placeholders. The dev server proxies `/api` to `http://localhost:5048`. Set `VITE_API_BASE_URL` in `src/sendify-web/.env` when the browser should call the API directly. The steps are in [src/sendify-web/README.md](../../src/sendify-web/README.md).
 
 Run tests. See the next section.
 
@@ -464,6 +464,7 @@ Checked in `src/Sendify.Domain/Common/Policies.cs`, `OtpChallenge`, and `Request
 | Lifetime | 5 minutes (`OtpPolicy.Lifetime`) | After that, verify returns 401 `otp.expired`. |
 | Wrong tries | 3 (`OtpPolicy.MaxAttempts`) | The third wrong code locks the challenge. That response is 429 `otp.locked`. |
 | Sends | 3 per phone per hour (`OtpPolicy.MaxSendsPerWindow`, `OtpPolicy.SendWindow`) | The count is challenges for that phone with `CreatedAt` after now minus one hour. A fourth send in that hour returns 429 `otp.rate_limited`. |
+| Resend on the verification screen | 30 seconds (`resendCooldownSeconds`) | The button waits in the browser. The API does not enforce those 30 seconds. The hourly cap above is the server limit. |
 
 A phone that already has an account still receives a code. The send body is `{ "expiresAt" }` for a new number and for an existing number. Verify then creates the user or signs in the existing user and returns new access and refresh tokens.
 

@@ -125,7 +125,7 @@ Matching is **bidirectional**: both dashboards query the same logic.
 - **Architecture:** Clean Architecture (Domain → Application → Infrastructure → API layers)
 - **API style:** RESTful JSON; versioned under `/api/v1/`
 - **Auth:** ASP.NET Core Identity (not used yet, revisit later: auth is custom JWT + phone OTP) + custom OTP flow; JWT + Refresh tokens
-- **Background jobs:** Hangfire (not used yet, revisit later: no background jobs yet, revisit when trip expiry or notifications need scheduled work; free tier, SQLite-backed at MVP)
+- **Background jobs:** Hangfire is not referenced, and no background job runs. Revisit when trip expiry or notifications need scheduled work. The application database stays PostgreSQL (see [ADR 0002](docs/architecture/adr-0002-postgresql.md)).
 - **Real-time (future):** SignalR for live match notifications
 
 ### 5.2 Frontend — Web (v1)
@@ -260,9 +260,12 @@ Match_WhenTripWeightLessThanParcel_ReturnsNoMatch
 
 ## 8. Documentation Standards
 
-- All docs live in `/docs/` as Markdown (`.md`)
-- Every architectural decision is recorded as an **ADR** (`docs/architecture/adr-NNNN-title.md`)
-- Diagrams use **Mermaid** syntax embedded in Markdown; no external image files for diagrams
+- Docs live in `/docs/` as Markdown (`.md`).
+- [docs/architecture/README.md](docs/architecture/README.md) is the index. It lists every doc in the repository, each with a one-line description. A pull request that adds, removes, or renames a doc updates that index in the same pull request.
+- Every real decision is an ADR: `docs/architecture/adr-NNNN-title.md`. The number is four digits. The title is kebab-case. Each ADR has these sections: Status, Date, Context, Decision, Alternatives considered, Consequences.
+- A pull request that changes a decision, a setup step, or the data model adds or updates the matching ADR or guide in the same pull request, and keeps the index current. A setup change updates the guide under `docs/guides/`. A data-model change updates the ERD and the ADR that owns that model.
+- Diagrams use **Mermaid** inside Markdown. No image files for diagrams.
+- How-to docs live in `docs/guides/`: local development, onboarding, and deployment.
 
 ### Required diagrams (create before coding begins)
 
@@ -418,7 +421,7 @@ Build in phase order. Do not skip a phase that the release you are shipping depe
 ### Phase 1 — Domain & Core BDD (Week 2)
 
 - [x] Implement domain entities: `User`, `Trip`, `SendRequest`, `ContactEvent`
-- [ ] Write Reqnroll feature files for all core scenarios, before implementation, under `tests/Sendify.Application.Tests/Features/`
+- [x] Reqnroll feature files for the core scenarios are in `tests/Sendify.Application.Tests/Features/`
 - [ ] Implement matching domain logic with 100% unit test coverage
 - [x] EF Core migrations for initial schema
 
@@ -563,7 +566,7 @@ The launch is not limited to Azerbaijan. The web app reads the browser or system
 - Library: `i18next` + `react-i18next` + `i18next-browser-languagedetector`
 - Translation files: `public/locales/{lang}/translation.json` for `en`, `az`, `ru`, `uk`, `ka`, `tr`, `uz`, `tk`, and `kk` (one file per language at MVP; split by namespace if file exceeds 300 keys)
 - Use the `t('key')` hook exclusively; no string literals in JSX.
-- Run `i18next-scanner` as a pre-commit hook to catch missing keys.
+- Run `i18next-scanner` as a pre-commit hook to catch missing keys. That hook is not installed. Today `npm run lint` in `src/sendify-web` runs `scripts/check-locales.mjs`, and the web CI job fails when an English key is missing from another launch locale.
 
 **Mobile — Android (Kotlin + Jetpack Compose)**
 
@@ -699,6 +702,9 @@ Azerbaijan mobile numbers use the national prefixes 050, 051, 055, 060, 070, 077
 |5|GDPR / data-residency requirements (pre-launch legal deliverables are listed in Phase 6; this question stays open)|Legal|Open|
 |6|App Store / Play Store account setup timeline|Team|Open|
 |7|Native-speaker review, before launch, of every translation other than English (`az`, `ru`, `uk`, `ka`, `tr`, `uz` Latin, `tk`, `kk` Cyrillic)|Product|Open|
+|8|Whether to add a Polish (`pl`) UI locale. Poland is already a phone country (`+48`). There is no `pl` catalog|Product|Open|
+|9|Whether `Asia/Baku` stays the default timezone. New users are stored with that value. §14.6 says a person can override it. No profile route does that yet|Product|Open|
+|10|Whether AZN stays the primary currency, and whether USD, EUR, and RUB stay the other accepted codes. The code accepts those four and does not convert them|Product|Open|
 
 ---
 
@@ -711,7 +717,7 @@ A feature is **Done** when:
 - [ ] Integration / E2E tests written and passing
 - [ ] Review requested when a reviewer is available; the repo owner may merge without a second reviewer when none is available
 - [ ] CI checks green
-- [ ] Documentation updated (API docs, relevant ADR if architectural)
+- [ ] Documentation updated. A change to a decision, a setup step, or the data model includes the matching ADR or guide, and [docs/architecture/README.md](docs/architecture/README.md) is current
 - [ ] No new compiler warnings introduced
 - [ ] Deployed to staging and smoke-tested
 - [ ] PR linked to issue and issue closed

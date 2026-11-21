@@ -28,7 +28,7 @@ Status changes are last-write-wins. Two overlapping updates do not use a row ver
 `ASPNETCORE_ENVIRONMENT=Development` registers `DevelopmentOtpSender`. The API log line is:
 
 ```text
-Development OTP for phone ending 4567 is 123456
+Development OTP for phone ending 5678 is 123456
 ```
 
 The HTTP response never includes the code. Outside Development the sender is `UnconfiguredOtpSender`, which returns 503 `otp.delivery_unavailable` and does not log the code or the phone number. A real SMS provider plugs in through `IOtpSender`. See [ADR 0001](../architecture/adr-0001-otp-delivery.md). Open Question #2 stays open.
@@ -45,11 +45,11 @@ The HTTP response never includes the code. Outside Development the sender is `Un
 ```bash
 curl -s -X POST http://localhost:5048/api/v1/auth/otp/send \
   -H 'Content-Type: application/json' \
-  -d '{"phoneNumber":"+994501234567"}'
+  -d '{"phoneNumber":"+48512345678"}'
 
 curl -s -X POST http://localhost:5048/api/v1/auth/otp/verify \
   -H 'Content-Type: application/json' \
-  -d '{"phoneNumber":"+994501234567","code":"123456"}'
+  -d '{"phoneNumber":"+48512345678","code":"123456"}'
 ```
 
 The verify body is `accessToken`, `refreshToken`, `expiresAt`, `refreshTokenExpiresAt`, `userId`, and `phoneLast4`. For an existing phone, `userId` is that account. The paths stay `/api/v1/auth/otp/send` and `/api/v1/auth/otp/verify`.
@@ -110,7 +110,7 @@ Both match routes use the seven conditions in `AGENTS.md` §4.4 and skip trips w
 `POST /api/v1/contact-events` requires the bearer token of the sender who owns the send request. The body is `{ "tripId", "sendRequestId", "channel" }`. Success is 201:
 
 ```json
-{ "id": "...", "channel": "WhatsApp", "deeplink": "https://wa.me/994501234567" }
+{ "id": "...", "channel": "WhatsApp", "deeplink": "https://wa.me/48512345678" }
 ```
 
 | Channel | Deeplink |
