@@ -396,6 +396,7 @@ docs(arch): add C4 container diagram
 - Request review when a reviewer is available. Review is encouraged.
 - A second human approval is not a hard blocker. The repo owner may merge without a second reviewer when no reviewer is available.
 - Squash merge to keep `main` history clean
+- UI changes include screenshots stored on the orphan branch `pr-screenshots` under `pr-<number>/`, embedded inline as `![description](https://github.com/isaac-world/sendify/blob/<commit>/pr-<number>/<file>.png?raw=true)`. Do not link to an external artifact host. Do not merge or delete `pr-screenshots`.
 
 ---
 
