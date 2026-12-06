@@ -28,6 +28,8 @@ flowchart TD
 - `backend tests`: `dotnet test Sendify.slnx --configuration Release`, which runs the xUnit and Reqnroll suites and the API integration tests against PostgreSQL in Testcontainers (`postgres:16.15-alpine`)
 - `web lint and build`: oxlint, a check that every other locale contains every English translation key, Vitest, and `tsc` plus the Vite build
 
+Both .NET jobs install the SDK with `actions/setup-dotnet@v4` and `global-json-file: global.json`. The workflow does not hard-code a .NET version. `global.json` asks for SDK `10.0.404` and rolls forward to the latest .NET 10 feature band (`rollForward` is `latestFeature`).
+
 Reqnroll runs inside `backend tests` on the pull request. It is not a separate job, and it does not wait for a merge to `main`.
 
 The only workflow file is `.github/workflows/pr.yml`. It does not run on a push to `main`. There is no Playwright project yet. `tests/Sendify.E2E.Tests/README.md` says those tests come in Phase 3.
