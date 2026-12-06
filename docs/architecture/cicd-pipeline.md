@@ -1,6 +1,6 @@
 # CI/CD pipeline
 
-The diagram below is the target pipeline from `AGENTS.md` §9.2. It is not the workflow that runs today. The repository stays on free tiers for CI minutes and for staging and production hosting until usage or a limit requires a paid plan. Staging deploy, production deploy, and a push-to-`main` workflow are not in this repository.
+The diagram below is the target pipeline (§9.2). It is not the workflow that runs today. The repository stays on free tiers for CI minutes and for staging and production hosting until usage or a limit requires a paid plan. Staging deploy, production deploy, and a push-to-`main` workflow are not in this repository. The written target, the environments, secrets, and Docker notes are in [CI/CD strategy](#cicd-strategy) below.
 
 ```mermaid
 flowchart TD
@@ -33,3 +33,51 @@ Reqnroll runs inside `backend tests` on the pull request. It is not a separate j
 The only workflow file is `.github/workflows/pr.yml`. It does not run on a push to `main`. There is no Playwright project yet. `tests/Sendify.E2E.Tests/README.md` says those tests come in Phase 3.
 
 Branch protection on `main` requires the check names `backend build and lint` and `web lint and build`. `backend tests` runs on pull requests to `main` and is not in that required list. The branch protection rule is a GitHub repository setting. It is not changed by the workflow file.
+
+## CI/CD strategy
+
+The sections below are the CI/CD strategy from the project instructions (§9). The job names that run today are in [What runs today](#what-runs-today).
+
+## 9. CI/CD Strategy
+
+### 9.1 Platform
+
+**GitHub Actions** — free for public repos; generous free minutes for private repos.
+
+### 9.2 Pipeline Structure
+
+```
+PR → [lint + build + unit tests + integration tests]
+         ↓ (merge to main)
+     [all above + Reqnroll BDD specs + Playwright web E2E tests]
+         ↓ (tag vX.Y.Z)
+     [build Docker image → push to registry → deploy to staging]
+         ↓ (manual approval)
+     [deploy to production]
+```
+
+That block is the target pipeline. The workflow in the repository today is `.github/workflows/pr.yml`, and it runs only on pull requests to `main`. Reqnroll runs inside the `backend tests` job on that pull request. There is no Playwright job and no deploy job yet. Details are in `docs/architecture/cicd-pipeline.md`.
+
+### 9.3 Environments
+
+|Environment|Hosting|Purpose|
+|---|---|---|
+|`dev`|Docker Compose (local)|Daily development|
+|`staging`|Free tier (Railway, Render, or equivalent)|QA, demo|
+|`production`|Free tier for as long as it is enough; paid hosting only when usage or limits require it|Live users|
+
+Stay on those free tiers, including production, until usage or limits require a paid plan. Railway, Render, and Fly.io are examples of hosts to start on a free tier.
+
+### 9.4 Secrets Management
+
+- GitHub Actions Secrets for CI
+- `.env` files (never committed) for local dev
+- Provide `.env.example` with all required keys (no values)
+
+### 9.5 Docker
+
+- Every service ships as a Docker image
+- `docker-compose.yml` covers: API, Bot, PostgreSQL, (optional) pgAdmin
+- Multi-stage Dockerfiles to keep image sizes small
+
+---

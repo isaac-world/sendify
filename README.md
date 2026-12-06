@@ -220,7 +220,7 @@ Pull requests to `main` run `.github/workflows/pr.yml`. The jobs are `backend bu
 ## Phase 1 behaviour
 
 - Trip status values are `Active`, `Occupied`, and `Cancelled`. Invalid transitions throw `InvalidTripStatusTransitionException`. Use-case handlers translate that into `Result` / `AppResult`.
-- A trip expires 24 hours after the travel date ends in `Asia/Baku` (UTC+4, no daylight saving). The instant is stored on `trips.expires_at` in UTC. Matching uses the seven conditions in `AGENTS.md` §4.4. Match listings and contact both reject a trip past `expires_at`.
+- A trip expires 24 hours after the travel date ends in `Asia/Baku` (UTC+4, no daylight saving). The instant is stored on `trips.expires_at` in UTC. Matching uses the seven conditions in [product rules](docs/guides/product.md) (§4.4). Match listings and contact both reject a trip past `expires_at`.
 - City names are trimmed, collapsed, and title-cased with `az-AZ` on write. Matching resolves both sides through `city_aliases` (Bakı/Baku, Gəncə/Ganja, and the other seeded aliases). Unknown names compare as their normalised text. Search keys are stored for a later fuzzy fallback and are not used as the match key.
 - OTP codes expire after 5 minutes and lock after 3 wrong attempts. A phone can request at most 3 codes per hour.
 - Access tokens last 15 minutes. Refresh tokens last 30 days and are stored as a SHA-256 hash.

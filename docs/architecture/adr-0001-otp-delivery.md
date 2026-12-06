@@ -21,7 +21,7 @@ The exception message is the error code `otp.delivery_unavailable`. The API maps
 
 ## Alternatives considered
 
-- Choosing Twilio, AWS SNS, or Telegram OTP now. Left open. This is Open Question #2 in `AGENTS.md`.
+- Choosing Twilio, AWS SNS, or Telegram OTP now. Left open. This is Open Question #2 in [roadmap](../guides/roadmap.md).
 - Logging the full phone number or the code outside Development. Rejected. Production logs must not contain either value.
 
 ## Consequences
