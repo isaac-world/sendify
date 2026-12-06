@@ -441,7 +441,7 @@ Three jobs start with no `needs` link. They use `ubuntu-latest`.
 | `backend tests` | `dotnet test Sendify.slnx --configuration Release` | No |
 | `web lint and build` | In `src/sendify-web`: `npm ci`, `npm run lint`, `npm test`, `npm run build`. Node.js 22. | Yes |
 
-The required names come from the branch protection summary on `main`. `backend tests` is not in that list. The workflow file does not install Docker and does not start Compose. The API tests start their own container, so that job needs a Docker daemon on the runner. The same job has succeeded on `ubuntu-latest`.
+The required names come from the branch protection summary on `main`. `backend tests` is not in that list. Both .NET jobs install the SDK with `actions/setup-dotnet` and `global-json-file: global.json`. The workflow does not hard-code a .NET version. The workflow file does not install Docker and does not start Compose. The API tests start their own container, so that job needs a Docker daemon on the runner. The same job has succeeded on `ubuntu-latest`.
 
 `npm run lint` is oxlint plus a check that every English key exists in each other locale. `npm test` runs Vitest. `npm run build` is `tsc -b` and the Vite build.
 

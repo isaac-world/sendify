@@ -2,7 +2,7 @@
 
 This page says what is running today and what is still a plan. It does not pick a host. Open Question #1 (Supabase, Railway, or self-hosted PostgreSQL) and the production host are still open.
 
-Sendify is free for people at launch. See [ADR 0008](../architecture/adr-0008-free-at-launch.md). Stay on a free tier, including production, until usage or a limit requires a paid plan. `AGENTS.md` names Railway, Render, and Fly.io as examples of hosts that have a free tier. None of them is selected, and none of them is configured in this repository.
+Sendify is free for people at launch. See [ADR 0008](../architecture/adr-0008-free-at-launch.md). Stay on a free tier, including production, until usage or a limit requires a paid plan. The [CI/CD pipeline](../architecture/cicd-pipeline.md) names Railway, Render, and Fly.io as examples of hosts that have a free tier. None of them is selected, and none of them is configured in this repository.
 
 ## What you can run today
 
