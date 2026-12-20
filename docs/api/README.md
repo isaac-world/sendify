@@ -103,7 +103,7 @@ The status body must be `{ "status": "Closed" }`. Any other value is 422. Closin
 
 ## Matches
 
-Both match routes use the seven conditions in `AGENTS.md` §4.4 and skip trips whose `expires_at` is in the past. Send-request matches are ordered by travel date, then id. Trip matches are ordered by deadline, then id. A route, date, type, or weight mismatch returns an empty array. A missing resource is 404. A caller who does not own the resource is 403.
+Both match routes use the seven conditions in [product rules](../guides/product.md) (§4.4) and skip trips whose `expires_at` is in the past. Send-request matches are ordered by travel date, then id. Trip matches are ordered by deadline, then id. A route, date, type, or weight mismatch returns an empty array. A missing resource is 404. A caller who does not own the resource is 403.
 
 ## Contact
 

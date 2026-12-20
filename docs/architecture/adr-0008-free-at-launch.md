@@ -27,5 +27,5 @@ A later model (ads, a premium feature, a transaction fee, or another option) is 
 ## Consequences
 
 - Price fields on a trip are information for the other person. They are not a charge.
-- Legal terms for what a traveler carries, including Food, are pre-launch work in Phase 6 of `AGENTS.md`. They are not written in this repository.
+- Legal terms for what a traveler carries, including Food, are pre-launch work in Phase 6 of [roadmap](../guides/roadmap.md). They are not written in this repository.
 - Hosting should stay on a free tier until usage or a limit requires a paid plan. Which host is still open. See the [deployment guide](../guides/deployment.md).

@@ -2,14 +2,15 @@
 
 This page lists every Markdown doc in the repository. One line each. Diagrams are Mermaid inside those files.
 
-A pull request that adds, removes, or renames a doc updates this index in the same pull request. A pull request that changes a decision, a setup step, or the data model also updates the matching ADR or guide. The rule is in `AGENTS.md` §8.
+A pull request that adds, removes, or renames a doc updates this index in the same pull request. A pull request that changes a decision, a setup step, or the data model also updates the matching ADR or guide. The rule is in [`AGENTS.md`](../../AGENTS.md) and in [documentation standards](../guides/documentation.md).
 
 ## Project instructions
 
 | Doc | What it covers |
 | --- | --- |
-| [AGENTS.md](../../AGENTS.md) | How to work on Sendify: product, stack, testing, security, locales, and the roadmap |
+| [AGENTS.md](../../AGENTS.md) | Working summary: product, stack, layout, how to build and test, pull requests, and the documentation rule |
 | [README](../../README.md) | What the repository contains, and how to run it on an Ubuntu shell or in the Dev Container |
+| [Pull request template](../../.github/pull_request_template.md) | Summary, then the UI checklist for a web change |
 
 ## Architecture
 
@@ -20,7 +21,7 @@ A pull request that adds, removes, or renames a doc updates this index in the sa
 | [Entity-relationship diagram](erd.md) | User, Trip, SendRequest, ContactEvent, CityAlias, OTP challenge, and refresh token |
 | [Matching flow](matching-flow.md) | The seven conditions that make a match, plus expiry |
 | [Contact journey](user-journey-contact.md) | A sender contacting a traveler through a deeplink |
-| [CI/CD pipeline](cicd-pipeline.md) | The pull-request workflow that runs today, and the later deploy steps that do not |
+| [CI/CD pipeline](cicd-pipeline.md) | The pull-request workflow, the target pipeline, secrets, and Docker images |
 
 ## Decision records
 
@@ -47,6 +48,13 @@ A pull request that adds, removes, or renames a doc updates this index in the sa
 
 | Doc | What it covers |
 | --- | --- |
+| [Product rules](../guides/product.md) | Overview, roles, trip and send-request fields, matching, contact, and trip status |
+| [Stack](../guides/stack.md) | Backend, web, native apps, bot, persistence, cost, and the repository tree |
+| [Conventions](../guides/conventions.md) | Domain language, tests, git, code-generation rules, and the definition of done |
+| [Documentation standards](../guides/documentation.md) | ADR shape, required diagrams, and the rule for updating docs in the same pull request |
+| [Security](../guides/security.md) | OTP, JWT, phone storage, rate limits, HTTPS, validation, and CORS |
+| [Localisation](../guides/localisation.md) | Launch locales, city aliases, phone numbers, dates, and currency |
+| [Roadmap](../guides/roadmap.md) | Phases 0–7 and open questions #1–#10 |
 | [Onboarding](../guides/onboarding.md) | Windows, Ubuntu on WSL, Docker Engine, and the Dev Container, including tests |
 | [Local development](../guides/local-development.md) | PostgreSQL host names, pgAdmin, ports, and the API log line for the OTP |
 | [Deployment](../guides/deployment.md) | What Compose runs today, and the hosting choices that are still open |
@@ -88,4 +96,4 @@ These stay open. Do not close them by writing an ADR that picks an answer.
 | Whether `Asia/Baku` stays the default timezone | Open Question #9 |
 | Whether AZN, USD, EUR, and RUB stay the accepted currencies | Open Question #10 |
 
-The questions themselves are in `AGENTS.md` §15.
+The questions themselves are in [roadmap](../guides/roadmap.md) (§15).
