@@ -6,6 +6,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../stores/authStore.ts'
 import { useUiStore } from '../stores/uiStore.ts'
 import { applyTheme, watchSystemTheme } from '../theme/theme.ts'
+import { BrandMark } from '../ui/BrandMark.tsx'
 import { iconButtonClass, navLinkClass, popupClass } from '../ui/classes.ts'
 import { AuthControls } from './AuthControls.tsx'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
@@ -90,7 +91,7 @@ function Logo() {
 
   return (
     <NavLink to="/" end className={`shrink-0 gap-2 text-body font-semibold ${navLinkClass}`}>
-      <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
+      <BrandMark />
       {t('app.name')}
     </NavLink>
   )

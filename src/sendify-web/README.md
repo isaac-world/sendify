@@ -51,7 +51,9 @@ The same phone and code create an account or sign in an existing account. The se
 | --- | --- |
 | `npm run dev` | Vite on port 5173, with `/api` proxied to port 5048. |
 | `npm test` | Vitest. Component tests cover the auth screens. |
-| `npm run lint` | oxlint, then a check that every English translation key exists in each other locale. |
+| `npm run lint` | oxlint, a check that every English translation key exists in each other locale, then `tokens:check`. |
+| `npm run tokens:generate` | Writes `src/styles/tokens.generated.css` from `design/tokens.json`. |
+| `npm run tokens:check` | Fails when the generated token CSS is missing or stale. |
 | `npm run build` | `tsc -b` and the production bundle. |
 | `npm run preview` | Serves the production bundle on port 4173. Set `VITE_API_BASE_URL` for that server. The dev proxy is not used. |
 
