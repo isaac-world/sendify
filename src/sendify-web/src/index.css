@@ -8,24 +8,64 @@
 @import "@fontsource/inter/cyrillic-ext-600.css";
 @import "@fontsource/noto-sans-georgian/georgian-400.css";
 @import "@fontsource/noto-sans-georgian/georgian-600.css";
+@import "@fontsource/onest/latin-600.css";
+@import "@fontsource/onest/latin-700.css";
+@import "@fontsource/onest/latin-ext-600.css";
+@import "@fontsource/onest/latin-ext-700.css";
+@import "@fontsource/onest/cyrillic-600.css";
+@import "@fontsource/onest/cyrillic-700.css";
+@import "@fontsource/onest/cyrillic-ext-600.css";
+@import "@fontsource/onest/cyrillic-ext-700.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-ext-400.css";
+@import "@fontsource/jetbrains-mono/latin-ext-500.css";
+@import "@fontsource/jetbrains-mono/cyrillic-400.css";
+@import "@fontsource/jetbrains-mono/cyrillic-500.css";
+@import "@fontsource/jetbrains-mono/cyrillic-ext-400.css";
+@import "@fontsource/jetbrains-mono/cyrillic-ext-500.css";
+@import "./styles/tokens.generated.css";
 @import "tailwindcss";
 
-@theme {
-  --font-sans: Inter, "Noto Sans Georgian", ui-sans-serif, system-ui, sans-serif;
-  --color-ink: #1c1917;
-  --color-paper: #f4f1ea;
-  --color-line: #ddd4c7;
-  --color-accent: #0f6b4c;
-  --color-accent-ink: #f7fffb;
-  --color-danger: #9f1239;
-  --color-support: #57534e;
+@theme inline {
+  --font-sans: var(--sf-font-ui);
+  --font-display: var(--sf-font-display);
+  --font-mono: var(--sf-font-mono);
 
-  /* 4px spacing scale. Named steps: 1 = 4px, 2 = 8px, 3 = 12px, 4 = 16px. */
-  --spacing: 4px;
-  --spacing-target: 48px;
+  --color-canvas: var(--sf-color-canvas);
+  --color-canvas-deep: var(--sf-color-canvas-deep);
+  --color-surface-1: var(--sf-color-surface-1);
+  --color-surface-2: var(--sf-color-surface-2);
+  --color-surface-3: var(--sf-color-surface-3);
+  --color-line: var(--sf-color-line);
+  --color-ink: var(--sf-color-ink);
+  --color-muted: var(--sf-color-muted);
+  --color-accent: var(--sf-color-accent);
+  --color-on-accent: var(--sf-color-on-accent);
+  --color-accent-2: var(--sf-color-accent-2);
+  --color-accent-3: var(--sf-color-accent-3);
+  --color-success: var(--sf-color-success);
+  --color-warning: var(--sf-color-warning);
+  --color-danger: var(--sf-color-danger);
+  --color-info: var(--sf-color-info);
 
-  --radius-field: 12px;
-  --radius-button: 20px;
+  /* Existing screens still use these names. */
+  --color-paper: var(--sf-color-canvas);
+  --color-support: var(--sf-color-muted);
+  --color-accent-ink: var(--sf-color-on-accent);
+
+  --spacing: var(--sf-spacing);
+  --spacing-target: var(--sf-size-touch-min);
+  --spacing-icon: var(--sf-size-icon);
+
+  --radius-xs: var(--sf-radius-xs);
+  --radius-sm: var(--sf-radius-sm);
+  --radius-md: var(--sf-radius-md);
+  --radius-lg: var(--sf-radius-lg);
+  --radius-xl: var(--sf-radius-xl);
+  --radius-full: var(--sf-radius-full);
+  --radius-field: var(--sf-radius-md);
+  --radius-button: var(--sf-radius-lg);
 
   --text-title: 28px;
   --text-title--line-height: 1.25;
@@ -35,26 +75,41 @@
   --text-label: 14px;
   --text-label--line-height: 1.25;
   --text-label--font-weight: 600;
+  --text-nav-label: var(--sf-size-nav-label);
+
+  --ease-out: var(--sf-ease-out);
+  --default-transition-duration: var(--sf-motion-fast);
+  --default-transition-timing-function: var(--sf-ease-out);
 }
 
 html {
   color-scheme: light;
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--sf-color-canvas);
+  color: var(--sf-color-ink);
 }
 
-/* Unlayered so these replace the theme-layer tokens on the same element. */
 html.dark {
   color-scheme: dark;
-  --color-ink: #f4f1ea;
-  --color-paper: #1c1917;
-  --color-line: #726b62;
-  --color-accent: #14a064;
-  --color-accent-ink: #1c1917;
-  --color-danger: #fb7185;
-  --color-support: #a8a29e;
 }
 
 body {
   margin: 0;
+  font-family: var(--sf-font-ui);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--sf-font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
