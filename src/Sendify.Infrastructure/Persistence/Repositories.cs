@@ -104,6 +104,18 @@ public sealed class TripRepository : ITripRepository
             .ToListAsync(cancellationToken);
         return trips.Where(trip => trip.Status.IsActive).ToArray();
     }
+
+    public async Task<IReadOnlyList<Trip>> ListByTravelerAsync(Guid travelerId, CancellationToken cancellationToken)
+    {
+        var trips = await _context.Trips
+            .AsNoTracking()
+            .Where(trip => trip.TravelerId == travelerId)
+            .ToListAsync(cancellationToken);
+        return trips
+            .OrderByDescending(trip => trip.TravelDate)
+            .ThenBy(trip => trip.Id)
+            .ToArray();
+    }
 }
 
 public sealed class SendRequestRepository : ISendRequestRepository
@@ -126,6 +138,18 @@ public sealed class SendRequestRepository : ISendRequestRepository
     {
         var requests = await _context.SendRequests.AsNoTracking().ToListAsync(cancellationToken);
         return requests.Where(request => request.Status.IsOpen).ToArray();
+    }
+
+    public async Task<IReadOnlyList<SendRequest>> ListBySenderAsync(Guid senderId, CancellationToken cancellationToken)
+    {
+        var requests = await _context.SendRequests
+            .AsNoTracking()
+            .Where(request => request.SenderId == senderId)
+            .ToListAsync(cancellationToken);
+        return requests
+            .OrderByDescending(request => request.Deadline)
+            .ThenBy(request => request.Id)
+            .ToArray();
     }
 }
 

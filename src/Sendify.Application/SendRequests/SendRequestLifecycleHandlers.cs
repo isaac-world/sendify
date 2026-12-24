@@ -39,6 +39,23 @@ public sealed class GetSendRequestHandler
     }
 }
 
+public sealed class ListMySendRequestsHandler
+{
+    private readonly ISendRequestRepository _sendRequests;
+
+    public ListMySendRequestsHandler(ISendRequestRepository sendRequests) => _sendRequests = sendRequests;
+
+    /// <summary>
+    /// Lists every send request owned by the signed-in sender, including matched and closed requests.
+    /// Results are ordered by deadline descending, then id ascending.
+    /// </summary>
+    /// <param name="senderId">The authenticated sender. Only that sender's requests are returned.</param>
+    /// <param name="cancellationToken">Token that cancels the operation.</param>
+    /// <returns>The sender's requests. An empty list is returned when the sender has posted none.</returns>
+    public Task<IReadOnlyList<SendRequest>> Handle(Guid senderId, CancellationToken cancellationToken) =>
+        _sendRequests.ListBySenderAsync(senderId, cancellationToken);
+}
+
 public sealed class CloseSendRequestHandler
 {
     private readonly ISendRequestRepository _sendRequests;

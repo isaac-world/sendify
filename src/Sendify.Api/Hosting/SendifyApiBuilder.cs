@@ -228,9 +228,11 @@ internal static class SendifyApiBuilder
         services.AddScoped<PostTripHandler>();
         services.AddScoped<ChangeTripStatusHandler>();
         services.AddScoped<GetTripHandler>();
+        services.AddScoped<ListMyTripsHandler>();
         services.AddScoped<PostSendRequestHandler>();
         services.AddScoped<CloseSendRequestHandler>();
         services.AddScoped<GetSendRequestHandler>();
+        services.AddScoped<ListMySendRequestsHandler>();
         services.AddScoped<ListSendRequestMatchesHandler>();
         services.AddScoped<ListTripMatchesHandler>();
         services.AddScoped<InitiateContactHandler>();

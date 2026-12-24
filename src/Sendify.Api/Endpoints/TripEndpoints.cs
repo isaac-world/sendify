@@ -80,6 +80,25 @@ internal static class TripEndpoints
         .AddEndpointFilter<ValidatedBody<ChangeTripStatusRequest>>()
         .WithName("ChangeTripStatus");
 
+        trips.MapGet("/", async (
+            ClaimsPrincipal user,
+            ListMyTripsHandler handler,
+            IErrorText text,
+            CancellationToken cancellationToken) =>
+        {
+            var rejected = Actor.Require(user, text, out var actorId);
+            if (rejected is not null)
+            {
+                return rejected;
+            }
+
+            var tripsOwned = await handler.Handle(actorId, cancellationToken);
+            var last4 = user.FindFirstValue(JwtAccessTokenIssuer.PhoneLast4Claim) ?? string.Empty;
+            return Results.Ok(tripsOwned.Select(trip => ApiMapper.Trip(trip, last4)).ToArray());
+        })
+        .RequireAuthorization()
+        .WithName("ListMyTrips");
+
         trips.MapGet("/{id:guid}", async (
             Guid id,
             GetTripHandler handler,

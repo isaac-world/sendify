@@ -40,3 +40,20 @@ public sealed class GetTripHandler
         return AppResult<TripDetails>.Ok(new TripDetails(trip, traveler?.PhoneLast4 ?? string.Empty));
     }
 }
+
+public sealed class ListMyTripsHandler
+{
+    private readonly ITripRepository _trips;
+
+    public ListMyTripsHandler(ITripRepository trips) => _trips = trips;
+
+    /// <summary>
+    /// Lists every trip owned by the signed-in traveler, including occupied, cancelled, and expired trips.
+    /// Results are ordered by travel date descending, then id ascending.
+    /// </summary>
+    /// <param name="travelerId">The authenticated traveler. Only that traveler's trips are returned.</param>
+    /// <param name="cancellationToken">Token that cancels the operation.</param>
+    /// <returns>The traveler's trips. An empty list is returned when the traveler has posted none.</returns>
+    public Task<IReadOnlyList<Trip>> Handle(Guid travelerId, CancellationToken cancellationToken) =>
+        _trips.ListByTravelerAsync(travelerId, cancellationToken);
+}

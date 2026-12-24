@@ -4,6 +4,7 @@ using System.Text.Json;
 
 using Sendify.Api.Tests.Support;
 using Sendify.Domain.Common;
+using Sendify.Domain.Services;
 using Sendify.Shared;
 
 namespace Sendify.Api.Tests;
@@ -144,6 +145,81 @@ public sealed class TripEndpointTests
     }
 
     [Fact]
+    public async Task List_WhenAnonymous_Returns401()
+    {
+        using var response = await _client.GetAsync("/api/v1/trips");
+        var body = await ApiJson.ReadAsync(response);
+
+        response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+        ApiJson.Code(body).Should().Be(ErrorCodes.AuthRequired);
+    }
+
+    [Fact]
+    public async Task List_WhenCallerHasNone_ReturnsEmptyArray()
+    {
+        var (_, session) = await AuthFlow.RegisterAsync(_client, _factory.Otp);
+
+        using var response = await _client.SendAsync(AuthFlow.Request(
+            HttpMethod.Get,
+            "/api/v1/trips",
+            null,
+            session.AccessToken));
+        var trips = await response.Content.ReadFromJsonAsync<TripResponse[]>();
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        trips.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task List_WhenCallerHasTrips_ReturnsOwnTripsInEveryStatusWithoutLeakingContact()
+    {
+        var (phone, owner) = await AuthFlow.RegisterAsync(_client, _factory.Otp);
+        var (_, other) = await AuthFlow.RegisterAsync(_client, _factory.Otp);
+        var today = BakuTime.Today(_factory.Clock.UtcNow);
+        var laterDate = today.AddDays(8);
+        var soonerDate = today.AddDays(3);
+
+        var later = await PostTripAsync(owner.AccessToken, laterDate);
+        var occupied = await PostTripAsync(owner.AccessToken, soonerDate);
+        var cancelled = await PostTripAsync(owner.AccessToken, soonerDate);
+        var expired = await PostTripWithEmailAsync(owner.AccessToken, soonerDate);
+        await PostTripAsync(other.AccessToken, laterDate);
+
+        using var occupy = await PutStatusAsync(occupied, "Occupied", owner.AccessToken);
+        occupy.StatusCode.Should().Be(HttpStatusCode.OK);
+        using var cancel = await PutStatusAsync(cancelled, "Cancelled", owner.AccessToken);
+        cancel.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        using var postedExpired = await _client.GetAsync($"/api/v1/trips/{expired}");
+        var expiredPosted = await postedExpired.Content.ReadFromJsonAsync<TripResponse>();
+        postedExpired.StatusCode.Should().Be(HttpStatusCode.OK);
+        var expiresAt = expiredPosted!.ExpiresAt;
+
+        _factory.Clock.UtcNow = TripExpiry.Compute(soonerDate);
+
+        using var response = await _client.SendAsync(AuthFlow.Request(
+            HttpMethod.Get,
+            "/api/v1/trips",
+            null,
+            owner.AccessToken));
+        var raw = await response.Content.ReadAsStringAsync();
+        var trips = JsonSerializer.Deserialize<TripResponse[]>(raw, JsonSerializerOptions.Web);
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        trips.Should().NotBeNull();
+        trips!.Select(trip => trip.Id).Should().Equal(
+            new[] { later }.Concat(new[] { occupied, cancelled, expired }.OrderBy(id => id)));
+        trips.Select(trip => trip.Status).Should().Contain(["Active", "Occupied", "Cancelled"]);
+        trips.Should().OnlyContain(trip => trip.TravelerId == owner.UserId);
+        trips.Should().OnlyContain(trip => trip.TravelerPhoneLast4 == owner.PhoneLast4);
+        trips.Single(trip => trip.Id == expired).ExpiresAt.Should().Be(expiresAt);
+        raw.Should().NotContain(phone);
+        raw.Should().NotContain(phone.TrimStart('+'));
+        raw.Should().NotContain("traveler@example.com");
+        raw.Should().NotContain("+994");
+    }
+
+    [Fact]
     public async Task Get_WhenMissing_Returns404()
     {
         using var response = await _client.GetAsync($"/api/v1/trips/{Guid.CreateVersion7()}");
@@ -166,12 +242,27 @@ public sealed class TripEndpointTests
         ApiJson.Code(body).Should().Be(ErrorCodes.TripStatusChangeInvalid);
     }
 
-    private async Task<Guid> PostAsync(string accessToken)
+    private Task<Guid> PostAsync(string accessToken) =>
+        PostTripAsync(accessToken, Sample.Soon(_factory.Clock));
+
+    private async Task<Guid> PostTripAsync(string accessToken, DateOnly travelDate)
     {
         using var response = await _client.SendAsync(AuthFlow.Request(
             HttpMethod.Post,
             "/api/v1/trips",
-            Sample.Trip(Sample.Soon(_factory.Clock)),
+            Sample.Trip(travelDate),
+            accessToken));
+        var body = await response.Content.ReadAsStringAsync();
+        response.StatusCode.Should().Be(HttpStatusCode.Created, body);
+        return JsonSerializer.Deserialize<TripResponse>(body, JsonSerializerOptions.Web)!.Id;
+    }
+
+    private async Task<Guid> PostTripWithEmailAsync(string accessToken, DateOnly travelDate)
+    {
+        using var response = await _client.SendAsync(AuthFlow.Request(
+            HttpMethod.Post,
+            "/api/v1/trips",
+            Sample.Trip(travelDate, channel: "Email", email: "traveler@example.com"),
             accessToken));
         var body = await response.Content.ReadAsStringAsync();
         response.StatusCode.Should().Be(HttpStatusCode.Created, body);
