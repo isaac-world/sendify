@@ -103,7 +103,8 @@
   },
   "traveler": {
     "title": "Syýahatçy",
-    "body": "Bu sahypa wagtlaýyn. Syýahat bildirişi bu wersiýada ýok."
+    "body": "Ugur, senesi we sygym bilen syýahat bildirişi ýerleşdiriň. Syýahatçy paneli bu wersiýada ýok.",
+    "postTripLink": "Syýahat bildirişini ýerleşdir"
   },
   "sender": {
     "title": "Iberiji",
@@ -144,6 +145,32 @@
     },
     "api": {
       "not_configured": "Hyzmat häzir elýeterli däl."
+    },
+    "trip": {
+      "from_city_required": "Ugraýan şäheri giriziň.",
+      "to_city_required": "Barýan şäheri giriziň.",
+      "from_country_required": "Ugraýan ýurdy saýlaň.",
+      "to_country_required": "Barýan ýurdy saýlaň.",
+      "country_invalid": "Dogry ýurt saýlaň.",
+      "travel_date_required": "Syýahat senesini giriziň.",
+      "travel_date_in_past": "Syýahat senesi geçmişde bolup bilmez.",
+      "parcel_types_required": "Iň azyndan bir paket görnüşini saýlaň.",
+      "parcel_type_invalid": "Dogry paket görnüşini saýlaň.",
+      "weight_required": "Iň ýokary agramy kilogramda giriziň.",
+      "weight_invalid": "Iň ýokary agram 0-dan uly bolmaly.",
+      "price_required": "Soralýan bahany giriziň.",
+      "price_invalid": "Soralýan baha 0-dan uly bolmaly.",
+      "currency_unsupported": "AZN, USD, EUR ýa-da RUB saýlaň.",
+      "contact_channels_required": "Iň azyndan bir aragatnaşyk kanalyny saýlaň.",
+      "contact_channel_invalid": "Dogry aragatnaşyk kanalyny saýlaň.",
+      "email_required": "E-poçta salgysyny giriziň.",
+      "notes_too_long": "Bellikler 2000 nyşandan köp bolmaly däl."
+    },
+    "city": {
+      "too_long": "Şäher ady 120 nyşandan köp bolmaly däl."
+    },
+    "email": {
+      "invalid": "Dogry e-poçta salgysyny giriziň."
     }
   },
   "theme": {
@@ -152,5 +179,86 @@
     "system": "Ulgam",
     "light": "Ýagty",
     "dark": "Garaňky"
+  },
+  "tripPost": {
+    "mode": "Syýahatçy",
+    "title": "Syýahat bildirişini ýerleşdir",
+    "body": "Ugry, senäni, sygymy, bahany we iberijileriň size nädip ýetjekdigini giriziň.",
+    "routeLegend": "Ugur",
+    "fromCity": "Ugraýan şäher",
+    "toCity": "Barýan şäher",
+    "fromCountry": "Ugraýan ýurt",
+    "toCountry": "Barýan ýurt",
+    "cityHint": "Şäher adyny ýazyp başlaň. Sanawda ýok şäheri hem girizip bilersiňiz.",
+    "citySuggestions": "Şäher teklipleri",
+    "cityNoSuggestions": "Gabat gelýän şäher ýok. Ýazan adyňyzy goýup bilersiňiz.",
+    "cityAliasOption": "{{city}} ({{alias}})",
+    "travelDate": "Syýahat senesi",
+    "travelDateHint": "Şu güni ýa-da soňraky senäni saýlaň.",
+    "parcelTypes": "Kabul edilýän paket görnüşleri",
+    "parcelTypesHint": "Iň azyndan bir görnüş saýlaň.",
+    "parcel": {
+      "Documents": "Resminamalar",
+      "Electronics": "Elektronika",
+      "Clothing": "Egin-eşik",
+      "Food": "Iýmit",
+      "Fragile": "Döwülýän"
+    },
+    "maxWeight": "Iň ýokary agram",
+    "weightUnit": "kg",
+    "priceLegend": "Soralýan baha",
+    "priceNegotiable": "Baha ylalaşykly",
+    "priceAmount": "Mukdar",
+    "priceCurrency": "Walýuta",
+    "currencies": {
+      "AZN": "AZN",
+      "USD": "USD",
+      "EUR": "EUR",
+      "RUB": "RUB"
+    },
+    "contactChannels": "Aragatnaşyk kanallary",
+    "contactChannelsHint": "Iň azyndan bir kanal saýlaň.",
+    "channel": {
+      "Sms": "SMS",
+      "Call": "Jaň",
+      "WhatsApp": "WhatsApp",
+      "Telegram": "Telegram",
+      "Email": "E-poçta"
+    },
+    "email": "E-poçta",
+    "emailHint": "Iberijiler E-poçta saýlasa, şu salgyny ulanar.",
+    "notes": "Bellikler",
+    "notesHint": "Çäklendirmeleri ýa-da beýleki maglumatlary goşuň. Hökman däl.",
+    "submit": "Syýahaty ýerleşdir",
+    "submitting": "Syýahat ýerleşdirilýär",
+    "loading": "Syýahatyňyz ýerleşdirilýär.",
+    "slow": "Bu adatdakydan has uzak dowam edýär. Bu sahypany açyk saklaň.",
+    "offline": "Siz oflaýn ýaly görünýärsiňiz. Täzeden birigiň we synanyşyň.",
+    "network": "Syýahat ýerleşdirilmedi. Birikmäni barlaň we täzeden synanyşyň.",
+    "formError": "Bellenen meýdançalary barlaň we täzeden synanyşyň.",
+    "successTitle": "Syýahat ýerleşdirildi",
+    "successBody": "Iberijiler indi bu syýahaty gabat getirip biler.",
+    "summaryRoute": "Ugur",
+    "summaryDate": "Syýahat senesi",
+    "summaryCapacity": "Sygym",
+    "summaryPrice": "Baha",
+    "summaryChannels": "Aragatnaşyk kanallary",
+    "summaryNotes": "Bellikler",
+    "routeValue": "{{fromCity}}, {{fromCountry}} — {{toCity}}, {{toCountry}}",
+    "capacityValue": "{{types}}, iň köp {{weight}} kg",
+    "negotiable": "Ylalaşykly",
+    "postAnother": "Başga syýahat ýerleşdir",
+    "backToTraveler": "Syýahatça dolan",
+    "countries": {
+      "AZ": "Azerbaýjan",
+      "GE": "Gruziýa",
+      "KZ": "Gazagystan",
+      "PL": "Polşa",
+      "RU": "Russiýa",
+      "TR": "Türkiýe",
+      "TM": "Türkmenistan",
+      "UA": "Ukraina",
+      "UZ": "Özbegistan"
+    }
   }
 }

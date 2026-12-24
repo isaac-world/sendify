@@ -103,7 +103,8 @@
   },
   "traveler": {
     "title": "Sayohatchi",
-    "body": "Bu sahifa vaqtincha. Sayohat eʼloni bu versiyada yoʻq."
+    "body": "Marshrut, sana va sig‘im bilan sayohat eʼlon qiling. Sayohatchi paneli bu versiyada yoʻq.",
+    "postTripLink": "Sayohat eʼlon qilish"
   },
   "sender": {
     "title": "Yuboruvchi",
@@ -144,6 +145,32 @@
     },
     "api": {
       "not_configured": "Xizmat hozir mavjud emas."
+    },
+    "trip": {
+      "from_city_required": "Jo‘nash shahrini kiriting.",
+      "to_city_required": "Manzil shahrini kiriting.",
+      "from_country_required": "Jo‘nash mamlakatini tanlang.",
+      "to_country_required": "Manzil mamlakatini tanlang.",
+      "country_invalid": "To‘g‘ri mamlakatni tanlang.",
+      "travel_date_required": "Sayohat sanasini kiriting.",
+      "travel_date_in_past": "Sayohat sanasi o‘tmishda bo‘lishi mumkin emas.",
+      "parcel_types_required": "Kamida bitta posilka turini tanlang.",
+      "parcel_type_invalid": "To‘g‘ri posilka turini tanlang.",
+      "weight_required": "Maksimal vaznni kilogrammda kiriting.",
+      "weight_invalid": "Maksimal vazn 0 dan katta bo‘lishi kerak.",
+      "price_required": "So‘ralgan narxni kiriting.",
+      "price_invalid": "So‘ralgan narx 0 dan katta bo‘lishi kerak.",
+      "currency_unsupported": "AZN, USD, EUR yoki RUB ni tanlang.",
+      "contact_channels_required": "Kamida bitta aloqa kanalini tanlang.",
+      "contact_channel_invalid": "To‘g‘ri aloqa kanalini tanlang.",
+      "email_required": "Email manzilini kiriting.",
+      "notes_too_long": "Izohlar 2000 belgidan oshmasligi kerak."
+    },
+    "city": {
+      "too_long": "Shahar nomi 120 belgidan oshmasligi kerak."
+    },
+    "email": {
+      "invalid": "To‘g‘ri email manzilini kiriting."
     }
   },
   "theme": {
@@ -152,5 +179,86 @@
     "system": "Tizim",
     "light": "Yorugʻ",
     "dark": "Qorongʻi"
+  },
+  "tripPost": {
+    "mode": "Sayohatchi",
+    "title": "Sayohat eʼlon qilish",
+    "body": "Marshrut, sana, sig‘im, narx va yuboruvchilar siz bilan qanday bog‘lanishini kiriting.",
+    "routeLegend": "Marshrut",
+    "fromCity": "Jo‘nash shahri",
+    "toCity": "Manzil shahri",
+    "fromCountry": "Jo‘nash mamlakati",
+    "toCountry": "Manzil mamlakati",
+    "cityHint": "Shahar nomini yozishni boshlang. Ro‘yxatda yo‘q shaharni ham kiritishingiz mumkin.",
+    "citySuggestions": "Shahar takliflari",
+    "cityNoSuggestions": "Mos shahar yo‘q. Yozgan nomingizni qoldirishingiz mumkin.",
+    "cityAliasOption": "{{city}} ({{alias}})",
+    "travelDate": "Sayohat sanasi",
+    "travelDateHint": "Bugungi yoki keyinroq sanani tanlang.",
+    "parcelTypes": "Qabul qilinadigan posilka turlari",
+    "parcelTypesHint": "Kamida bitta turni tanlang.",
+    "parcel": {
+      "Documents": "Hujjatlar",
+      "Electronics": "Elektronika",
+      "Clothing": "Kiyim",
+      "Food": "Oziq-ovqat",
+      "Fragile": "Mo‘rt"
+    },
+    "maxWeight": "Maksimal vazn",
+    "weightUnit": "kg",
+    "priceLegend": "So‘ralgan narx",
+    "priceNegotiable": "Narx kelishiladi",
+    "priceAmount": "Summa",
+    "priceCurrency": "Valyuta",
+    "currencies": {
+      "AZN": "AZN",
+      "USD": "USD",
+      "EUR": "EUR",
+      "RUB": "RUB"
+    },
+    "contactChannels": "Aloqa kanallari",
+    "contactChannelsHint": "Kamida bitta kanalni tanlang.",
+    "channel": {
+      "Sms": "SMS",
+      "Call": "Qo‘ng‘iroq",
+      "WhatsApp": "WhatsApp",
+      "Telegram": "Telegram",
+      "Email": "Email"
+    },
+    "email": "Email",
+    "emailHint": "Yuboruvchilar Email tanlasa, shu manzildan foydalanadi.",
+    "notes": "Izohlar",
+    "notesHint": "Cheklovlar yoki boshqa tafsilotlarni qo‘shing. Ixtiyoriy.",
+    "submit": "Sayohatni eʼlon qilish",
+    "submitting": "Sayohat eʼlon qilinmoqda",
+    "loading": "Sayohatingiz eʼlon qilinmoqda.",
+    "slow": "Bu odatdagidan uzoqroq davom etmoqda. Sahifani ochiq qoldiring.",
+    "offline": "Siz oflayn ko‘rinasiz. Qayta ulaning va urinib ko‘ring.",
+    "network": "Sayohat eʼlon qilinmadi. Ulanishni tekshiring va qayta urinib ko‘ring.",
+    "formError": "Belgilangan maydonlarni tekshiring va qayta urinib ko‘ring.",
+    "successTitle": "Sayohat eʼlon qilindi",
+    "successBody": "Yuboruvchilar endi bu sayohatni moslashtira oladi.",
+    "summaryRoute": "Marshrut",
+    "summaryDate": "Sayohat sanasi",
+    "summaryCapacity": "Sig‘im",
+    "summaryPrice": "Narx",
+    "summaryChannels": "Aloqa kanallari",
+    "summaryNotes": "Izohlar",
+    "routeValue": "{{fromCity}}, {{fromCountry}} — {{toCity}}, {{toCountry}}",
+    "capacityValue": "{{types}}, {{weight}} kg gacha",
+    "negotiable": "Kelishiladi",
+    "postAnother": "Yana bir sayohat eʼlon qilish",
+    "backToTraveler": "Sayohatchiga qaytish",
+    "countries": {
+      "AZ": "Ozarbayjon",
+      "GE": "Gruziya",
+      "KZ": "Qozog‘iston",
+      "PL": "Polsha",
+      "RU": "Rossiya",
+      "TR": "Turkiya",
+      "TM": "Turkmaniston",
+      "UA": "Ukraina",
+      "UZ": "O‘zbekiston"
+    }
   }
 }
