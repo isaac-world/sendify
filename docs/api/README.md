@@ -61,9 +61,12 @@ Wrong, expired, reused, or unknown codes and refresh tokens are 401. A verify ca
 | Method | Path | Auth | Success |
 | --- | --- | --- | --- |
 | POST | `/api/v1/trips` | bearer | 201 and `Location` |
+| GET | `/api/v1/trips` | bearer | 200 array |
 | GET | `/api/v1/trips/{id}` | anonymous | 200 |
 | PUT | `/api/v1/trips/{id}/status` | bearer, owner | 200 |
 | GET | `/api/v1/trips/{id}/matches` | bearer, owner | 200 array |
+
+`GET /api/v1/trips` returns the signed-in traveler's own trips in every status (`Active`, `Occupied`, and `Cancelled`), including trips past `expires_at`. `expiresAt` is unchanged so the dashboard can label an expired trip. Results are ordered by `travelDate` descending, then `id` ascending. The list is empty when the traveler has posted none.
 
 ```bash
 curl -s -X POST http://localhost:5048/api/v1/trips \
@@ -95,9 +98,12 @@ City names are stored trimmed, collapsed, and title-cased with `az-AZ`. Aliases 
 | Method | Path | Auth | Success |
 | --- | --- | --- | --- |
 | POST | `/api/v1/send-requests` | bearer | 201 and `Location` |
+| GET | `/api/v1/send-requests` | bearer | 200 array |
 | GET | `/api/v1/send-requests/{id}` | anonymous | 200 |
 | PUT | `/api/v1/send-requests/{id}/status` | bearer, owner | 200 |
 | GET | `/api/v1/send-requests/{id}/matches` | bearer, owner | 200 array |
+
+`GET /api/v1/send-requests` returns the signed-in sender's own requests in every status (`Open`, `Matched`, and `Closed`). Results are ordered by `deadline` descending, then `id` ascending. The list is empty when the sender has posted none.
 
 The status body must be `{ "status": "Closed" }`. Any other value is 422. Closing twice is 422. Another user's request is 403. A closed request is 404 on GET. A matched request stays readable.
 

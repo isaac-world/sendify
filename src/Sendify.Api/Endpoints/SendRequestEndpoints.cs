@@ -64,6 +64,24 @@ internal static class SendRequestEndpoints
         .AddEndpointFilter<ValidatedBody<ChangeSendRequestStatusRequest>>()
         .WithName("ChangeSendRequestStatus");
 
+        requests.MapGet("/", async (
+            ClaimsPrincipal user,
+            ListMySendRequestsHandler handler,
+            IErrorText text,
+            CancellationToken cancellationToken) =>
+        {
+            var rejected = Actor.Require(user, text, out var actorId);
+            if (rejected is not null)
+            {
+                return rejected;
+            }
+
+            var owned = await handler.Handle(actorId, cancellationToken);
+            return Results.Ok(owned.Select(ApiMapper.SendRequest).ToArray());
+        })
+        .RequireAuthorization()
+        .WithName("ListMySendRequests");
+
         requests.MapGet("/{id:guid}", async (
             Guid id,
             GetSendRequestHandler handler,

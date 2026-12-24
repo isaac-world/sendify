@@ -151,6 +151,17 @@ public sealed class InMemoryTripRepository(InMemoryDatabase database) : ITripRep
             .ToArray();
         return Task.FromResult(trips);
     }
+
+    public Task<IReadOnlyList<Trip>> ListByTravelerAsync(Guid travelerId, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        IReadOnlyList<Trip> trips = database.Trips
+            .Where(trip => trip.TravelerId == travelerId)
+            .OrderByDescending(trip => trip.TravelDate)
+            .ThenBy(trip => trip.Id)
+            .ToArray();
+        return Task.FromResult(trips);
+    }
 }
 
 public sealed class InMemorySendRequestRepository(InMemoryDatabase database) : ISendRequestRepository
@@ -172,6 +183,17 @@ public sealed class InMemorySendRequestRepository(InMemoryDatabase database) : I
     {
         cancellationToken.ThrowIfCancellationRequested();
         IReadOnlyList<SendRequest> requests = database.SendRequests.Where(request => request.Status.IsOpen).ToArray();
+        return Task.FromResult(requests);
+    }
+
+    public Task<IReadOnlyList<SendRequest>> ListBySenderAsync(Guid senderId, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        IReadOnlyList<SendRequest> requests = database.SendRequests
+            .Where(request => request.SenderId == senderId)
+            .OrderByDescending(request => request.Deadline)
+            .ThenBy(request => request.Id)
+            .ToArray();
         return Task.FromResult(requests);
     }
 }
