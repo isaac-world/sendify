@@ -8,6 +8,7 @@ import { AboutPage } from './pages/AboutPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { DashboardPlaceholder, SenderPlaceholder, TravelerPlaceholder } from './pages/placeholders.tsx'
+import { TripPostingPage } from './pages/trips/TripPostingPage.tsx'
 
 export function AppRoutes() {
   return (
@@ -22,6 +23,7 @@ export function AppRoutes() {
         <Route element={<ProtectedRoute />}>
           <Route path="dashboard" element={<DashboardPlaceholder />} />
           <Route path="traveler" element={<TravelerPlaceholder />} />
+          <Route path="traveler/trips/new" element={<TripPostingPage />} />
           <Route path="sender" element={<SenderPlaceholder />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />

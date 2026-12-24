@@ -103,7 +103,8 @@
   },
   "traveler": {
     "title": "Gezgin",
-    "body": "Bu sayfa bir yer tutucudur. Yolculuk ilanı bu sürümde yoktur."
+    "body": "Rota, tarih ve kapasite ile bir yolculuk yayınlayın. Gezgin panosu bu sürümde yoktur.",
+    "postTripLink": "Yolculuk yayınla"
   },
   "sender": {
     "title": "Gönderen",
@@ -144,6 +145,32 @@
     },
     "api": {
       "not_configured": "Hizmet şu anda kullanılamıyor."
+    },
+    "trip": {
+      "from_city_required": "Kalkış şehrini girin.",
+      "to_city_required": "Varış şehrini girin.",
+      "from_country_required": "Kalkış ülkesini seçin.",
+      "to_country_required": "Varış ülkesini seçin.",
+      "country_invalid": "Geçerli bir ülke seçin.",
+      "travel_date_required": "Yolculuk tarihini girin.",
+      "travel_date_in_past": "Yolculuk tarihi geçmişte olamaz.",
+      "parcel_types_required": "En az bir paket türü seçin.",
+      "parcel_type_invalid": "Geçerli bir paket türü seçin.",
+      "weight_required": "Azami ağırlığı kilogram olarak girin.",
+      "weight_invalid": "Azami ağırlık 0’dan büyük olmalıdır.",
+      "price_required": "İstenen fiyatı girin.",
+      "price_invalid": "İstenen fiyat 0’dan büyük olmalıdır.",
+      "currency_unsupported": "AZN, USD, EUR veya RUB seçin.",
+      "contact_channels_required": "En az bir iletişim kanalı seçin.",
+      "contact_channel_invalid": "Geçerli bir iletişim kanalı seçin.",
+      "email_required": "Bir e-posta adresi girin.",
+      "notes_too_long": "Notlar en fazla 2000 karakter olabilir."
+    },
+    "city": {
+      "too_long": "Şehir adları en fazla 120 karakter olabilir."
+    },
+    "email": {
+      "invalid": "Geçerli bir e-posta adresi girin."
     }
   },
   "theme": {
@@ -152,5 +179,86 @@
     "system": "Sistem",
     "light": "Açık",
     "dark": "Koyu"
+  },
+  "tripPost": {
+    "mode": "Gezgin",
+    "title": "Yolculuk yayınla",
+    "body": "Rotayı, tarihi, kapasiteyi, fiyatı ve gönderenlerin size nasıl ulaşacağını girin.",
+    "routeLegend": "Rota",
+    "fromCity": "Kalkış şehri",
+    "toCity": "Varış şehri",
+    "fromCountry": "Kalkış ülkesi",
+    "toCountry": "Varış ülkesi",
+    "cityHint": "Bir şehir adı yazmaya başlayın. Listede olmayan bir şehri de girebilirsiniz.",
+    "citySuggestions": "Şehir önerileri",
+    "cityNoSuggestions": "Eşleşen şehir yok. Yazdığınız adı bırakabilirsiniz.",
+    "cityAliasOption": "{{city}} ({{alias}})",
+    "travelDate": "Yolculuk tarihi",
+    "travelDateHint": "Bugünü veya daha sonraki bir tarihi seçin.",
+    "parcelTypes": "Kabul edilen paket türleri",
+    "parcelTypesHint": "En az bir tür seçin.",
+    "parcel": {
+      "Documents": "Belgeler",
+      "Electronics": "Elektronik",
+      "Clothing": "Giysi",
+      "Food": "Yiyecek",
+      "Fragile": "Kırılgan"
+    },
+    "maxWeight": "Azami ağırlık",
+    "weightUnit": "kg",
+    "priceLegend": "İstenen fiyat",
+    "priceNegotiable": "Fiyat pazarlığa açık",
+    "priceAmount": "Tutar",
+    "priceCurrency": "Para birimi",
+    "currencies": {
+      "AZN": "AZN",
+      "USD": "USD",
+      "EUR": "EUR",
+      "RUB": "RUB"
+    },
+    "contactChannels": "İletişim kanalları",
+    "contactChannelsHint": "En az bir kanal seçin.",
+    "channel": {
+      "Sms": "SMS",
+      "Call": "Arama",
+      "WhatsApp": "WhatsApp",
+      "Telegram": "Telegram",
+      "Email": "E-posta"
+    },
+    "email": "E-posta",
+    "emailHint": "Gönderenler E-posta seçerse bu adresi kullanır.",
+    "notes": "Notlar",
+    "notesHint": "Kısıtlamalar veya diğer ayrıntıları ekleyin. İsteğe bağlıdır.",
+    "submit": "Yolculuğu yayınla",
+    "submitting": "Yolculuk yayınlanıyor",
+    "loading": "Yolculuğunuz yayınlanıyor.",
+    "slow": "Bu işlem her zamankinden uzun sürüyor. Bu sayfayı açık tutun.",
+    "offline": "Çevrimdışı görünüyorsunuz. Yeniden bağlanın ve tekrar deneyin.",
+    "network": "Yolculuk yayınlanamadı. Bağlantınızı kontrol edin ve tekrar deneyin.",
+    "formError": "İşaretlenen alanları kontrol edin ve tekrar deneyin.",
+    "successTitle": "Yolculuk yayınlandı",
+    "successBody": "Gönderenler artık bu yolculuğu eşleştirebilir.",
+    "summaryRoute": "Rota",
+    "summaryDate": "Yolculuk tarihi",
+    "summaryCapacity": "Kapasite",
+    "summaryPrice": "Fiyat",
+    "summaryChannels": "İletişim kanalları",
+    "summaryNotes": "Notlar",
+    "routeValue": "{{fromCity}}, {{fromCountry}} - {{toCity}}, {{toCountry}}",
+    "capacityValue": "{{types}}, en fazla {{weight}} kg",
+    "negotiable": "Pazarlığa açık",
+    "postAnother": "Başka bir yolculuk yayınla",
+    "backToTraveler": "Gezgine dön",
+    "countries": {
+      "AZ": "Azerbaycan",
+      "GE": "Gürcistan",
+      "KZ": "Kazakistan",
+      "PL": "Polonya",
+      "RU": "Rusya",
+      "TR": "Türkiye",
+      "TM": "Türkmenistan",
+      "UA": "Ukrayna",
+      "UZ": "Özbekistan"
+    }
   }
 }

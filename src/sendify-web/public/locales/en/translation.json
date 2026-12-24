@@ -103,7 +103,8 @@
   },
   "traveler": {
     "title": "Traveler",
-    "body": "This page is a placeholder. Posting a trip is not in this version."
+    "body": "Post a trip with your route, date, and capacity. The traveler dashboard is not in this version.",
+    "postTripLink": "Post a trip"
   },
   "sender": {
     "title": "Sender",
@@ -144,6 +145,32 @@
     },
     "api": {
       "not_configured": "The service is not available right now."
+    },
+    "trip": {
+      "from_city_required": "Enter a departure city.",
+      "to_city_required": "Enter a destination city.",
+      "from_country_required": "Choose a departure country.",
+      "to_country_required": "Choose a destination country.",
+      "country_invalid": "Choose a valid country.",
+      "travel_date_required": "Enter a travel date.",
+      "travel_date_in_past": "The travel date cannot be in the past.",
+      "parcel_types_required": "Choose at least one parcel type.",
+      "parcel_type_invalid": "Choose a valid parcel type.",
+      "weight_required": "Enter the maximum weight in kilograms.",
+      "weight_invalid": "The maximum weight must be greater than 0.",
+      "price_required": "Enter an asking price.",
+      "price_invalid": "The asking price must be greater than 0.",
+      "currency_unsupported": "Choose AZN, USD, EUR, or RUB.",
+      "contact_channels_required": "Choose at least one contact channel.",
+      "contact_channel_invalid": "Choose a valid contact channel.",
+      "email_required": "Enter an email address.",
+      "notes_too_long": "Notes must be 2000 characters or fewer."
+    },
+    "city": {
+      "too_long": "City names must be 120 characters or fewer."
+    },
+    "email": {
+      "invalid": "Enter a valid email address."
     }
   },
   "theme": {
@@ -152,5 +179,86 @@
     "system": "System",
     "light": "Light",
     "dark": "Dark"
+  },
+  "tripPost": {
+    "mode": "Traveler",
+    "title": "Post a trip",
+    "body": "Enter the route, date, capacity, price, and how senders can reach you.",
+    "routeLegend": "Route",
+    "fromCity": "Departure city",
+    "toCity": "Destination city",
+    "fromCountry": "Departure country",
+    "toCountry": "Destination country",
+    "cityHint": "Start typing a city name. You can also enter a city that is not in the list.",
+    "citySuggestions": "City suggestions",
+    "cityNoSuggestions": "No matching city. You can keep the name you typed.",
+    "cityAliasOption": "{{city}} ({{alias}})",
+    "travelDate": "Travel date",
+    "travelDateHint": "Choose today or a later date.",
+    "parcelTypes": "Accepted parcel types",
+    "parcelTypesHint": "Choose at least one type.",
+    "parcel": {
+      "Documents": "Documents",
+      "Electronics": "Electronics",
+      "Clothing": "Clothing",
+      "Food": "Food",
+      "Fragile": "Fragile"
+    },
+    "maxWeight": "Maximum weight",
+    "weightUnit": "kg",
+    "priceLegend": "Asking price",
+    "priceNegotiable": "Price is negotiable",
+    "priceAmount": "Amount",
+    "priceCurrency": "Currency",
+    "currencies": {
+      "AZN": "AZN",
+      "USD": "USD",
+      "EUR": "EUR",
+      "RUB": "RUB"
+    },
+    "contactChannels": "Contact channels",
+    "contactChannelsHint": "Choose at least one channel.",
+    "channel": {
+      "Sms": "SMS",
+      "Call": "Call",
+      "WhatsApp": "WhatsApp",
+      "Telegram": "Telegram",
+      "Email": "Email"
+    },
+    "email": "Email",
+    "emailHint": "Senders will use this address if they choose Email.",
+    "notes": "Notes",
+    "notesHint": "Add restrictions or other details. Optional.",
+    "submit": "Post trip",
+    "submitting": "Posting trip",
+    "loading": "Posting your trip.",
+    "slow": "This is taking longer than usual. Keep this page open.",
+    "offline": "You appear to be offline. Reconnect and try again.",
+    "network": "The trip could not be posted. Check your connection and try again.",
+    "formError": "Check the highlighted fields and try again.",
+    "successTitle": "Trip posted",
+    "successBody": "Senders can now match this trip.",
+    "summaryRoute": "Route",
+    "summaryDate": "Travel date",
+    "summaryCapacity": "Capacity",
+    "summaryPrice": "Price",
+    "summaryChannels": "Contact channels",
+    "summaryNotes": "Notes",
+    "routeValue": "{{fromCity}}, {{fromCountry}} to {{toCity}}, {{toCountry}}",
+    "capacityValue": "{{types}}, up to {{weight}} kg",
+    "negotiable": "Negotiable",
+    "postAnother": "Post another trip",
+    "backToTraveler": "Back to traveler",
+    "countries": {
+      "AZ": "Azerbaijan",
+      "GE": "Georgia",
+      "KZ": "Kazakhstan",
+      "PL": "Poland",
+      "RU": "Russia",
+      "TR": "Turkey",
+      "TM": "Turkmenistan",
+      "UA": "Ukraine",
+      "UZ": "Uzbekistan"
+    }
   }
 }

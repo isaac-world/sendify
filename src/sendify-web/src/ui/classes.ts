@@ -21,3 +21,11 @@ export const popupClass =
   'absolute z-30 mt-1 min-w-56 rounded-field border border-line bg-paper p-1 shadow-sm'
 
 export const quietTextClass = 'text-[14px] font-normal leading-snug text-support'
+
+export const cardClass = 'rounded-xl border border-line bg-surface-1 p-4 min-[600px]:p-6'
+
+export const textareaClass = `box-border min-h-32 w-full rounded-field border border-line bg-paper px-3 py-3 text-body text-ink focus-visible:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`
+
+export const choiceRowClass = `flex min-h-target items-center gap-3 rounded-field px-1 text-body text-ink`
+
+export const skeletonBarClass = 'h-4 rounded-sm bg-surface-2'

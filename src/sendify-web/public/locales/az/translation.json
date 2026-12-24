@@ -103,7 +103,8 @@
   },
   "traveler": {
     "title": "Səyahətçi",
-    "body": "Bu səhifə müvəqqətidir. Səfər elanı bu versiyada yoxdur."
+    "body": "Marşrut, tarix və tutum ilə səfər elan edin. Səyahətçi paneli bu versiyada yoxdur.",
+    "postTripLink": "Səfər elan et"
   },
   "sender": {
     "title": "Göndərən",
@@ -144,6 +145,32 @@
     },
     "api": {
       "not_configured": "Xidmət hazırda əlçatan deyil."
+    },
+    "trip": {
+      "from_city_required": "Çıxış şəhərini daxil edin.",
+      "to_city_required": "Təyinat şəhərini daxil edin.",
+      "from_country_required": "Çıxış ölkəsini seçin.",
+      "to_country_required": "Təyinat ölkəsini seçin.",
+      "country_invalid": "Düzgün ölkə seçin.",
+      "travel_date_required": "Səfər tarixini daxil edin.",
+      "travel_date_in_past": "Səfər tarixi keçmişdə ola bilməz.",
+      "parcel_types_required": "Ən azı bir bağlama növü seçin.",
+      "parcel_type_invalid": "Düzgün bağlama növü seçin.",
+      "weight_required": "Maksimum çəkini kiloqramla daxil edin.",
+      "weight_invalid": "Maksimum çəki 0-dan böyük olmalıdır.",
+      "price_required": "Təklif olunan qiyməti daxil edin.",
+      "price_invalid": "Təklif olunan qiymət 0-dan böyük olmalıdır.",
+      "currency_unsupported": "AZN, USD, EUR və ya RUB seçin.",
+      "contact_channels_required": "Ən azı bir əlaqə kanalı seçin.",
+      "contact_channel_invalid": "Düzgün əlaqə kanalı seçin.",
+      "email_required": "E-poçt ünvanını daxil edin.",
+      "notes_too_long": "Qeydlər 2000 simvoldan çox olmamalıdır."
+    },
+    "city": {
+      "too_long": "Şəhər adı 120 simvoldan çox olmamalıdır."
+    },
+    "email": {
+      "invalid": "Düzgün e-poçt ünvanı daxil edin."
     }
   },
   "theme": {
@@ -152,5 +179,86 @@
     "system": "Sistem",
     "light": "İşıqlı",
     "dark": "Qaranlıq"
+  },
+  "tripPost": {
+    "mode": "Səyahətçi",
+    "title": "Səfər elan et",
+    "body": "Marşrutu, tarixi, tutumu, qiyməti və göndərənlərin sizinlə necə əlaqə saxlayacağını daxil edin.",
+    "routeLegend": "Marşrut",
+    "fromCity": "Çıxış şəhəri",
+    "toCity": "Təyinat şəhəri",
+    "fromCountry": "Çıxış ölkəsi",
+    "toCountry": "Təyinat ölkəsi",
+    "cityHint": "Şəhər adını yazmağa başlayın. Siyahıda olmayan şəhəri də daxil edə bilərsiniz.",
+    "citySuggestions": "Şəhər təklifləri",
+    "cityNoSuggestions": "Uyğun şəhər yoxdur. Yazdığınız adı saxlaya bilərsiniz.",
+    "cityAliasOption": "{{city}} ({{alias}})",
+    "travelDate": "Səfər tarixi",
+    "travelDateHint": "Bu günü və ya daha sonrakı tarixi seçin.",
+    "parcelTypes": "Qəbul edilən bağlama növləri",
+    "parcelTypesHint": "Ən azı bir növ seçin.",
+    "parcel": {
+      "Documents": "Sənədlər",
+      "Electronics": "Elektronika",
+      "Clothing": "Geyim",
+      "Food": "Qida",
+      "Fragile": "Kövrək"
+    },
+    "maxWeight": "Maksimum çəki",
+    "weightUnit": "kq",
+    "priceLegend": "Təklif olunan qiymət",
+    "priceNegotiable": "Qiymət razılaşma ilə",
+    "priceAmount": "Məbləğ",
+    "priceCurrency": "Valyuta",
+    "currencies": {
+      "AZN": "AZN",
+      "USD": "USD",
+      "EUR": "EUR",
+      "RUB": "RUB"
+    },
+    "contactChannels": "Əlaqə kanalları",
+    "contactChannelsHint": "Ən azı bir kanal seçin.",
+    "channel": {
+      "Sms": "SMS",
+      "Call": "Zəng",
+      "WhatsApp": "WhatsApp",
+      "Telegram": "Telegram",
+      "Email": "E-poçt"
+    },
+    "email": "E-poçt",
+    "emailHint": "Göndərənlər E-poçt seçərsə bu ünvandan istifadə edəcəklər.",
+    "notes": "Qeydlər",
+    "notesHint": "Məhdudiyyətlər və ya digər məlumat əlavə edin. İstəyə bağlıdır.",
+    "submit": "Səfəri elan et",
+    "submitting": "Səfər elan olunur",
+    "loading": "Səfəriniz elan olunur.",
+    "slow": "Bu, adətən olduğundan daha uzun çəkir. Bu səhifəni açıq saxlayın.",
+    "offline": "İnternet bağlantınız yoxdur. Yenidən qoşulun və cəhd edin.",
+    "network": "Səfər elan olunmadı. Bağlantını yoxlayın və yenidən cəhd edin.",
+    "formError": "İşarələnmiş sahələri yoxlayın və yenidən cəhd edin.",
+    "successTitle": "Səfər elan olundu",
+    "successBody": "Göndərənlər artıq bu səfəri uyğunlaşdıra bilər.",
+    "summaryRoute": "Marşrut",
+    "summaryDate": "Səfər tarixi",
+    "summaryCapacity": "Tutum",
+    "summaryPrice": "Qiymət",
+    "summaryChannels": "Əlaqə kanalları",
+    "summaryNotes": "Qeydlər",
+    "routeValue": "{{fromCity}}, {{fromCountry}} → {{toCity}}, {{toCountry}}",
+    "capacityValue": "{{types}}, ən çox {{weight}} kq",
+    "negotiable": "Razılaşma ilə",
+    "postAnother": "Başqa səfər elan et",
+    "backToTraveler": "Səyahətçiyə qayıt",
+    "countries": {
+      "AZ": "Azərbaycan",
+      "GE": "Gürcüstan",
+      "KZ": "Qazaxıstan",
+      "PL": "Polşa",
+      "RU": "Rusiya",
+      "TR": "Türkiyə",
+      "TM": "Türkmənistan",
+      "UA": "Ukrayna",
+      "UZ": "Özbəkistan"
+    }
   }
 }
