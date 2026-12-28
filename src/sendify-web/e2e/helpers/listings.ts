@@ -4,6 +4,14 @@ import { expect, type Page } from '@playwright/test'
 
 import { futureBakuDate } from './dates.ts'
 
+export function uniqueRouteCities(): { fromCity: string; toCity: string } {
+  const token = randomUUID().replaceAll('-', '').slice(0, 12)
+  return {
+    fromCity: `E2eFrom${token}`,
+    toCity: `E2eTo${token}`,
+  }
+}
+
 export const listingCopy = {
   travelerDashboard: 'Traveler dashboard',
   senderDashboard: 'Sender dashboard',
@@ -35,6 +43,8 @@ export const listingCopy = {
   requestList: 'Your send requests',
   viewMatches: 'View matches',
   matchesHeading: 'Matching travelers',
+  matchesLoadError: 'Matching travelers could not be loaded',
+  matchesEmpty: 'No matching travelers yet',
   matchList: 'Matching travelers',
   contact: 'Contact',
   contactDialog: 'Contact traveler',
@@ -51,11 +61,12 @@ export type MatchingRoute = {
   requestWeightKg: string
 }
 
-/** Bakı to Gəncə on a shared future date, with the parcel inside the trip capacity. */
-export function matchingBakuRoute(): MatchingRoute {
+/** A route used by only this run, on a shared future date, with the parcel inside the trip capacity. */
+export function matchingRoute(): MatchingRoute {
+  const cities = uniqueRouteCities()
   return {
-    fromCity: 'Bakı',
-    toCity: 'Gəncə',
+    fromCity: cities.fromCity,
+    toCity: cities.toCity,
     country: 'AZ',
     date: futureBakuDate(14),
     tripWeightKg: '5',
@@ -89,7 +100,7 @@ export async function postActiveTrip(page: Page, route: MatchingRoute, note: str
   await page.getByRole('button', { name: listingCopy.postTrip }).click()
   await expect(page.getByRole('heading', { name: listingCopy.tripPosted })).toBeVisible({ timeout: 20_000 })
   await expect(page.getByText(note)).toBeVisible()
-  await expect(page.getByText(`${route.fromCity}, Azerbaijan to ${route.toCity}, Azerbaijan`)).toBeVisible()
+  await expect(page.getByText(new RegExp(`${route.fromCity}, Azerbaijan to ${route.toCity}, Azerbaijan`, 'i'))).toBeVisible()
 }
 
 export async function postMatchingSendRequest(page: Page, route: MatchingRoute, note: string): Promise<void> {
@@ -113,13 +124,18 @@ export async function postMatchingSendRequest(page: Page, route: MatchingRoute, 
   await expect(page.getByText(listingCopy.requestPosted)).toBeVisible()
   const card = requestCard(page, note)
   await expect(card).toBeVisible()
-  await expect(card).toContainText(`${route.fromCity}, Azerbaijan to ${route.toCity}, Azerbaijan`)
+  await expect(card).toContainText(new RegExp(`${route.fromCity}, Azerbaijan to ${route.toCity}, Azerbaijan`, 'i'))
 }
 
 export async function openRequestMatches(page: Page, requestNote: string): Promise<void> {
   await requestCard(page, requestNote).getByRole('link', { name: listingCopy.viewMatches }).click()
   await expect(page).toHaveURL(/\/sender\/requests\/[^/]+\/matches$/)
   await expect(page.getByRole('heading', { name: listingCopy.matchesHeading })).toBeVisible()
+  const list = page.getByRole('list', { name: listingCopy.matchList })
+  const empty = page.getByRole('heading', { name: listingCopy.matchesEmpty })
+  const error = page.getByRole('heading', { name: listingCopy.matchesLoadError })
+  await expect(list.or(empty).or(error)).toBeVisible({ timeout: 20_000 })
+  await expect(error).toHaveCount(0)
 }
 
 export function matchCard(page: Page, tripNote: string) {

@@ -2,7 +2,7 @@ import { registerWithPolishPhone } from './helpers/auth.ts'
 import { contactTravelerOnWhatsApp } from './helpers/contact.ts'
 import {
   listingCopy,
-  matchingBakuRoute,
+  matchingRoute,
   openRequestMatches,
   postActiveTrip,
   postMatchingSendRequest,
@@ -17,7 +17,7 @@ test.describe('sender contact flow', () => {
     test.setTimeout(120_000)
 
     const travelerPhone = uniquePolishPhone()
-    const route = matchingBakuRoute()
+    const route = matchingRoute()
     const tripNote = uniqueListingNote('trip')
     const requestNote = uniqueListingNote('request')
 

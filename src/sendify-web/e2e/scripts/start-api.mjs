@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
-import { createWriteStream, mkdirSync } from 'node:fs'
+import { createWriteStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createConnection } from 'node:net'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,6 +9,8 @@ const scriptDir = dirname(fileURLToPath(import.meta.url))
 const webRoot = resolve(scriptDir, '../..')
 const repoRoot = resolve(webRoot, '../..')
 const logPath = resolve(webRoot, 'e2e/.otp-api.log')
+const keyPath = resolve(webRoot, 'e2e/.dev-keys.json')
+const secretKeys = ['SENDIFY_PHONE_ENCRYPTION_KEY', 'SENDIFY_PHONE_LOOKUP_KEY', 'SENDIFY_JWT_SIGNING_KEY']
 
 function isProduction(value) {
   return value?.trim().toLowerCase() === 'production'
@@ -114,10 +116,31 @@ function applyLocalDefaults() {
     process.env.ConnectionStrings__Default = `Host=localhost;Port=${port};Database=${database};Username=${user};Password=${password}`
   }
 
-  for (const key of ['SENDIFY_PHONE_ENCRYPTION_KEY', 'SENDIFY_PHONE_LOOKUP_KEY', 'SENDIFY_JWT_SIGNING_KEY']) {
+  const saved = readSavedKeys()
+  const next = {}
+  for (const key of secretKeys) {
     if (!process.env[key]) {
-      process.env[key] = randomBytes(32).toString('base64')
+      process.env[key] = typeof saved[key] === 'string' && saved[key].length > 0
+        ? saved[key]
+        : randomBytes(32).toString('base64')
     }
+    next[key] = process.env[key]
+  }
+
+  // Reuse the same local keys on the next run. A new key cannot decrypt phones already stored.
+  writeFileSync(keyPath, `${JSON.stringify(next)}\n`, { mode: 0o600 })
+}
+
+function readSavedKeys() {
+  if (!existsSync(keyPath)) {
+    return {}
+  }
+
+  try {
+    const parsed = JSON.parse(readFileSync(keyPath, 'utf8'))
+    return parsed && typeof parsed === 'object' ? parsed : {}
+  } catch {
+    return {}
   }
 }
 
