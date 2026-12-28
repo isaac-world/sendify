@@ -14,5 +14,7 @@ This page holds the security baseline from `AGENTS.md` (§13). Phone storage is 
 - Input validation via FluentValidation on all API request DTOs
 - CORS restricted to known frontend origins, with credentials allowed for those origins only. A wildcard origin is not used.
 - The web refresh token is stored in the `sendify_refresh_token` httpOnly cookie (`SameSite=Lax`, `Path=/api/v1/auth`). The access token stays in memory.
+- Telegram Mini App `initData` is verified only on the API. The secret key is `HMAC-SHA256("WebAppData", bot_token)`. The hash comparison is constant-time. `auth_date` must fall inside `SENDIFY_TELEGRAM_INITDATA_MAX_AGE_SECONDS` (default 86400). The API never trusts a Telegram user id supplied by the client. The bot token stays in `SENDIFY_TELEGRAM_BOT_TOKEN` and is not stored in source.
+- A verified Telegram user who is already linked receives the standard access JWT and `sendify_refresh_token` cookie. An unlinked user completes phone OTP. Verify re-checks `initData` before it stores `users.telegram_user_id`.
 
 ---

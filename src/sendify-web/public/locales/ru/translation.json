@@ -71,7 +71,9 @@
       "UZ": "Узбекистан"
     },
     "hintEmpty": "Выберите страну, затем введите номер в национальном формате.",
-    "back": "Назад"
+    "back": "Назад",
+    "telegramLinkNote": "Войдите по номеру телефона, чтобы привязать этот аккаунт Telegram.",
+    "telegramBridgeError": "Не удалось войти через Telegram. Продолжите с номером телефона."
   },
   "otp": {
     "title": "Введите код",
@@ -356,6 +358,16 @@
       "traveler_required": "Путешественник не найден.",
       "trip_required": "Выберите поездку для связи.",
       "send_request_required": "Выберите заявку, с которой связываетесь."
+    },
+    "telegram": {
+      "init_data_required": "Нет данных входа Telegram. Откройте Sendify из Telegram снова.",
+      "init_data_malformed": "Данные входа Telegram недействительны. Откройте Sendify из Telegram снова.",
+      "init_data_invalid": "Не удалось проверить данные входа Telegram. Откройте Sendify из Telegram снова.",
+      "init_data_expired": "Срок данных входа Telegram истёк. Откройте Sendify из Telegram снова.",
+      "not_configured": "Вход через Telegram сейчас недоступен.",
+      "already_linked": "Этот аккаунт Telegram уже привязан к другому пользователю Sendify.",
+      "user_already_linked": "Этот аккаунт Sendify уже привязан к другому аккаунту Telegram.",
+      "user_id_invalid": "Идентификатор пользователя Telegram недействителен."
     }
   },
   "theme": {

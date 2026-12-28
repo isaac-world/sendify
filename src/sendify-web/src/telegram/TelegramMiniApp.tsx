@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
+import { useAuthStore } from '../stores/authStore.ts'
 import { bootTelegramMiniApp } from './boot.ts'
 import { applyTelegramViewportInsets, watchTelegramViewport } from './insets.ts'
 import { getTelegramMiniApp } from './webApp.ts'
@@ -10,6 +11,9 @@ const rootPath = '/'
 export function TelegramMiniApp() {
   const navigate = useNavigate()
   const location = useLocation()
+  const status = useAuthStore((state) => state.status)
+  const telegramLinkPending = useAuthStore((state) => state.telegramLinkPending)
+  const telegramBridgeError = useAuthStore((state) => state.telegramBridgeError)
 
   useEffect(() => {
     bootTelegramMiniApp()
@@ -46,6 +50,16 @@ export function TelegramMiniApp() {
       backButton.offClick(onBack)
     }
   }, [location.pathname, navigate])
+
+  useEffect(() => {
+    if (!getTelegramMiniApp() || status !== 'anonymous') {
+      return
+    }
+
+    if ((telegramLinkPending || telegramBridgeError) && !location.pathname.startsWith('/login')) {
+      navigate('/login', { replace: true })
+    }
+  }, [location.pathname, navigate, status, telegramBridgeError, telegramLinkPending])
 
   useEffect(() => {
     return () => {

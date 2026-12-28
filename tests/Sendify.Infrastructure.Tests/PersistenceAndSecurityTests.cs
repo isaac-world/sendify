@@ -111,6 +111,8 @@ public class SendifyModelTests
         user.FindProperty("PhoneNumber")!.GetColumnName().Should().Be("phone_ciphertext");
         user.FindProperty("StoredPhoneLast4")!.GetColumnName().Should().Be("phone_last4");
         user.FindProperty("PhoneLookupHmac")!.IsNullable.Should().BeFalse();
+        user.FindProperty(nameof(User.TelegramUserId))!.GetColumnName().Should().Be("telegram_user_id");
+        user.FindProperty(nameof(User.TelegramUserId))!.IsNullable.Should().BeTrue();
 
         var trip = model.FindEntityType(typeof(Trip))!;
         trip.FindProperty(nameof(Trip.FromCity))!.GetCollation().Should().Be("az-Latn-AZ-x-icu");

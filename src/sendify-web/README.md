@@ -1,6 +1,6 @@
 # sendify-web
 
-React, TypeScript, and Vite app for Sendify v1. The screens in the tree are language, theme, the API client, the shell, and phone registration. Trip and send-request screens are placeholders.
+React, TypeScript, and Vite app for Sendify v1. The screens in the tree are language, theme, the API client, the shell, phone registration, and the Telegram Mini App session bridge. Trip and send-request screens are placeholders.
 
 ## Run it against the local API
 
@@ -49,7 +49,9 @@ The same phone and code create an account or sign in an existing account. The se
 
 ## Telegram Mini App
 
-The same screens run inside Telegram. On boot the app reads `window.Telegram?.WebApp`. When that object is a Mini App (`initData` is present, or `platform` is a Telegram client), it calls `ready()` and `expand()`, follows Telegram `colorScheme` while `sendify.theme` is `system`, applies Telegram safe-area and viewport insets, and shows Telegram `BackButton` on every route except `/`. An explicit **Light** or **Dark** choice stays in force. A standalone browser keeps the current shell. Telegram `initData` is not sent to the API yet.
+The same screens run inside Telegram. On boot the app reads `window.Telegram?.WebApp`. When that object is a Mini App (`initData` is present, or `platform` is a Telegram client), it calls `ready()` and `expand()`, follows Telegram `colorScheme` while `sendify.theme` is `system`, applies Telegram safe-area and viewport insets, and shows Telegram `BackButton` on every route except `/`. An explicit **Light** or **Dark** choice stays in force. A standalone browser keeps the current shell.
+
+When the Mini App has non-empty `initData` and no session, startup posts that payload to `POST /api/v1/auth/telegram`. A linked Telegram user is signed in. An unlinked user is sent to phone OTP, and a successful verify includes the same `initData` so the API can link the account. A rejected payload shows an error and still allows phone sign-in.
 
 ## Scripts
 
@@ -70,7 +72,7 @@ On the first visit the app uses the first supported language in the browser list
 
 ## API client
 
-`src/api/endpoints.ts` calls the 13 `/api/v1` routes. The access token stays in memory. The refresh token stays in the `sendify_refresh_token` httpOnly cookie. The web app does not store that token in Zustand, `localStorage`, or `sessionStorage`, and it does not send `refreshToken` in the JSON body. Verify, refresh, and logout use `credentials: 'include'`. On load, the app calls `POST /api/v1/auth/refresh` with an empty JSON object so the cookie can restore the session. A 401 from a signed-in call refreshes once and retries. Logout calls `POST /api/v1/auth/logout`, which clears the cookie, and then drops the in-memory session.
+`src/api/endpoints.ts` calls the `/api/v1` routes. The access token stays in memory. The refresh token stays in the `sendify_refresh_token` httpOnly cookie. The web app does not store that token in Zustand, `localStorage`, or `sessionStorage`, and it does not send `refreshToken` in the JSON body. Verify, Telegram sign-in, refresh, and logout use `credentials: 'include'`. On load, the app calls `POST /api/v1/auth/refresh` with an empty JSON object so the cookie can restore the session. Inside Telegram, a missing session then tries `POST /api/v1/auth/telegram`. A 401 from a signed-in call refreshes once and retries. Logout calls `POST /api/v1/auth/logout`, which clears the cookie, and then drops the in-memory session.
 
 Error codes from `application/problem+json` are mapped to translation keys such as `errors.otp.delivery_unavailable`. The UI does not show the server's sentence.
 

@@ -475,6 +475,10 @@ namespace Sendify.Infrastructure.Persistence.Migrations
                         .HasColumnName("phone_last4")
                         .IsFixedLength();
 
+                    b.Property<long?>("TelegramUserId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("telegram_user_id");
+
                     b.Property<string>("TimeZone")
                         .IsRequired()
                         .HasMaxLength(64)
@@ -486,6 +490,11 @@ namespace Sendify.Infrastructure.Persistence.Migrations
                     b.HasIndex("PhoneLookupHmac")
                         .IsUnique()
                         .HasDatabaseName("ux_users_phone_lookup_hmac");
+
+                    b.HasIndex("TelegramUserId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_users_telegram_user_id")
+                        .HasFilter("telegram_user_id IS NOT NULL");
 
                     b.ToTable("users", (string)null);
                 });

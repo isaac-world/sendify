@@ -4,6 +4,7 @@ using Sendify.Application.Abstractions;
 using Sendify.Application.Common;
 using Sendify.Application.Localization;
 using Sendify.Application.Registration;
+using Sendify.Application.Telegram;
 using Sendify.Application.Tests.Support;
 using Sendify.Domain.Common;
 using Sendify.Domain.Entities;
@@ -147,7 +148,11 @@ public class VerifyRegistrationOtpHandlerTests
             new TestAccessTokenIssuer(),
             database,
             clock,
-            new ErrorText());
+            new ErrorText(),
+            new TelegramInitDataVerifier(
+                clock,
+                new TelegramAuthSettings(TelegramInitDataFactory.BotToken, TelegramAuthSettings.DefaultInitDataMaxAge),
+                new ErrorText()));
 
         var result = await handler.Handle(new VerifyRegistrationOtpCommand(phone.Value, "123456"), CancellationToken.None);
 
@@ -168,7 +173,11 @@ public class VerifyRegistrationOtpHandlerTests
             new TestAccessTokenIssuer(),
             database,
             new FakeClock(),
-            new ErrorText());
+            new ErrorText(),
+            new TelegramInitDataVerifier(
+                new FakeClock(),
+                new TelegramAuthSettings(TelegramInitDataFactory.BotToken, TelegramAuthSettings.DefaultInitDataMaxAge),
+                new ErrorText()));
 
     /// <summary>
     /// The first insert loses to a user that is already stored, which is the concurrent-registration race.
@@ -179,6 +188,9 @@ public class VerifyRegistrationOtpHandlerTests
 
         public Task<User?> FindByPhoneAsync(PhoneNumber phoneNumber, CancellationToken cancellationToken) =>
             _inner.FindByPhoneAsync(phoneNumber, cancellationToken);
+
+        public Task<User?> FindByTelegramUserIdAsync(long telegramUserId, CancellationToken cancellationToken) =>
+            _inner.FindByTelegramUserIdAsync(telegramUserId, cancellationToken);
 
         public Task<User?> GetByIdAsync(Guid id, CancellationToken cancellationToken) =>
             _inner.GetByIdAsync(id, cancellationToken);

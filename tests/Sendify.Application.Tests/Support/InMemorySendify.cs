@@ -4,6 +4,7 @@ using Sendify.Application.Localization;
 using Sendify.Application.Matching;
 using Sendify.Application.Registration;
 using Sendify.Application.SendRequests;
+using Sendify.Application.Telegram;
 using Sendify.Application.Trips;
 using Sendify.Domain.Cities;
 using Sendify.Domain.Common;
@@ -68,6 +69,12 @@ public sealed class InMemoryUserRepository(InMemoryDatabase database) : IUserRep
     {
         cancellationToken.ThrowIfCancellationRequested();
         return Task.FromResult(database.Users.SingleOrDefault(user => user.PhoneNumber == phoneNumber));
+    }
+
+    public Task<User?> FindByTelegramUserIdAsync(long telegramUserId, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(database.Users.SingleOrDefault(user => user.TelegramUserId == telegramUserId));
     }
 
     public Task<User?> GetByIdAsync(Guid id, CancellationToken cancellationToken)
@@ -265,7 +272,13 @@ public sealed class AppHarness
         var issuer = new OtpIssuer();
         var matching = new MatchingService();
         RequestOtp = new RequestRegistrationOtpHandler(Challenges, OtpSender, Database, Clock, text, issuer);
-        VerifyOtp = new VerifyRegistrationOtpHandler(Users, Challenges, RefreshTokens, new TestAccessTokenIssuer(), Database, Clock, text);
+        var telegram = new TelegramInitDataVerifier(
+            Clock,
+            new TelegramAuthSettings(TelegramInitDataFactory.BotToken, TelegramAuthSettings.DefaultInitDataMaxAge),
+            text);
+        Telegram = telegram;
+        VerifyOtp = new VerifyRegistrationOtpHandler(Users, Challenges, RefreshTokens, new TestAccessTokenIssuer(), Database, Clock, text, telegram);
+        TelegramSession = new TelegramSessionHandler(telegram, Users, new SessionIssuer(RefreshTokens, new TestAccessTokenIssuer(), Database, Clock));
         PostTrip = new PostTripHandler(Users, Trips, Database, Clock, text);
         ChangeTripStatus = new ChangeTripStatusHandler(Trips, Database, text);
         PostSendRequest = new PostSendRequestHandler(Users, SendRequests, Database, Clock, text);
@@ -296,6 +309,10 @@ public sealed class AppHarness
     public RequestRegistrationOtpHandler RequestOtp { get; }
 
     public VerifyRegistrationOtpHandler VerifyOtp { get; }
+
+    public ITelegramInitDataVerifier Telegram { get; }
+
+    public TelegramSessionHandler TelegramSession { get; }
 
     public PostTripHandler PostTrip { get; }
 
@@ -339,6 +356,8 @@ public sealed class AppResultHolder
     public Common.AppResult<OtpRequestReceipt>? Otp { get; set; }
 
     public Common.AppResult<RegistrationSession>? Registration { get; set; }
+
+    public Common.AppResult<TelegramSessionResult>? Telegram { get; set; }
 
     public Common.AppResult<Trip>? Trip { get; set; }
 

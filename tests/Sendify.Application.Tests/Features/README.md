@@ -5,6 +5,7 @@ Reqnroll (`Reqnroll.xUnit`) reads `reqnroll.json`. `dotnet test` runs these scen
 Feature files in this folder:
 
 - `Auth/UserRegistration.feature`
+- `Auth/TelegramSession.feature`
 - `Contact/SenderInitiatesContact.feature`
 - `Matching/CityAliasResolution.feature`
 - `Matching/TripMatching.feature`

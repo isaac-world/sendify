@@ -30,6 +30,8 @@ The API returns 503 `api.not_configured` for `/api` when the connection string o
 | `SENDIFY_PHONE_ENCRYPTION_KEY` | 32-byte key, base64, for the phone number |
 | `SENDIFY_PHONE_LOOKUP_KEY` | 32-byte HMAC key, base64, for phone lookup |
 | `SENDIFY_JWT_SIGNING_KEY` | 32-byte key, base64, for access tokens |
+| `SENDIFY_TELEGRAM_BOT_TOKEN` | Bot token used to verify Mini App `initData`. Empty until Telegram sign-in is enabled |
+| `SENDIFY_TELEGRAM_INITDATA_MAX_AGE_SECONDS` | Freshness window for `auth_date`. Empty uses 86400 |
 
 Compose also reads `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT`, `API_PORT`, `ASPNETCORE_ENVIRONMENT`, and `DOTNET_ENVIRONMENT`. An empty `POSTGRES_PASSWORD` makes the database image refuse to initialise.
 

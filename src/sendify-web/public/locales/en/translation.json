@@ -71,7 +71,9 @@
       "UA": "Ukraine",
       "UZ": "Uzbekistan"
     },
-    "hintEmpty": "Choose a country, then enter the number in national format."
+    "hintEmpty": "Choose a country, then enter the number in national format.",
+    "telegramLinkNote": "Sign in with your phone number to connect this Telegram account.",
+    "telegramBridgeError": "Telegram sign-in could not be completed. Continue with your phone number."
   },
   "otp": {
     "title": "Enter the code",
@@ -401,6 +403,16 @@
       "traveler_required": "The traveler could not be found.",
       "trip_required": "Choose a trip to contact.",
       "send_request_required": "Choose a send request to contact from."
+    },
+    "telegram": {
+      "init_data_required": "Telegram sign-in data is missing. Open Sendify from Telegram again.",
+      "init_data_malformed": "Telegram sign-in data is not valid. Open Sendify from Telegram again.",
+      "init_data_invalid": "Telegram sign-in data could not be verified. Open Sendify from Telegram again.",
+      "init_data_expired": "Telegram sign-in data has expired. Open Sendify from Telegram again.",
+      "not_configured": "Telegram sign-in is not available right now.",
+      "already_linked": "This Telegram account is already linked to another Sendify user.",
+      "user_already_linked": "This Sendify account is already linked to a different Telegram account.",
+      "user_id_invalid": "Telegram user id is not valid."
     }
   },
   "theme": {

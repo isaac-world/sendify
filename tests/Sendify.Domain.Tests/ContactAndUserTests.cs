@@ -124,6 +124,29 @@ public class UserTests
 
         user.Email!.Value.Should().Be("traveler@example.com");
     }
+
+    [Fact]
+    public void LinkTelegram_WhenIdIsNew_StoresIt()
+    {
+        var user = User.Register(PhoneNumber.Parse("+994501234567").Value, DateTimeOffset.UnixEpoch).Value;
+
+        user.LinkTelegram(279058397).IsSuccess.Should().BeTrue();
+
+        user.TelegramUserId.Should().Be(279058397);
+        user.LinkTelegram(279058397).IsSuccess.Should().BeTrue();
+    }
+
+    [Fact]
+    public void LinkTelegram_WhenADifferentIdIsAlreadyStored_ReturnsConflict()
+    {
+        var user = User.Register(PhoneNumber.Parse("+994501234567").Value, DateTimeOffset.UnixEpoch).Value;
+        user.LinkTelegram(1).IsSuccess.Should().BeTrue();
+
+        var result = user.LinkTelegram(2);
+
+        result.Errors.Single().Code.Should().Be(ErrorCodes.TelegramUserAlreadyLinked);
+        user.TelegramUserId.Should().Be(1);
+    }
 }
 
 public class RefreshTokenTests

@@ -81,6 +81,14 @@ public static class ErrorCodes
     public const string RequestInvalid = "request.invalid";
     public const string Unexpected = "unexpected.error";
     public const string ApiNotConfigured = "api.not_configured";
+    public const string TelegramInitDataRequired = "telegram.init_data_required";
+    public const string TelegramInitDataMalformed = "telegram.init_data_malformed";
+    public const string TelegramInitDataInvalid = "telegram.init_data_invalid";
+    public const string TelegramInitDataExpired = "telegram.init_data_expired";
+    public const string TelegramNotConfigured = "telegram.not_configured";
+    public const string TelegramAlreadyLinked = "telegram.already_linked";
+    public const string TelegramUserAlreadyLinked = "telegram.user_already_linked";
+    public const string TelegramUserIdInvalid = "telegram.user_id_invalid";
 
     public static IReadOnlyList<string> Localized { get; } =
     [
@@ -163,5 +171,13 @@ public static class ErrorCodes
         RequestInvalid,
         Unexpected,
         ApiNotConfigured,
+        TelegramInitDataRequired,
+        TelegramInitDataMalformed,
+        TelegramInitDataInvalid,
+        TelegramInitDataExpired,
+        TelegramNotConfigured,
+        TelegramAlreadyLinked,
+        TelegramUserAlreadyLinked,
+        TelegramUserIdInvalid,
     ];
 }

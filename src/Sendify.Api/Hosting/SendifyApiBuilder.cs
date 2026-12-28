@@ -22,6 +22,7 @@ using Sendify.Application.Localization;
 using Sendify.Application.Matching;
 using Sendify.Application.Registration;
 using Sendify.Application.SendRequests;
+using Sendify.Application.Telegram;
 using Sendify.Application.Trips;
 using Sendify.Domain.Common;
 using Sendify.Domain.Services;
@@ -104,7 +105,7 @@ internal static class SendifyApiBuilder
         builder.Services.AddSendifyInfrastructure(
             connectionString!,
             SendifyCryptoKeys.FromBase64(phoneKey!, lookupKey!, jwtKey!));
-        builder.Services.AddSendifyUseCases(builder.Environment);
+        builder.Services.AddSendifyUseCases(builder.Environment, configuration);
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
         builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
             .Configure<SendifyCryptoKeys>((options, keys) =>
@@ -206,6 +207,7 @@ internal static class SendifyApiBuilder
         services.AddScoped<IValidator<SendOtpRequest>, SendOtpRequestValidator>();
         services.AddScoped<IValidator<VerifyOtpRequest>, VerifyOtpRequestValidator>();
         services.AddScoped<IValidator<RefreshSessionRequest>, RefreshSessionRequestValidator>();
+        services.AddScoped<IValidator<TelegramAuthRequest>, TelegramAuthRequestValidator>();
         services.AddScoped<IValidator<PostTripBody>, PostTripBodyValidator>();
         services.AddScoped<IValidator<ChangeTripStatusRequest>, ChangeTripStatusRequestValidator>();
         services.AddScoped<IValidator<PostSendRequestBody>, PostSendRequestBodyValidator>();
@@ -213,8 +215,10 @@ internal static class SendifyApiBuilder
         services.AddScoped<IValidator<CreateContactEventRequest>, CreateContactEventRequestValidator>();
     }
 
-    private static void AddSendifyUseCases(this IServiceCollection services, IHostEnvironment environment)
+    private static void AddSendifyUseCases(this IServiceCollection services, IHostEnvironment environment, IConfiguration configuration)
     {
+        services.AddSingleton(ReadTelegramSettings(configuration));
+        services.AddScoped<ITelegramInitDataVerifier, TelegramInitDataVerifier>();
         services.AddSingleton<OtpIssuer>();
         services.AddSingleton<MatchingService>();
         if (environment.IsDevelopment())
@@ -228,6 +232,8 @@ internal static class SendifyApiBuilder
 
         services.AddScoped<RequestRegistrationOtpHandler>();
         services.AddScoped<VerifyRegistrationOtpHandler>();
+        services.AddScoped<SessionIssuer>();
+        services.AddScoped<TelegramSessionHandler>();
         services.AddScoped<RotateRefreshTokenHandler>();
         services.AddScoped<LogoutHandler>();
         services.AddScoped<PostTripHandler>();
@@ -241,5 +247,18 @@ internal static class SendifyApiBuilder
         services.AddScoped<ListSendRequestMatchesHandler>();
         services.AddScoped<ListTripMatchesHandler>();
         services.AddScoped<InitiateContactHandler>();
+    }
+
+    private static TelegramAuthSettings ReadTelegramSettings(IConfiguration configuration)
+    {
+        var botToken = configuration["SENDIFY_TELEGRAM_BOT_TOKEN"];
+        var maxAge = TelegramAuthSettings.DefaultInitDataMaxAge;
+        var raw = configuration["SENDIFY_TELEGRAM_INITDATA_MAX_AGE_SECONDS"];
+        if (int.TryParse(raw, out var seconds) && seconds > 0)
+        {
+            maxAge = TimeSpan.FromSeconds(seconds);
+        }
+
+        return new TelegramAuthSettings(botToken, maxAge);
     }
 }

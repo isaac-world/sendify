@@ -83,4 +83,12 @@
   <data name="request.invalid" xml:space="preserve"><value>Тело запроса обязательно.</value></data>
   <data name="unexpected.error" xml:space="preserve"><value>Произошла непредвиденная ошибка.</value></data>
   <data name="api.not_configured" xml:space="preserve"><value>Sendify не настроен.</value></data>
+  <data name="telegram.init_data_required" xml:space="preserve"><value>Требуются данные входа Telegram.</value></data>
+  <data name="telegram.init_data_malformed" xml:space="preserve"><value>Данные входа Telegram недействительны.</value></data>
+  <data name="telegram.init_data_invalid" xml:space="preserve"><value>Не удалось проверить данные входа Telegram.</value></data>
+  <data name="telegram.init_data_expired" xml:space="preserve"><value>Срок данных входа Telegram истёк. Откройте Sendify из Telegram снова.</value></data>
+  <data name="telegram.not_configured" xml:space="preserve"><value>Вход через Telegram не настроен.</value></data>
+  <data name="telegram.already_linked" xml:space="preserve"><value>Этот аккаунт Telegram уже привязан к другому пользователю Sendify.</value></data>
+  <data name="telegram.user_already_linked" xml:space="preserve"><value>Этот аккаунт Sendify уже привязан к другому аккаунту Telegram.</value></data>
+  <data name="telegram.user_id_invalid" xml:space="preserve"><value>Идентификатор пользователя Telegram недействителен.</value></data>
 </root>

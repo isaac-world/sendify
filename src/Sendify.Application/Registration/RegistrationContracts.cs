@@ -2,7 +2,7 @@ namespace Sendify.Application.Registration;
 
 public sealed record RequestRegistrationOtpCommand(string? PhoneNumber);
 
-public sealed record VerifyRegistrationOtpCommand(string? PhoneNumber, string? Code);
+public sealed record VerifyRegistrationOtpCommand(string? PhoneNumber, string? Code, string? InitData = null);
 
 public sealed record OtpRequestReceipt(Guid ChallengeId, DateTimeOffset ExpiresAt);
 

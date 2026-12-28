@@ -30,7 +30,7 @@ Use the hostname `postgres`, not `localhost`. pgAdmin is on the Compose network.
 
 `dotnet run --project src/Sendify.Api --launch-profile http` listens on `http://localhost:5048`. `dotnet run --project src/Sendify.Bot` stays running until you stop it. The bot process still has no Telegram features.
 
-Export `ConnectionStrings__Default` and the three base64 keys from `.env` before the API stores a phone or signs a token. In Development the API applies migrations on startup and logs each OTP as `Development OTP for phone ending {Last4} is {Code}`. Copy that code into `POST /api/v1/auth/otp/verify`. The HTTP response does not contain the code. Outside Development, OTP send returns 503 until an `IOtpSender` implementation is registered.
+Export `ConnectionStrings__Default` and the three base64 keys from `.env` before the API stores a phone or signs a token. Set `SENDIFY_TELEGRAM_BOT_TOKEN` before Mini App `initData` verification. `SENDIFY_TELEGRAM_INITDATA_MAX_AGE_SECONDS` defaults to 86400. In Development the API applies migrations on startup and logs each OTP as `Development OTP for phone ending {Last4} is {Code}`. Copy that code into `POST /api/v1/auth/otp/verify`. The HTTP response does not contain the code. Outside Development, OTP send returns 503 until an `IOtpSender` implementation is registered.
 
 OpenAPI is `http://localhost:5048/openapi/v1.json`. Swagger UI is `http://localhost:5048/swagger`. The route list and curl examples are in [docs/api/README.md](../api/README.md).
 

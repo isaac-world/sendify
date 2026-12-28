@@ -53,6 +53,25 @@ internal sealed class VerifyOtpRequestValidator : AbstractValidator<VerifyOtpReq
             .Matches("^[0-9]{6}$")
             .WithErrorCode(ErrorCodes.OtpCodeInvalid)
             .WithMessage(_ => text.For(ErrorCodes.OtpCodeInvalid));
+        RuleFor(request => request.InitData)
+            .MaximumLength(4096)
+            .WithErrorCode(ErrorCodes.TelegramInitDataMalformed)
+            .WithMessage(_ => text.For(ErrorCodes.TelegramInitDataMalformed));
+    }
+}
+
+internal sealed class TelegramAuthRequestValidator : AbstractValidator<TelegramAuthRequest>
+{
+    public TelegramAuthRequestValidator(IErrorText text)
+    {
+        RuleFor(request => request.InitData)
+            .Cascade(CascadeMode.Stop)
+            .NotEmpty()
+            .WithErrorCode(ErrorCodes.TelegramInitDataRequired)
+            .WithMessage(_ => text.For(ErrorCodes.TelegramInitDataRequired))
+            .MaximumLength(4096)
+            .WithErrorCode(ErrorCodes.TelegramInitDataMalformed)
+            .WithMessage(_ => text.For(ErrorCodes.TelegramInitDataMalformed));
     }
 }
 

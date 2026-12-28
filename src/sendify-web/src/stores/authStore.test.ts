@@ -25,7 +25,13 @@ describe('auth store', () => {
     localStorage.clear()
     apiConfig.baseUrl = originalBaseUrl
     vi.unstubAllGlobals()
-    useAuthStore.setState({ status: 'anonymous', session: null, pendingOtp: null })
+    useAuthStore.setState({
+      status: 'anonymous',
+      session: null,
+      pendingOtp: null,
+      telegramLinkPending: false,
+      telegramBridgeError: null,
+    })
   })
 
   it('keeps the access token in memory and does not persist the refresh token', () => {
