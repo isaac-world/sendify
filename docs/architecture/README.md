@@ -43,6 +43,7 @@ A pull request that adds, removes, or renames a doc updates this index in the sa
 | [ADR 0014 — Theme](adr-0014-theme.md) | `sendify.theme` stores `system`, `light`, or `dark` |
 | [ADR 0015 — OTP resend limits](adr-0015-otp-resend-limits.md) | 30 seconds on the verification screen; 3 codes per hour on the server |
 | [ADR 0016 — Locales and phone countries](adr-0016-locales-and-phone-countries.md) | The nine launch locales and the nine countries on the phone picker |
+| [ADR 0017 — Telegram Mini App and bot](adr-0017-telegram-mini-app-and-bot.md) | Phase 4 wraps `sendify-web` as a Mini App and runs a bot that calls `/api/v1/`. WhatsApp Flows and Meta Messenger stay out of scope |
 
 ## Guides
 

@@ -6,13 +6,13 @@ This page holds the phase plan and the open questions from `AGENTS.md` (§§11 a
 
 Build in phase order. Do not skip a phase that the release you are shipping depends on.
 
-**Release sequence.** The web app is **v1**. The launch is not limited to Azerbaijan. Phase 4 (Telegram bot) stays before Phase 5 (native mobile), so the Android and iOS apps are not part of v1 and are not a v1 blocker. Those two native apps — Android (Kotlin / Jetpack Compose) and iOS (Swift / SwiftUI) — follow later. Phases 6 and 7 take v1 (the web app) to staging and production without waiting on Phase 5. The bot stays in the first-release sequence, ahead of mobile. Week labels below are planning estimates; they do not put mobile inside v1.
+**Release sequence.** The web app is **v1**. The launch is not limited to Azerbaijan. Phase 4 (Telegram Mini App and bot) stays before Phase 5 (native mobile), so the Android and iOS apps are not part of v1 and are not a v1 blocker. Those two native apps — Android (Kotlin / Jetpack Compose) and iOS (Swift / SwiftUI) — follow later. Phases 6 and 7 take v1 (the web app) to staging and production without waiting on Phase 5. The Mini App and the bot stay in the first-release sequence, ahead of mobile. Week labels below are planning estimates; they do not put mobile inside v1.
 
 ### Phase 0 — Foundation (Week 1)
 
 - [x] GitHub org and repository already exist: private `isaac-world/sendify`. No new org or repo is needed.
 - [ ] Set up branch protection on `main`: require green CI before merge, and do not require a second reviewer (the repo owner may merge when no reviewer is available)
-- [ ] Initialise solution structure per Section 6
+- [x] Initialise solution structure per Section 6
 - [x] Write all required architecture docs + Mermaid diagrams
 - [x] Set up `docker-compose.yml` for local PostgreSQL
 - [x] Configure `.editorconfig`, `.gitignore`, `global.json`
@@ -22,7 +22,7 @@ Build in phase order. Do not skip a phase that the release you are shipping depe
 
 - [x] Implement domain entities: `User`, `Trip`, `SendRequest`, `ContactEvent`
 - [x] Reqnroll feature files for the core scenarios are in `tests/Sendify.Application.Tests/Features/`
-- [ ] Implement matching domain logic with 100% unit test coverage
+- [x] Implement matching domain logic with 100% unit test coverage
 - [x] EF Core migrations for initial schema
 
 ### Phase 2 — API MVP (Weeks 3–4)
@@ -41,21 +41,23 @@ Build in phase order. Do not skip a phase that the release you are shipping depe
 The web app shipped in this phase is v1.
 
 - [x] Auth screens (phone entry → OTP → onboarding)
-- [ ] Traveler dashboard + trip posting form
-- [ ] Sender dashboard + send request form
-- [ ] Match cards with Contact button + channel sheet
-- [ ] Trip active/occupied toggle
-- [ ] Playwright E2E tests for critical paths
+- [x] Traveler dashboard + trip posting form
+- [x] Sender dashboard + send request form
+- [x] Match cards with Contact button + channel sheet
+- [x] Trip active/occupied toggle
+- [x] Playwright E2E tests for critical paths
 
-### Phase 4 — Telegram Bot (Week 7)
+### Phase 4 — Telegram Mini App & Bot (Week 7)
 
-This phase stays before native mobile (Phase 5). The launch is not limited to Azerbaijan. v1 remains the web app.
+This phase stays before native mobile (Phase 5). The launch is not limited to Azerbaijan. v1 remains the web app. The Mini App wraps `src/sendify-web`. The bot lives in `src/Sendify.Bot` and calls `/api/v1/`. WhatsApp Flows and Meta Messenger are permanently skipped. Contact stays the off-platform `wa.me` and `t.me` deeplinks, with a logged `ContactEvent`. The decision is [ADR 0017](../architecture/adr-0017-telegram-mini-app-and-bot.md).
 
+- [ ] Mini App shell: Telegram WebApp adapter, Parcel Pine theme sync, and safe-area layout
+- [ ] Mini App `initData` HMAC-SHA256 verification, `auth_date` freshness check, and Sendify JWT session bridge
 - [ ] Bot registration flow
 - [ ] Post trip via bot
 - [ ] Post send request via bot
 - [ ] View matches via bot
-- [ ] Webhook setup + deployment
+- [ ] Webhook setup + deployment (long polling in Development; secret-token webhook in Production)
 
 ### Phase 5 — Mobile (Weeks 8–10)
 
@@ -65,9 +67,9 @@ This phase stays before native mobile (Phase 5). The launch is not limited to Az
 - [ ] Deeplink handling for contact channels
 - [ ] iOS + Android local testing
 
-> Phase 5 is after v1. v1 is the web app. Android (Kotlin + Jetpack Compose) and iOS (Swift + SwiftUI) are two native codebases, so this phase may need more time than one shared mobile codebase would. It starts only after the web MVP (Phase 3) and the Telegram bot (Phase 4). These apps are not part of v1.
+> Phase 5 is after v1. v1 is the web app. Android (Kotlin + Jetpack Compose) and iOS (Swift + SwiftUI) are two native codebases, so this phase may need more time than one shared mobile codebase would. It starts only after the web MVP (Phase 3) and the Telegram Mini App and bot (Phase 4). These apps are not part of v1.
 
-### Phase 6 — Staging Deployment (Week 11)
+### Phase 6 — Staging (Week 11)
 
 - [ ] Staging project on a free tier (Railway, Render, or equivalent)
 - [ ] Full CI/CD pipeline with staging deploy
@@ -85,7 +87,7 @@ Complete this checklist before Phase 7. These are pre-launch deliverables. They 
 - [ ] Customs guidance
 - [ ] Liability terms for what travelers carry (including Food and other parcel types)
 
-### Phase 7 — Production Release v1.0 (Week 12)
+### Phase 7 — Production v1.0 (Week 12)
 
 v1.0 is the web app. Native Android and iOS apps are not in this release. Tag `v1.0.0` only after the Phase 6 legal deliverables are complete. Use a free tier unless usage or limits already require paid hosting.
 
