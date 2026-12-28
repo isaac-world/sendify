@@ -24,11 +24,12 @@ export function verifyRegistrationOtp(phoneNumber: string, code: string): Promis
     method: 'POST',
     body: { phoneNumber, code },
     anonymous: true,
+    credentials: 'include',
   })
 }
 
 export function logout(): Promise<void> {
-  return apiRequest<void>('/api/v1/auth/logout', { method: 'POST' })
+  return apiRequest<void>('/api/v1/auth/logout', { method: 'POST', credentials: 'include' })
 }
 
 export function postTrip(body: PostTripBody): Promise<TripResponse> {

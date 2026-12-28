@@ -31,7 +31,7 @@ A pull request that adds, removes, or renames a doc updates this index in the sa
 | [ADR 0002 — PostgreSQL](adr-0002-postgresql.md) | PostgreSQL and EF Core; the host is still open |
 | [ADR 0003 — .NET 10 and Clean Architecture](adr-0003-dotnet-clean-architecture.md) | .NET 10 LTS, ASP.NET Core, and the project references |
 | [ADR 0004 — Web, then bot, then native](adr-0004-web-then-bot-then-native.md) | v1 is the web app; the bot is next; Android and iOS follow as two native apps |
-| [ADR 0005 — Phone OTP and JWT](adr-0005-phone-otp-jwt.md) | One OTP flow signs in a new number and an existing number |
+| [ADR 0005 — Phone OTP and JWT](adr-0005-phone-otp-jwt.md) | One OTP flow signs in a new number and an existing number; the web refresh token is an httpOnly cookie |
 | [ADR 0006 — Encrypted phone numbers](adr-0006-encrypted-phone-numbers.md) | The E.164 value is encrypted; the UI shows the last 4 digits |
 | [ADR 0007 — Off-platform contact](adr-0007-off-platform-contact.md) | A deeplink and a `ContactEvent`; no in-app chat |
 | [ADR 0008 — Free at launch](adr-0008-free-at-launch.md) | No payments and no logistics in the product |

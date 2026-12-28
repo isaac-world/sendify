@@ -55,8 +55,6 @@ function sessionFixture() {
   return {
     accessToken: 'access-token',
     accessTokenExpiresAt: tokens.expiresAt,
-    refreshToken: 'refresh-token',
-    refreshTokenExpiresAt: tokens.refreshTokenExpiresAt,
     userId: 'user-1',
     phoneLast4: '4567',
   }
@@ -395,8 +393,11 @@ describe('auth screens', () => {
     expect(screen.getByText('Signed in, number ending 4567')).toBeInTheDocument()
     expect(screen.getByRole('menuitem', { name: 'Sign out' })).toBeInTheDocument()
     expect(document.body.textContent).not.toContain('+994501234567')
-    expect(sessionStorage.getItem('sendify.refreshSession')).toContain('refresh-token')
-    expect(sessionStorage.getItem('sendify.refreshSession')).not.toContain('access-token')
+    expect(JSON.stringify(useAuthStore.getState().session)).not.toContain('refresh-token')
+    expect(sessionStorage.getItem('sendify.refreshSession')).toBeNull()
+    expect(JSON.stringify(sessionStorage)).not.toContain('refresh-token')
+    expect(JSON.stringify(localStorage)).not.toContain('refresh-token')
+    expect(JSON.stringify(localStorage)).not.toContain('access-token')
     await user.keyboard('{Escape}')
     expect(screen.queryByText('Signed in, number ending 4567')).not.toBeInTheDocument()
 
@@ -410,7 +411,9 @@ describe('auth screens', () => {
     await user.click(screen.getByRole('menuitem', { name: 'Sign out' }))
     expect(await screen.findByRole('link', { name: 'Sign in' })).toBeInTheDocument()
     expect(logout).toHaveBeenCalledOnce()
-    expect(sessionStorage.getItem('sendify.refreshSession')).toBeNull()
+    expect(useAuthStore.getState().session).toBeNull()
+    expect(JSON.stringify(sessionStorage)).not.toContain('refresh-token')
+    expect(JSON.stringify(localStorage)).not.toContain('refresh-token')
   })
 
   it('sends an anonymous person to sign in and keeps a signed-in person on the dashboard', async () => {

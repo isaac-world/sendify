@@ -38,3 +38,9 @@ export async function submitWrongOtp(page: Page, phone: PolishPhone, afterByte: 
   const actual = await readDevelopmentOtp(phone.last4, { afterByte })
   await submitOtp(page, unusedOtp(actual))
 }
+
+export async function signOut(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Account' }).click()
+  await page.getByRole('menuitem', { name: 'Sign out' }).click()
+  await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible()
+}

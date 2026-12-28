@@ -12,6 +12,7 @@ This page holds the security baseline from `AGENTS.md` (§13). Phone storage is 
 - Rate limiting on OTP send: max 3 requests per phone per hour
 - HTTPS enforced in all environments except `localhost`
 - Input validation via FluentValidation on all API request DTOs
-- CORS restricted to known frontend origins
+- CORS restricted to known frontend origins, with credentials allowed for those origins only. A wildcard origin is not used.
+- The web refresh token is stored in the `sendify_refresh_token` httpOnly cookie (`SameSite=Lax`, `Path=/api/v1/auth`). The access token stays in memory.
 
 ---

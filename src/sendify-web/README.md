@@ -22,7 +22,7 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173).
 
-`npm run dev` proxies `/api` to `http://localhost:5048`. The browser stays on port 5173, so the request is same-origin. The API CORS list already allows `http://localhost:5173` and `http://localhost:4173`. This app does not change that list.
+`npm run dev` proxies `/api` to `http://localhost:5048`. The browser stays on port 5173, so the request is same-origin. The API CORS list already allows `http://localhost:5173` and `http://localhost:4173`, with credentials, so a direct API call can send the refresh cookie. This app does not change that list. The Vite proxy forwards `/api` and the cookie.
 
 To call the API directly instead of through the proxy, copy `.env.example` to `.env` in this folder and set:
 
@@ -45,7 +45,7 @@ The API allows 3 codes per phone per hour. The third wrong code locks that code.
 
 Playwright covers the same path, and a sender contacting a matching traveler. That contact test posts a trip and a send request, opens **View matches**, chooses a channel, and reads the real `POST /api/v1/contact-events` response. From this folder, `npx playwright install chromium` and `npm run test:e2e`. The suite starts the API in Development and reads the OTP from the Development log. Set `E2E_BASE_URL` to target another origin, and set `E2E_OTP_LOG_PATH` to that environment's Development log. Details are in [local development](../../docs/guides/local-development.md).
 
-The same phone and code create an account or sign in an existing account. The send response is the same in both cases. There is no separate login route. After **Sign out**, enter the same number and a new code from the API log. `POST /api/v1/auth/refresh` continues a session that this browser tab already has.
+The same phone and code create an account or sign in an existing account. The send response is the same in both cases. There is no separate login route. After **Sign out**, enter the same number and a new code from the API log. A reload calls `POST /api/v1/auth/refresh` with the httpOnly cookie and keeps the session.
 
 ## Scripts
 
@@ -66,7 +66,7 @@ On the first visit the app uses the first supported language in the browser list
 
 ## API client
 
-`src/api/endpoints.ts` calls the 13 `/api/v1` routes. The access token stays in memory. The refresh token is kept for this browser tab and sent to `POST /api/v1/auth/refresh`. The API returns that token in JSON. It does not set an httpOnly cookie, and CORS does not allow credentials. A 401 from a signed-in call refreshes once and retries. Logout calls `POST /api/v1/auth/logout` and then drops the local session.
+`src/api/endpoints.ts` calls the 13 `/api/v1` routes. The access token stays in memory. The refresh token stays in the `sendify_refresh_token` httpOnly cookie. The web app does not store that token in Zustand, `localStorage`, or `sessionStorage`, and it does not send `refreshToken` in the JSON body. Verify, refresh, and logout use `credentials: 'include'`. On load, the app calls `POST /api/v1/auth/refresh` with an empty JSON object so the cookie can restore the session. A 401 from a signed-in call refreshes once and retries. Logout calls `POST /api/v1/auth/logout`, which clears the cookie, and then drops the in-memory session.
 
 Error codes from `application/problem+json` are mapped to translation keys such as `errors.otp.delivery_unavailable`. The UI does not show the server's sentence.
 

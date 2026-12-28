@@ -1,9 +1,16 @@
 using System.Security.Claims;
 
+using FluentValidation;
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+
 using Sendify.Api.Http;
 using Sendify.Api.Mapping;
+using Sendify.Application.Common;
 using Sendify.Application.Localization;
 using Sendify.Application.Registration;
+using Sendify.Domain.Common;
 using Sendify.Shared;
 
 namespace Sendify.Api.Endpoints;
@@ -31,35 +38,53 @@ internal static class AuthEndpoints
         auth.MapPost("/otp/verify", async (
             VerifyOtpRequest request,
             VerifyRegistrationOtpHandler handler,
+            HttpContext httpContext,
             CancellationToken cancellationToken) =>
         {
             var result = await handler.Handle(new VerifyRegistrationOtpCommand(request.PhoneNumber, request.Code), cancellationToken);
-            return result.IsSuccess
-                ? Results.Ok(ApiMapper.Token(result.Value))
-                : ApiResults.Problem(result.Errors);
+            if (!result.IsSuccess)
+            {
+                return ApiResults.Problem(result.Errors);
+            }
+
+            RefreshTokenCookie.Set(httpContext, result.Value);
+            return Results.Ok(ApiMapper.Token(result.Value));
         })
         .AllowAnonymous()
         .AddEndpointFilter<ValidatedBody<VerifyOtpRequest>>()
         .WithName("VerifyRegistrationOtp");
 
         auth.MapPost("/refresh", async (
-            RefreshSessionRequest request,
+            [FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] RefreshSessionRequest? request,
             RotateRefreshTokenHandler handler,
+            IValidator<RefreshSessionRequest> validator,
+            IErrorText text,
+            HttpContext httpContext,
             CancellationToken cancellationToken) =>
         {
-            var result = await handler.Handle(new RefreshSessionCommand(request.RefreshToken), cancellationToken);
-            return result.IsSuccess
-                ? Results.Ok(ApiMapper.Token(result.Value))
-                : ApiResults.Problem(result.Errors);
+            var refreshToken = await ResolveRefreshTokenAsync(request, validator, httpContext, text, cancellationToken);
+            if (refreshToken.Problem is not null)
+            {
+                return refreshToken.Problem;
+            }
+
+            var result = await handler.Handle(new RefreshSessionCommand(refreshToken.Value), cancellationToken);
+            if (!result.IsSuccess)
+            {
+                return ApiResults.Problem(result.Errors);
+            }
+
+            RefreshTokenCookie.Set(httpContext, result.Value);
+            return Results.Ok(ApiMapper.Token(result.Value));
         })
         .AllowAnonymous()
-        .AddEndpointFilter<ValidatedBody<RefreshSessionRequest>>()
         .WithName("RefreshSession");
 
         auth.MapPost("/logout", async (
             ClaimsPrincipal user,
             LogoutHandler handler,
             IErrorText text,
+            HttpContext httpContext,
             CancellationToken cancellationToken) =>
         {
             var rejected = Actor.Require(user, text, out var userId);
@@ -69,9 +94,48 @@ internal static class AuthEndpoints
             }
 
             var result = await handler.Handle(new LogoutCommand(userId), cancellationToken);
-            return result.IsSuccess ? Results.NoContent() : ApiResults.Problem(result.Errors);
+            if (!result.IsSuccess)
+            {
+                return ApiResults.Problem(result.Errors);
+            }
+
+            RefreshTokenCookie.Clear(httpContext);
+            return Results.NoContent();
         })
         .RequireAuthorization()
         .WithName("Logout");
+    }
+
+    private static async Task<(string? Value, IResult? Problem)> ResolveRefreshTokenAsync(
+        RefreshSessionRequest? request,
+        IValidator<RefreshSessionRequest> validator,
+        HttpContext httpContext,
+        IErrorText text,
+        CancellationToken cancellationToken)
+    {
+        if (!string.IsNullOrWhiteSpace(request?.RefreshToken))
+        {
+            var validation = await validator.ValidateAsync(request, cancellationToken);
+            if (!validation.IsValid)
+            {
+                var errors = validation.Errors
+                    .Select(failure => new ApplicationError(
+                        string.IsNullOrWhiteSpace(failure.ErrorCode) ? ErrorCodes.RequestInvalid : failure.ErrorCode,
+                        failure.ErrorMessage,
+                        HttpStatus.BadRequest))
+                    .ToArray();
+                return (null, ApiResults.Problem(errors));
+            }
+
+            return (request.RefreshToken, null);
+        }
+
+        var cookie = RefreshTokenCookie.Read(httpContext);
+        if (!string.IsNullOrWhiteSpace(cookie))
+        {
+            return (cookie, null);
+        }
+
+        return (null, ApiResults.Problem([ApplicationErrors.From(ErrorCodes.RefreshTokenRequired, text)]));
     }
 }

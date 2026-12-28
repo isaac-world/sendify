@@ -9,6 +9,7 @@ export type RequestOptions = {
   body?: unknown
   anonymous?: boolean
   retryOnUnauthorized?: boolean
+  credentials?: RequestCredentials
 }
 
 export const apiConfig = {
@@ -39,20 +40,13 @@ export function refreshSession(): Promise<TokenResponse> {
 }
 
 async function performRefresh(): Promise<TokenResponse> {
-  const refreshToken = sessionBridge().getRefreshToken()
-  if (!refreshToken) {
-    sessionBridge().clearSession()
-    throw new ApiRequestError(401, 'refresh_token.required', [
-      { code: 'refresh_token.required', message: '' },
-    ])
-  }
-
   try {
     const tokens = await apiRequest<TokenResponse>(refreshPath, {
       method: 'POST',
-      body: { refreshToken },
+      body: {},
       anonymous: true,
       retryOnUnauthorized: false,
+      credentials: 'include',
     })
     sessionBridge().applyTokens(tokens)
     return tokens
@@ -82,6 +76,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
       method: options.method ?? 'GET',
       headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      credentials: options.credentials ?? 'same-origin',
     })
   } catch {
     throw new ApiRequestError(0, 'network', [{ code: 'network', message: '' }])

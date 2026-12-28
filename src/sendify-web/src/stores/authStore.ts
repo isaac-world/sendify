@@ -2,14 +2,11 @@ import { create } from 'zustand'
 
 import { refreshSession } from '../api/client.ts'
 import { registerSessionBridge } from '../api/sessionBridge.ts'
-import { clearPersistedRefresh, readPersistedRefresh, writePersistedRefresh } from '../auth/persistedRefresh.ts'
 import type { TokenResponse } from '../api/types.ts'
 
 export type Session = {
   accessToken: string
   accessTokenExpiresAt: string
-  refreshToken: string
-  refreshTokenExpiresAt: string
   userId: string
   phoneLast4: string
 }
@@ -42,15 +39,13 @@ function toSession(tokens: TokenResponse): Session {
   return {
     accessToken: tokens.accessToken,
     accessTokenExpiresAt: tokens.expiresAt,
-    refreshToken: tokens.refreshToken,
-    refreshTokenExpiresAt: tokens.refreshTokenExpiresAt,
     userId: tokens.userId,
     phoneLast4: tokens.phoneLast4,
   }
 }
 
 export const useAuthStore = create<AuthState>((set, get) => ({
-  status: readPersistedRefresh() ? 'unknown' : 'anonymous',
+  status: 'unknown',
   session: null,
   pendingOtp: null,
   hydrate: () => {
@@ -63,17 +58,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     return hydrateInFlight
   },
   applyTokens: (tokens) => {
-    const session = toSession(tokens)
-    writePersistedRefresh({
-      refreshToken: session.refreshToken,
-      refreshTokenExpiresAt: session.refreshTokenExpiresAt,
-      userId: session.userId,
-      phoneLast4: session.phoneLast4,
-    })
-    set({ session, status: 'authenticated' })
+    set({ session: toSession(tokens), status: 'authenticated' })
   },
   clearLocalSession: () => {
-    clearPersistedRefresh()
     set({ session: null, status: 'anonymous', pendingOtp: null })
   },
   startPending: (pending) => {
@@ -109,11 +96,6 @@ async function restoreSession(
     return true
   }
 
-  if (!readPersistedRefresh()) {
-    set({ status: 'anonymous' })
-    return false
-  }
-
   try {
     await refreshSession()
     return true
@@ -125,8 +107,6 @@ async function restoreSession(
 
 registerSessionBridge({
   getAccessToken: () => useAuthStore.getState().session?.accessToken ?? null,
-  getRefreshToken: () =>
-    useAuthStore.getState().session?.refreshToken ?? readPersistedRefresh()?.refreshToken ?? null,
   applyTokens: (tokens) => {
     useAuthStore.getState().applyTokens(tokens)
   },
