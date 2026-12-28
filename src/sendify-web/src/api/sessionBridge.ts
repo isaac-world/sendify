@@ -2,7 +2,6 @@ import type { TokenResponse } from './types.ts'
 
 export type SessionBridge = {
   getAccessToken: () => string | null
-  getRefreshToken: () => string | null
   applyTokens: (tokens: TokenResponse) => void
   clearSession: () => void
 }

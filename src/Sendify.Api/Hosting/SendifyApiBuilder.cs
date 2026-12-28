@@ -82,10 +82,15 @@ internal static class SendifyApiBuilder
             origins = ["http://localhost:5173"];
         }
 
+        if (origins.Any(static origin => string.Equals(origin, "*", StringComparison.Ordinal)))
+        {
+            throw new InvalidOperationException("Cors:Origins cannot include '*' when credentialed cookies are allowed.");
+        }
+
         builder.Services.AddCors(options =>
         {
             options.AddPolicy(SendifyCors.Policy, policy =>
-                policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod());
+                policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod().AllowCredentials());
         });
         builder.Services.AddOpenApi();
         builder.Services.AddValidators();

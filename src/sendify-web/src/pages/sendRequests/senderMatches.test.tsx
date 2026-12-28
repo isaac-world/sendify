@@ -100,8 +100,6 @@ function sessionFixture() {
   return {
     accessToken: 'access-token',
     accessTokenExpiresAt: '2026-12-24T18:00:00.000Z',
-    refreshToken: 'refresh-token',
-    refreshTokenExpiresAt: '2027-01-24T12:00:00.000Z',
     userId: 'user-1',
     phoneLast4: '5678',
   }

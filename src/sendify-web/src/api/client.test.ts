@@ -60,7 +60,6 @@ const sendRequestBody: PostSendRequestBody = {
 }
 
 let accessToken: string | null
-let refreshToken: string | null
 const originalBaseUrl = apiConfig.baseUrl
 
 function jsonResponse(status: number, body: unknown): Response {
@@ -82,17 +81,13 @@ function lastRequest(): { url: string; init: RequestInit } {
 describe('api client', () => {
   beforeEach(() => {
     accessToken = 'access-token'
-    refreshToken = 'refresh-token'
     registerSessionBridge({
       getAccessToken: () => accessToken,
-      getRefreshToken: () => refreshToken,
       applyTokens: (next) => {
         accessToken = next.accessToken
-        refreshToken = next.refreshToken
       },
       clearSession: () => {
         accessToken = null
-        refreshToken = null
       },
     })
     apiConfig.baseUrl = () => 'http://api.test'
@@ -180,7 +175,10 @@ describe('api client', () => {
     ])
     expect(JSON.parse(String(calls[7]?.body))).toEqual({ status: 'Occupied' })
     expect(JSON.parse(String(calls[12]?.body))).toEqual({ status: 'Closed' })
-    expect(JSON.parse(String(calls[2]?.body))).toEqual({ refreshToken: 'refresh-token' })
+    expect(JSON.parse(String(calls[2]?.body))).toEqual({})
+    expect(calls[1] && (vi.mocked(fetch).mock.calls[1]?.[1] as RequestInit | undefined)?.credentials).toBe('include')
+    expect((vi.mocked(fetch).mock.calls[2]?.[1] as RequestInit | undefined)?.credentials).toBe('include')
+    expect((vi.mocked(fetch).mock.calls[3]?.[1] as RequestInit | undefined)?.credentials).toBe('include')
   })
 
   it('maps a problem response onto the backend error code', async () => {
@@ -214,7 +212,7 @@ describe('api client', () => {
       code: 'otp.incorrect',
     })
     expect(fetch).toHaveBeenCalledTimes(1)
-    expect(refreshToken).toBe('refresh-token')
+    expect(accessToken).toBe('access-token')
   })
 
   it('refreshes once and retries an expired access token', async () => {
@@ -245,7 +243,8 @@ describe('api client', () => {
     expect(second).toEqual({ id: 'trip-1' })
     expect(refreshCalls).toBe(1)
     expect(accessToken).toBe('new-access')
-    expect(refreshToken).toBe('new-refresh')
+    expect(JSON.stringify(localStorage)).not.toContain('new-refresh')
+    expect(JSON.stringify(sessionStorage)).not.toContain('new-refresh')
   })
 
   it('clears the session when refresh is rejected', async () => {
@@ -260,7 +259,6 @@ describe('api client', () => {
 
     await expect(refreshSession()).rejects.toMatchObject({ code: 'refresh_token.invalid' })
     expect(accessToken).toBeNull()
-    expect(refreshToken).toBeNull()
   })
 
   it('maps a network failure', async () => {

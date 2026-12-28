@@ -1,6 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text;
 using System.Text.Json;
+
+using Microsoft.AspNetCore.Mvc.Testing;
 
 using Sendify.Api.Tests.Support;
 using Sendify.Domain.Common;
@@ -282,5 +285,165 @@ public sealed class AuthEndpointTests
 
         response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
         ApiJson.Code(body).Should().Be(ErrorCodes.AuthRequired);
+    }
+
+    [Fact]
+    public async Task Verify_WhenCodeIsCorrect_SetsHttpOnlyRefreshCookie()
+    {
+        using var client = _factory.CreateClient();
+        var phone = PhoneFactory.Next();
+        using var sent = await client.PostAsJsonAsync("/api/v1/auth/otp/send", new SendOtpRequest(phone));
+        sent.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        using var verify = await client.PostAsJsonAsync(
+            "/api/v1/auth/otp/verify",
+            new VerifyOtpRequest(phone, _factory.Otp.CodeFor(phone)));
+        var session = await verify.Content.ReadFromJsonAsync<TokenResponse>();
+
+        verify.StatusCode.Should().Be(HttpStatusCode.OK);
+        session.Should().NotBeNull();
+        AssertRefreshCookie(verify, session!.RefreshToken, session.RefreshTokenExpiresAt, secure: false);
+    }
+
+    [Fact]
+    public async Task Refresh_WhenBodyOmitsToken_RotatesTheCookie()
+    {
+        using var client = _factory.CreateClient();
+        var (_, session) = await AuthFlow.RegisterAsync(client, _factory.Otp);
+
+        using var refresh = await client.PostAsync(
+            "/api/v1/auth/refresh",
+            new StringContent("{}", Encoding.UTF8, "application/json"));
+        var rotated = await refresh.Content.ReadFromJsonAsync<TokenResponse>();
+
+        refresh.StatusCode.Should().Be(HttpStatusCode.OK);
+        rotated.Should().NotBeNull();
+        rotated!.RefreshToken.Should().NotBe(session.RefreshToken);
+        AssertRefreshCookie(refresh, rotated.RefreshToken, rotated.RefreshTokenExpiresAt, secure: false);
+
+        using var second = await client.PostAsync("/api/v1/auth/refresh", content: null);
+        var again = await second.Content.ReadFromJsonAsync<TokenResponse>();
+        second.StatusCode.Should().Be(HttpStatusCode.OK);
+        again!.RefreshToken.Should().NotBe(rotated.RefreshToken);
+    }
+
+    [Fact]
+    public async Task Refresh_WhenCookieAndBodyAreMissing_Returns400()
+    {
+        using var client = _factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = false });
+
+        using var response = await client.PostAsync(
+            "/api/v1/auth/refresh",
+            new StringContent("{}", Encoding.UTF8, "application/json"));
+        var body = await ApiJson.ReadAsync(response);
+
+        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        ApiJson.Code(body).Should().Be(ErrorCodes.RefreshTokenRequired);
+    }
+
+    [Fact]
+    public async Task Refresh_WhenCookieWasRevoked_Returns401()
+    {
+        using var client = _factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = false });
+        var (_, session) = await AuthFlow.RegisterAsync(client, _factory.Otp);
+        using var logout = await client.SendAsync(AuthFlow.Request(HttpMethod.Post, "/api/v1/auth/logout", null, session.AccessToken));
+        logout.StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/api/v1/auth/refresh")
+        {
+            Content = new StringContent("{}", Encoding.UTF8, "application/json"),
+        };
+        request.Headers.TryAddWithoutValidation("Cookie", $"sendify_refresh_token={session.RefreshToken}");
+        using var refresh = await client.SendAsync(request);
+        var body = await ApiJson.ReadAsync(refresh);
+
+        refresh.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+        ApiJson.Code(body).Should().Be(ErrorCodes.RefreshTokenInvalid);
+    }
+
+    [Fact]
+    public async Task Logout_WhenAuthenticated_ClearsTheRefreshCookie()
+    {
+        using var client = _factory.CreateClient();
+        var (_, session) = await AuthFlow.RegisterAsync(client, _factory.Otp);
+
+        using var logout = await client.SendAsync(AuthFlow.Request(HttpMethod.Post, "/api/v1/auth/logout", null, session.AccessToken));
+        var setCookie = CookieHeader(logout);
+
+        logout.StatusCode.Should().Be(HttpStatusCode.NoContent);
+        setCookie.Should().Contain("sendify_refresh_token=");
+        CookieAttribute(setCookie, "path").Should().Be("/api/v1/auth");
+        HasCookieFlag(setCookie, "httponly").Should().BeTrue();
+        CookieAttribute(setCookie, "samesite").Should().BeEquivalentTo("lax");
+        setCookie.Should().MatchRegex("(?i)expires=|max-age=0");
+    }
+
+    [Fact]
+    public async Task Verify_WhenRequestIsHttps_SetsSecureCookie()
+    {
+        using var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost"),
+        });
+        var phone = PhoneFactory.Next();
+        using var sent = await client.PostAsJsonAsync("/api/v1/auth/otp/send", new SendOtpRequest(phone));
+        sent.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        using var verify = await client.PostAsJsonAsync(
+            "/api/v1/auth/otp/verify",
+            new VerifyOtpRequest(phone, _factory.Otp.CodeFor(phone)));
+        var session = await verify.Content.ReadFromJsonAsync<TokenResponse>();
+
+        verify.StatusCode.Should().Be(HttpStatusCode.OK);
+        AssertRefreshCookie(verify, session!.RefreshToken, session.RefreshTokenExpiresAt, secure: true);
+    }
+
+    [Fact]
+    public async Task Cors_WhenOriginIsAllowed_AllowsCredentialsWithoutAWildcard()
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Options, "/api/v1/auth/refresh");
+        request.Headers.TryAddWithoutValidation("Origin", "http://localhost:5173");
+        request.Headers.TryAddWithoutValidation("Access-Control-Request-Method", "POST");
+
+        using var response = await _client.SendAsync(request);
+
+        response.Headers.GetValues("Access-Control-Allow-Origin").Should().Equal("http://localhost:5173");
+        response.Headers.GetValues("Access-Control-Allow-Credentials").Should().Equal("true");
+    }
+
+    private static void AssertRefreshCookie(
+        HttpResponseMessage response,
+        string refreshToken,
+        DateTimeOffset expiresAt,
+        bool secure)
+    {
+        var setCookie = CookieHeader(response);
+        setCookie.Should().Contain($"sendify_refresh_token={refreshToken}");
+        CookieAttribute(setCookie, "path").Should().Be("/api/v1/auth");
+        HasCookieFlag(setCookie, "httponly").Should().BeTrue();
+        CookieAttribute(setCookie, "samesite").Should().BeEquivalentTo("lax");
+        HasCookieFlag(setCookie, "secure").Should().Be(secure);
+
+        var expires = CookieAttribute(setCookie, "expires");
+        DateTimeOffset.Parse(expires).Should().BeCloseTo(expiresAt, TimeSpan.FromSeconds(2));
+    }
+
+    private static string CookieHeader(HttpResponseMessage response)
+    {
+        response.Headers.TryGetValues("Set-Cookie", out var values).Should().BeTrue();
+        return values!.Single(value => value.StartsWith("sendify_refresh_token=", StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static string CookieAttribute(string header, string name)
+    {
+        var parts = header.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        var match = parts.Single(part => part.StartsWith(name + "=", StringComparison.OrdinalIgnoreCase));
+        return match[(name.Length + 1)..];
+    }
+
+    private static bool HasCookieFlag(string header, string name)
+    {
+        var parts = header.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        return parts.Any(part => part.Equals(name, StringComparison.OrdinalIgnoreCase));
     }
 }
