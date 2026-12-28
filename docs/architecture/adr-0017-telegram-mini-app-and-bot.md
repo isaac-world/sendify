@@ -8,7 +8,7 @@
 
 v1 is the web app in `src/sendify-web`. [ADR 0004](adr-0004-web-then-bot-then-native.md) places a Telegram client after that web MVP and before the native Android and iOS apps. Phase 4 now covers two Telegram surfaces: a Mini App that opens the same web screens inside Telegram, and a bot in `src/Sendify.Bot` for chat flows.
 
-The Mini App and the bot are not built yet. `src/Sendify.Bot` is a Worker that stays running and has no Telegram behaviour. The web app has no Telegram WebApp adapter.
+The bot is not built yet. `src/Sendify.Bot` is a Worker that stays running and has no Telegram behaviour. The Mini App shell in `src/sendify-web` detects Telegram, syncs the Parcel Pine theme, applies safe-area insets, and wires `BackButton`. Telegram `initData` verification is still to be built.
 
 Contact after a match stays off-platform. [ADR 0007](adr-0007-off-platform-contact.md) already opens `wa.me` and `t.me` deeplinks and logs a `ContactEvent`.
 
@@ -64,6 +64,6 @@ sequenceDiagram
 
 ## Consequences
 
-- Mini App, bot, API, security, and setup docs are updated when those surfaces land. This ADR records the decision; the routes and the BotFather steps are still to be built.
+- Mini App, bot, API, security, and setup docs are updated when those surfaces land. The Mini App shell is in `src/sendify-web`. `initData` verification, the session bridge, the bot routes, and the BotFather steps are still to be built.
 - Linking a Telegram user id needs a stored association on the Sendify user. That data-model change belongs with the Mini App session work.
 - [ADR 0004](adr-0004-web-then-bot-then-native.md) still orders the web app, then Telegram, then the native apps. Phase 4 is the Mini App and the bot together.

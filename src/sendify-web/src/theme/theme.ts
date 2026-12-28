@@ -1,3 +1,5 @@
+import { readTelegramColorScheme, watchTelegramColorScheme } from '../telegram/webApp.ts'
+
 export const themeStorageKey = 'sendify.theme'
 
 export const themeChoices = ['system', 'light', 'dark'] as const
@@ -34,6 +36,11 @@ export function persistTheme(choice: ThemeChoice): void {
 }
 
 export function prefersDarkScheme(): boolean {
+  const telegramScheme = readTelegramColorScheme()
+  if (telegramScheme) {
+    return telegramScheme === 'dark'
+  }
+
   if (typeof window.matchMedia !== 'function') {
     return false
   }
@@ -65,15 +72,17 @@ export function applyTheme(choice: ThemeChoice, prefersDark = prefersDarkScheme(
 }
 
 export function watchSystemTheme(onChange: () => void): () => void {
+  const stopTelegram = watchTelegramColorScheme(onChange)
+
   if (typeof window.matchMedia !== 'function') {
-    return () => {}
+    return stopTelegram
   }
 
   let media: MediaQueryList
   try {
     media = window.matchMedia(darkSchemeQuery)
   } catch {
-    return () => {}
+    return stopTelegram
   }
 
   const listener = () => {
@@ -82,5 +91,6 @@ export function watchSystemTheme(onChange: () => void): () => void {
   media.addEventListener('change', listener)
   return () => {
     media.removeEventListener('change', listener)
+    stopTelegram()
   }
 }

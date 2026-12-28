@@ -5,6 +5,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 
 import { useAuthStore } from '../stores/authStore.ts'
 import { useUiStore } from '../stores/uiStore.ts'
+import { TelegramMiniApp } from '../telegram/TelegramMiniApp.tsx'
 import { applyTheme, watchSystemTheme } from '../theme/theme.ts'
 import { BrandMark } from '../ui/BrandMark.tsx'
 import { iconButtonClass, navLinkClass, popupClass } from '../ui/classes.ts'
@@ -142,12 +143,18 @@ export function RootLayout() {
   }, [])
 
   if (!ready) {
-    return <main aria-busy="true" className="min-h-svh bg-paper" />
+    return (
+      <>
+        <TelegramMiniApp />
+        <main aria-busy="true" className="app-shell bg-paper" />
+      </>
+    )
   }
 
   return (
-    <div className="min-h-svh bg-paper font-sans text-ink">
-      <header className="border-b border-line">
+    <div className="app-shell bg-paper font-sans text-ink">
+      <TelegramMiniApp />
+      <header className="app-header border-b border-line">
         <div className="flex h-16 w-full items-center gap-1 ps-3 pe-3 min-[840px]:ps-4 min-[840px]:pe-4">
           <Logo />
           {authChrome ? null : wide ? (
@@ -164,7 +171,7 @@ export function RootLayout() {
           </div>
         </div>
       </header>
-      <main className="ms-auto me-auto w-full max-w-3xl ps-4 pe-4 py-6 min-[840px]:ps-6 min-[840px]:pe-6">
+      <main className="app-main ms-auto me-auto w-full max-w-3xl ps-4 pe-4 py-6 min-[840px]:ps-6 min-[840px]:pe-6">
         <Outlet />
       </main>
     </div>
