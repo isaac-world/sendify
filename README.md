@@ -215,7 +215,7 @@ The dev server is [http://localhost:5173](http://localhost:5173) and proxies `/a
 dotnet test Sendify.slnx
 ```
 
-Pull requests to `main` run `.github/workflows/pr.yml`. The jobs are `backend build and lint`, `backend tests`, and `web lint and build`. `backend tests` runs `dotnet test Sendify.slnx`. That command includes the xUnit and Reqnroll suites and the API tests, which start PostgreSQL with Testcontainers (`postgres:16.15-alpine`). Docker must be running for those API tests. The web job runs `npm run lint`, `npm test`, and `npm run build`. Branch protection on `main` requires `backend build and lint` and `web lint and build`. No Playwright project is in the tree, and no workflow runs on a push to `main`.
+Pull requests to `main` run `.github/workflows/pr.yml`. The jobs are `backend build and lint`, `backend tests`, `web lint and build`, and `web e2e`. `backend tests` runs `dotnet test Sendify.slnx`. That command includes the xUnit and Reqnroll suites and the API tests, which start PostgreSQL with Testcontainers (`postgres:16.15-alpine`). Docker must be running for those API tests. The web job runs `npm run lint`, `npm test`, and `npm run build`. The `web e2e` job runs `npm run test:e2e` in Chromium against PostgreSQL, the Development API, and the Vite app. Branch protection on `main` requires `backend build and lint` and `web lint and build`. No workflow runs on a push to `main`.
 
 ## Phase 1 behaviour
 

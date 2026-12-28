@@ -43,6 +43,8 @@ Leave the variable empty to use the proxy. Use `http://localhost:8080` when the 
 
 The API allows 3 codes per phone per hour. The third wrong code locks that code. A fourth send in the same hour returns 429 `otp.rate_limited`. Outside Development, send returns 503 `otp.delivery_unavailable` until an SMS provider is configured.
 
+Playwright covers the same path. From this folder, `npx playwright install chromium` and `npm run test:e2e`. The suite starts the API in Development and reads the OTP from the Development log. Set `E2E_BASE_URL` to target another origin, and set `E2E_OTP_LOG_PATH` to that environment's Development log. Details are in [local development](../../docs/guides/local-development.md).
+
 The same phone and code create an account or sign in an existing account. The send response is the same in both cases. There is no separate login route. After **Sign out**, enter the same number and a new code from the API log. `POST /api/v1/auth/refresh` continues a session that this browser tab already has.
 
 ## Scripts
@@ -51,6 +53,7 @@ The same phone and code create an account or sign in an existing account. The se
 | --- | --- |
 | `npm run dev` | Vite on port 5173, with `/api` proxied to port 5048. |
 | `npm test` | Vitest. Component tests cover the auth screens. |
+| `npm run test:e2e` | Playwright registration tests in Chromium. Starts the local API and Vite unless `E2E_BASE_URL` is set. |
 | `npm run lint` | oxlint, a check that every English translation key exists in each other locale, then `tokens:check`. |
 | `npm run tokens:generate` | Writes `src/styles/tokens.generated.css` from `design/tokens.json`. |
 | `npm run tokens:check` | Fails when the generated token CSS is missing or stale. |

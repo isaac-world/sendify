@@ -60,9 +60,9 @@ Feature: Matching trips to send requests
 
 ### 7.4 E2E Tests
 
-- Web: Playwright + TypeScript. This is the web end-to-end layer only. It does not replace Reqnroll domain specs, and Reqnroll does not replace Playwright.
+- Web: Playwright + TypeScript. This is the web end-to-end layer only. It does not replace Reqnroll domain specs, and Reqnroll does not replace Playwright. Tests live in `src/sendify-web/e2e/`. Run them with `npm run test:e2e`.
 - Mobile: Compose UI Test / Espresso (Android) and XCUITest (iOS), or Appium (decided per platform capacity)
-- E2E tests are planned for the `main` branch pipeline, not for pull requests. No Playwright tests and no Playwright workflow are in the repository yet
+- Pull requests to `main` run the Chromium Playwright job in `.github/workflows/pr.yml`. The default target is the local CI stack. `E2E_BASE_URL` can point the same suite at staging once that environment exists.
 
 ### 7.5 Test Naming Convention
 

@@ -77,7 +77,7 @@ A pull request that adds, removes, or renames a doc updates this index in the sa
 | --- | --- |
 | [Web app](../../src/sendify-web/README.md) | How to run the Vite app, sign in, and switch language |
 | [Reqnroll features](../../tests/Sendify.Application.Tests/Features/README.md) | The feature files `dotnet test` runs |
-| [Web end-to-end tests](../../tests/Sendify.E2E.Tests/README.md) | Playwright is planned and not in the tree yet |
+| [Web end-to-end tests](../../tests/Sendify.E2E.Tests/README.md) | Playwright lives in `src/sendify-web/e2e` and runs with `npm run test:e2e` |
 
 ## Open, so there is no ADR yet
 

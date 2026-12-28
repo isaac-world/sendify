@@ -488,6 +488,8 @@ dist/
 test-results/
 playwright-report/
 blob-report/
+playwright/.cache/
+src/sendify-web/e2e/.otp-api.log
 
 # Local tool and test output
 TestResults/

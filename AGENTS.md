@@ -64,6 +64,7 @@ npm ci
 npm run lint
 npm test
 npm run build
+npm run test:e2e
 ```
 
 Setup: [onboarding](docs/guides/onboarding.md) and the [README](README.md). Coverage, naming, and Reqnroll-before-implementation: [conventions](docs/guides/conventions.md).
