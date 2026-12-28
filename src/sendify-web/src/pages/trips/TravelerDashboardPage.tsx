@@ -283,26 +283,34 @@ function TripCard({
       ) : null}
       {expired && !cancelled ? <p className={quietTextClass}>{t('traveler.expiredHint')}</p> : null}
       {cancelled ? <p className={quietTextClass}>{t('traveler.cancelledNote')}</p> : null}
-      {canManage ? (
-        <div className="flex flex-col gap-3 min-[600px]:flex-row">
-          <button
-            type="button"
-            className={`${secondaryButtonClass} w-full min-[600px]:w-fit`}
-            disabled={toggleDisabled}
-            onClick={onToggle}
-          >
-            {trip.status === 'Active' ? t('traveler.markOccupied') : t('traveler.markActive')}
-          </button>
-          <button
-            type="button"
-            className={`${secondaryButtonClass} w-full min-[600px]:w-fit`}
-            disabled={pending}
-            onClick={onCancel}
-          >
-            {t('traveler.cancel')}
-          </button>
-        </div>
-      ) : null}
+      <div className="flex flex-col gap-3 min-[600px]:flex-row">
+        <Link
+          to={`/traveler/trips/${trip.id}/matches`}
+          className={`${secondaryButtonClass} w-full min-[600px]:w-fit`}
+        >
+          {t('traveler.viewMatches')}
+        </Link>
+        {canManage ? (
+          <>
+            <button
+              type="button"
+              className={`${secondaryButtonClass} w-full min-[600px]:w-fit`}
+              disabled={toggleDisabled}
+              onClick={onToggle}
+            >
+              {trip.status === 'Active' ? t('traveler.markOccupied') : t('traveler.markActive')}
+            </button>
+            <button
+              type="button"
+              className={`${secondaryButtonClass} w-full min-[600px]:w-fit`}
+              disabled={pending}
+              onClick={onCancel}
+            >
+              {t('traveler.cancel')}
+            </button>
+          </>
+        ) : null}
+      </div>
     </article>
   )
 }
