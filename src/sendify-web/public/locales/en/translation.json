@@ -96,15 +96,49 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "body": "This page is a placeholder. The traveler dashboard and the sender dashboard are not in this version.",
+    "body": "Choose traveler mode to manage trips, or sender mode to post a send request.",
     "linksLabel": "Placeholder pages",
-    "travelerLink": "Traveler placeholder",
+    "travelerLink": "Traveler dashboard",
     "senderLink": "Sender placeholder"
   },
   "traveler": {
-    "title": "Traveler",
-    "body": "Post a trip with your route, date, and capacity. The traveler dashboard is not in this version.",
-    "postTripLink": "Post a trip"
+    "mode": "Traveler",
+    "title": "My trips",
+    "body": "Manage the trips you posted. Occupied hides a trip from senders. Cancelled cannot be undone.",
+    "postTrip": "Post a trip",
+    "loading": "Loading your trips.",
+    "slow": "This is taking longer than usual. Keep this page open.",
+    "emptyTitle": "No trips yet",
+    "emptyBody": "Post a trip so senders on the same route can find you.",
+    "errorTitle": "Trips could not be loaded",
+    "errorBody": "Check your connection and try again.",
+    "offlineTitle": "You are offline",
+    "offlineBody": "Reconnect and try again.",
+    "retry": "Retry",
+    "listLabel": "Your trips",
+    "date": "Travel date",
+    "capacity": "Capacity",
+    "price": "Price",
+    "channels": "Contact channels",
+    "notes": "Notes",
+    "status": {
+      "Active": "Active",
+      "Occupied": "Occupied",
+      "Cancelled": "Cancelled"
+    },
+    "expired": "Expired",
+    "expiredHint": "This trip is past its expiry. Senders cannot match it.",
+    "markOccupied": "Mark occupied",
+    "markActive": "Mark active",
+    "cancel": "Cancel trip",
+    "cancelTitle": "Cancel this trip?",
+    "cancelBody": "Cancellation is permanent. This trip cannot return to Active or Occupied.",
+    "cancelConfirm": "Cancel trip",
+    "cancelKeep": "Keep trip",
+    "cancelDismiss": "Close cancellation confirmation",
+    "cancelling": "Cancelling trip",
+    "cancelledNote": "This trip is cancelled.",
+    "statusNetwork": "The trip status could not be updated. Check your connection and try again."
   },
   "sender": {
     "title": "Sender",
@@ -164,7 +198,13 @@
       "contact_channels_required": "Choose at least one contact channel.",
       "contact_channel_invalid": "Choose a valid contact channel.",
       "email_required": "Enter an email address.",
-      "notes_too_long": "Notes must be 2000 characters or fewer."
+      "notes_too_long": "Notes must be 2000 characters or fewer.",
+      "traveler_required": "Traveler is required.",
+      "traveler_not_found": "Traveler was not found.",
+      "not_found": "Trip was not found.",
+      "not_owner": "Only the traveler who posted the trip can change it.",
+      "invalid_status_transition": "That status change is not allowed.",
+      "status_change_invalid": "Status change is not a known value."
     },
     "city": {
       "too_long": "City names must be 120 characters or fewer."

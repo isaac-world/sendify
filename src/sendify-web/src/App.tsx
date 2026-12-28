@@ -7,7 +7,8 @@ import { PhoneEntryPage } from './pages/auth/PhoneEntryPage.tsx'
 import { AboutPage } from './pages/AboutPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
-import { DashboardPlaceholder, SenderPlaceholder, TravelerPlaceholder } from './pages/placeholders.tsx'
+import { DashboardPlaceholder, SenderPlaceholder } from './pages/placeholders.tsx'
+import { TravelerDashboardPage } from './pages/trips/TravelerDashboardPage.tsx'
 import { TripPostingPage } from './pages/trips/TripPostingPage.tsx'
 
 export function AppRoutes() {
@@ -22,7 +23,7 @@ export function AppRoutes() {
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route path="dashboard" element={<DashboardPlaceholder />} />
-          <Route path="traveler" element={<TravelerPlaceholder />} />
+          <Route path="traveler" element={<TravelerDashboardPage />} />
           <Route path="traveler/trips/new" element={<TripPostingPage />} />
           <Route path="sender" element={<SenderPlaceholder />} />
         </Route>

@@ -96,15 +96,49 @@
   },
   "dashboard": {
     "title": "Pano",
-    "body": "Bu sayfa bir yer tutucudur. Gezgin panosu ve gönderen panosu bu sürümde yoktur.",
+    "body": "Yolculukları yönetmek için gezgin modunu, gönderi isteği için gönderen modunu seçin.",
     "linksLabel": "Yer tutucu sayfalar",
-    "travelerLink": "Gezgin yer tutucusu",
+    "travelerLink": "Gezgin panosu",
     "senderLink": "Gönderen yer tutucusu"
   },
   "traveler": {
-    "title": "Gezgin",
-    "body": "Rota, tarih ve kapasite ile bir yolculuk yayınlayın. Gezgin panosu bu sürümde yoktur.",
-    "postTripLink": "Yolculuk yayınla"
+    "mode": "Gezgin",
+    "title": "Yolculuklarım",
+    "body": "Yayınladığınız yolculukları yönetin. Dolu durumu yolculuğu gönderenlerden gizler. İptal geri alınamaz.",
+    "postTrip": "Yolculuk yayınla",
+    "loading": "Yolculuklarınız yükleniyor.",
+    "slow": "Bu işlem her zamankinden uzun sürüyor. Bu sayfayı açık tutun.",
+    "emptyTitle": "Henüz yolculuk yok",
+    "emptyBody": "Aynı rotadaki gönderenlerin sizi bulabilmesi için bir yolculuk yayınlayın.",
+    "errorTitle": "Yolculuklar yüklenemedi",
+    "errorBody": "Bağlantınızı kontrol edin ve yeniden deneyin.",
+    "offlineTitle": "Çevrimdışısınız",
+    "offlineBody": "Yeniden bağlanın ve tekrar deneyin.",
+    "retry": "Yeniden dene",
+    "listLabel": "Yolculuklarınız",
+    "date": "Yolculuk tarihi",
+    "capacity": "Kapasite",
+    "price": "Fiyat",
+    "channels": "İletişim kanalları",
+    "notes": "Notlar",
+    "status": {
+      "Active": "Aktif",
+      "Occupied": "Dolu",
+      "Cancelled": "İptal edildi"
+    },
+    "expired": "Süresi doldu",
+    "expiredHint": "Bu yolculuğun süresi doldu. Gönderenler onu eşleştiremez.",
+    "markOccupied": "Dolu olarak işaretle",
+    "markActive": "Aktif yap",
+    "cancel": "Yolculuğu iptal et",
+    "cancelTitle": "Bu yolculuk iptal edilsin mi?",
+    "cancelBody": "İptal kalıcıdır. Bu yolculuk Aktif veya Dolu durumuna dönemez.",
+    "cancelConfirm": "Yolculuğu iptal et",
+    "cancelKeep": "Yolculuğu koru",
+    "cancelDismiss": "İptal onayını kapat",
+    "cancelling": "Yolculuk iptal ediliyor",
+    "cancelledNote": "Bu yolculuk iptal edildi.",
+    "statusNetwork": "Yolculuk durumu güncellenemedi. Bağlantınızı kontrol edin ve yeniden deneyin."
   },
   "sender": {
     "title": "Gönderen",
@@ -164,7 +198,13 @@
       "contact_channels_required": "En az bir iletişim kanalı seçin.",
       "contact_channel_invalid": "Geçerli bir iletişim kanalı seçin.",
       "email_required": "Bir e-posta adresi girin.",
-      "notes_too_long": "Notlar en fazla 2000 karakter olabilir."
+      "notes_too_long": "Notlar en fazla 2000 karakter olabilir.",
+      "traveler_required": "Gezgin gerekli.",
+      "traveler_not_found": "Gezgin bulunamadı.",
+      "not_found": "Yolculuk bulunamadı.",
+      "not_owner": "Yolculuğu yalnızca onu yayınlayan gezgin değiştirebilir.",
+      "invalid_status_transition": "Bu durum değişikliğine izin verilmez.",
+      "status_change_invalid": "Durum değişikliği bilinen bir değer değil."
     },
     "city": {
       "too_long": "Şehir adları en fazla 120 karakter olabilir."

@@ -42,17 +42,6 @@ export function DashboardPlaceholder() {
   )
 }
 
-export function TravelerPlaceholder() {
-  const { t } = useTranslation()
-  return (
-    <Placeholder title={t('traveler.title')} body={t('traveler.body')}>
-      <Link to="/traveler/trips/new" className={navLinkClass}>
-        {t('traveler.postTripLink')}
-      </Link>
-    </Placeholder>
-  )
-}
-
 export function SenderPlaceholder() {
   const { t } = useTranslation()
   return <Placeholder title={t('sender.title')} body={t('sender.body')} />

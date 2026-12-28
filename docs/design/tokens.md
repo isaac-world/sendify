@@ -131,7 +131,7 @@ Do not edit `tokens.generated.css` by hand. Change `design/tokens.json`, regener
 ## Components that use the tokens
 
 - One theme listbox and one language listbox on the trailing side of the app bar. Theme choices are System, Light, and Dark. Each language uses its own name (endonym). No flags.
-- On narrow viewports the Home / About / Dashboard links collapse into one menu so the bar stays a single row. The theme and language controls stay icon buttons there so the row does not wrap.
+- On narrow viewports the Home / About / Dashboard links collapse into one menu so the bar stays a single row. The logo keeps the Folded Pin mark and hides the Sendify wordmark. The theme and language controls stay icon buttons there so the row does not wrap.
 - Sign-in screens keep the logo, the theme control, and the language menu only.
 - The phone country and number fields share height, radius, and border. From a 600px-wide viewport they sit side by side, with the calling code as a prefix.
 - The verification code stays one field (`type=text`, `inputMode=numeric`, `autocomplete=one-time-code`, 6 characters, at least 16px type). Resend waits 30 seconds on this screen. The server still allows 3 codes per hour.

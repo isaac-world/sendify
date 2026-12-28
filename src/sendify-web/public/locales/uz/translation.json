@@ -96,15 +96,49 @@
   },
   "dashboard": {
     "title": "Panel",
-    "body": "Bu sahifa vaqtincha. Sayohatchi paneli va yuboruvchi paneli bu versiyada yoʻq.",
+    "body": "Sayohatlarni boshqarish uchun sayohatchi rejimini, yuborish so‘rovi uchun yuboruvchi rejimini tanlang.",
     "linksLabel": "Vaqtinchalik sahifalar",
-    "travelerLink": "Sayohatchi sahifasi",
+    "travelerLink": "Sayohatchi paneli",
     "senderLink": "Yuboruvchi sahifasi"
   },
   "traveler": {
-    "title": "Sayohatchi",
-    "body": "Marshrut, sana va sig‘im bilan sayohat eʼlon qiling. Sayohatchi paneli bu versiyada yoʻq.",
-    "postTripLink": "Sayohat eʼlon qilish"
+    "mode": "Sayohatchi",
+    "title": "Sayohatlarim",
+    "body": "E’lon qilgan sayohatlaringizni boshqaring. Band holati sayohatni yuboruvchilardan yashiradi. Bekor qilishni qaytarib bo‘lmaydi.",
+    "postTrip": "Sayohat e’lon qilish",
+    "loading": "Sayohatlaringiz yuklanmoqda.",
+    "slow": "Bu odatdagidan uzoqroq davom etmoqda. Sahifani ochiq qoldiring.",
+    "emptyTitle": "Hali sayohat yo‘q",
+    "emptyBody": "Xuddi shu marshrutdagi yuboruvchilar sizni topishi uchun sayohat e’lon qiling.",
+    "errorTitle": "Sayohatlar yuklanmadi",
+    "errorBody": "Ulanishni tekshiring va qayta urinib ko‘ring.",
+    "offlineTitle": "Siz oflaynsiz",
+    "offlineBody": "Qayta ulaning va yana urinib ko‘ring.",
+    "retry": "Qayta urinish",
+    "listLabel": "Sayohatlaringiz",
+    "date": "Sayohat sanasi",
+    "capacity": "Sig‘im",
+    "price": "Narx",
+    "channels": "Aloqa kanallari",
+    "notes": "Izohlar",
+    "status": {
+      "Active": "Faol",
+      "Occupied": "Band",
+      "Cancelled": "Bekor qilingan"
+    },
+    "expired": "Muddati o‘tgan",
+    "expiredHint": "Bu sayohat muddati o‘tgan. Yuboruvchilar uni moslashtira olmaydi.",
+    "markOccupied": "Band deb belgilash",
+    "markActive": "Faol qilish",
+    "cancel": "Sayohatni bekor qilish",
+    "cancelTitle": "Bu sayohat bekor qilinsinmi?",
+    "cancelBody": "Bekor qilish doimiydir. Bu sayohat Faol yoki Band holatiga qayta olmaydi.",
+    "cancelConfirm": "Sayohatni bekor qilish",
+    "cancelKeep": "Sayohatni saqlash",
+    "cancelDismiss": "Bekor qilish tasdig‘ini yopish",
+    "cancelling": "Sayohat bekor qilinmoqda",
+    "cancelledNote": "Bu sayohat bekor qilingan.",
+    "statusNetwork": "Sayohat holati yangilanmadi. Ulanishni tekshiring va qayta urinib ko‘ring."
   },
   "sender": {
     "title": "Yuboruvchi",
@@ -164,7 +198,13 @@
       "contact_channels_required": "Kamida bitta aloqa kanalini tanlang.",
       "contact_channel_invalid": "To‘g‘ri aloqa kanalini tanlang.",
       "email_required": "Email manzilini kiriting.",
-      "notes_too_long": "Izohlar 2000 belgidan oshmasligi kerak."
+      "notes_too_long": "Izohlar 2000 belgidan oshmasligi kerak.",
+      "traveler_required": "Sayohatchi talab qilinadi.",
+      "traveler_not_found": "Sayohatchi topilmadi.",
+      "not_found": "Sayohat topilmadi.",
+      "not_owner": "Sayohatni faqat uni e’lon qilgan sayohatchi o‘zgartira oladi.",
+      "invalid_status_transition": "Bu holat o‘zgarishiga ruxsat berilmaydi.",
+      "status_change_invalid": "Holat o‘zgarishi noma’lum."
     },
     "city": {
       "too_long": "Shahar nomi 120 belgidan oshmasligi kerak."

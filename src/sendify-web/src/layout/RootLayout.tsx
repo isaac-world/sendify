@@ -90,9 +90,14 @@ function Logo() {
   const { t } = useTranslation()
 
   return (
-    <NavLink to="/" end className={`shrink-0 gap-2 text-body font-semibold ${navLinkClass}`}>
+    <NavLink
+      to="/"
+      end
+      aria-label={t('app.name')}
+      className={`shrink-0 gap-2 text-body font-semibold ${navLinkClass}`}
+    >
       <BrandMark />
-      {t('app.name')}
+      <span className="hidden min-[840px]:inline">{t('app.name')}</span>
     </NavLink>
   )
 }

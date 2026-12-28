@@ -2,7 +2,7 @@ import { fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { postTrip } from '../../api/endpoints.ts'
+import { listMyTrips, postTrip } from '../../api/endpoints.ts'
 import { ApiRequestError } from '../../api/errors.ts'
 import type { TripResponse } from '../../api/types.ts'
 import i18n, { localeStorageKey } from '../../i18n/index.ts'
@@ -15,6 +15,7 @@ vi.mock('../../api/endpoints.ts', async (importOriginal) => {
   return {
     ...actual,
     postTrip: vi.fn(),
+    listMyTrips: vi.fn(),
   }
 })
 
@@ -69,14 +70,17 @@ describe('trip posting form', () => {
     useAuthStore.setState({ status: 'authenticated', session: sessionFixture(), pendingOtp: null })
     vi.mocked(postTrip).mockReset()
     vi.mocked(postTrip).mockResolvedValue(postedTrip)
+    vi.mocked(listMyTrips).mockReset()
+    vi.mocked(listMyTrips).mockResolvedValue([])
     Object.defineProperty(navigator, 'onLine', { configurable: true, value: true })
   })
 
-  it('links from the traveler placeholder to the posting form', async () => {
+  it('links from the traveler dashboard to the posting form', async () => {
     const user = userEvent.setup()
     renderApp('/traveler')
 
-    await user.click(await screen.findByRole('link', { name: 'Post a trip' }))
+    expect(await screen.findByRole('heading', { name: 'No trips yet' })).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: 'Post a trip' }))
     expect(await screen.findByRole('heading', { name: 'Post a trip' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Post trip' })).toHaveClass('bg-accent')
   })

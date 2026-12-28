@@ -96,15 +96,49 @@
   },
   "dashboard": {
     "title": "Panel",
-    "body": "Bu səhifə müvəqqətidir. Səyahətçi paneli və göndərən paneli bu versiyada yoxdur.",
+    "body": "Səfərləri idarə etmək üçün səyahətçi rejimini, göndəriş sorğusu üçün göndərən rejimini seçin.",
     "linksLabel": "Müvəqqəti səhifələr",
-    "travelerLink": "Səyahətçi səhifəsi",
+    "travelerLink": "Səyahətçi paneli",
     "senderLink": "Göndərən səhifəsi"
   },
   "traveler": {
-    "title": "Səyahətçi",
-    "body": "Marşrut, tarix və tutum ilə səfər elan edin. Səyahətçi paneli bu versiyada yoxdur.",
-    "postTripLink": "Səfər elan et"
+    "mode": "Səyahətçi",
+    "title": "Səfərlərim",
+    "body": "Elan etdiyiniz səfərləri idarə edin. Məşğul statusu səfəri göndərənlərdən gizlədir. Ləğv geri qaytarılmır.",
+    "postTrip": "Səfər elan et",
+    "loading": "Səfərləriniz yüklənir.",
+    "slow": "Bu, adətən olduğundan daha uzun çəkir. Bu səhifəni açıq saxlayın.",
+    "emptyTitle": "Hələ səfər yoxdur",
+    "emptyBody": "Eyni marşrutdakı göndərənlərin sizi tapa bilməsi üçün səfər elan edin.",
+    "errorTitle": "Səfərlər yüklənmədi",
+    "errorBody": "Bağlantını yoxlayın və yenidən cəhd edin.",
+    "offlineTitle": "İnternet bağlantınız yoxdur",
+    "offlineBody": "Yenidən qoşulun və cəhd edin.",
+    "retry": "Yenidən cəhd et",
+    "listLabel": "Səfərləriniz",
+    "date": "Səfər tarixi",
+    "capacity": "Tutum",
+    "price": "Qiymət",
+    "channels": "Əlaqə kanalları",
+    "notes": "Qeydlər",
+    "status": {
+      "Active": "Aktiv",
+      "Occupied": "Məşğul",
+      "Cancelled": "Ləğv edilib"
+    },
+    "expired": "Vaxtı bitib",
+    "expiredHint": "Bu səfərin vaxtı bitib. Göndərənlər onu uyğunlaşdıra bilməz.",
+    "markOccupied": "Məşğul et",
+    "markActive": "Aktiv et",
+    "cancel": "Səfəri ləğv et",
+    "cancelTitle": "Bu səfər ləğv edilsin?",
+    "cancelBody": "Ləğv daimidir. Bu səfər Aktiv və ya Məşğul statusuna qayıda bilməz.",
+    "cancelConfirm": "Səfəri ləğv et",
+    "cancelKeep": "Səfəri saxla",
+    "cancelDismiss": "Ləğv təsdiqini bağla",
+    "cancelling": "Səfər ləğv olunur",
+    "cancelledNote": "Bu səfər ləğv edilib.",
+    "statusNetwork": "Səfər statusu yenilənmədi. Bağlantını yoxlayın və yenidən cəhd edin."
   },
   "sender": {
     "title": "Göndərən",
@@ -164,7 +198,13 @@
       "contact_channels_required": "Ən azı bir əlaqə kanalı seçin.",
       "contact_channel_invalid": "Düzgün əlaqə kanalı seçin.",
       "email_required": "E-poçt ünvanını daxil edin.",
-      "notes_too_long": "Qeydlər 2000 simvoldan çox olmamalıdır."
+      "notes_too_long": "Qeydlər 2000 simvoldan çox olmamalıdır.",
+      "traveler_required": "Səyahətçi tələb olunur.",
+      "traveler_not_found": "Səyahətçi tapılmadı.",
+      "not_found": "Səfər tapılmadı.",
+      "not_owner": "Səfəri yalnız onu elan edən səyahətçi dəyişə bilər.",
+      "invalid_status_transition": "Bu status dəyişikliyinə icazə verilmir.",
+      "status_change_invalid": "Status dəyişikliyi məlum deyil."
     },
     "city": {
       "too_long": "Şəhər adı 120 simvoldan çox olmamalıdır."
