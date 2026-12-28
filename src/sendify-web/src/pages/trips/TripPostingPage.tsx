@@ -11,9 +11,7 @@ import { formatMoney, formatTravelDate, todayInBaku } from '../../trips/dates.ts
 import {
   contactChannels,
   emptyTripForm,
-  isLaunchCountry,
   isTripCurrency,
-  launchCountries,
   parcelTypes,
   toPostTripBody,
   tripCurrencies,
@@ -24,6 +22,7 @@ import {
   type TripFormValues,
 } from '../../trips/tripForm.ts'
 import { CityAutocomplete } from '../../ui/CityAutocomplete.tsx'
+import { CountrySelect } from '../../ui/CountrySelect.tsx'
 import {
   cardClass,
   choiceRowClass,
@@ -224,6 +223,7 @@ export function TripPostingPage() {
             value={values.fromCountry}
             error={fieldErrors.fromCountry}
             locale={locale}
+            countryLabelKey={(code) => `tripPost.countries.${code}`}
             onChange={(value) => {
               update('fromCountry', value)
             }}
@@ -245,6 +245,7 @@ export function TripPostingPage() {
             value={values.toCountry}
             error={fieldErrors.toCountry}
             locale={locale}
+            countryLabelKey={(code) => `tripPost.countries.${code}`}
             onChange={(value) => {
               update('toCountry', value)
             }}
@@ -517,57 +518,6 @@ export function TripPostingPage() {
         {t('tripPost.backToTraveler')}
       </Link>
     </section>
-  )
-}
-
-function CountrySelect({
-  id,
-  label,
-  value,
-  error,
-  locale,
-  onChange,
-}: {
-  id: string
-  label: string
-  value: string
-  error?: string
-  locale: string
-  onChange: (value: string) => void
-}) {
-  const { t } = useTranslation()
-  const errorId = `${id}-error`
-
-  return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-label">
-        {label}
-      </label>
-      <select
-        id={id}
-        className={fieldClass}
-        value={value}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-        onChange={(event) => {
-          onChange(isLaunchCountry(event.target.value) ? event.target.value : '')
-        }}
-      >
-        {launchCountries
-          .map((code) => ({ code, label: t(`tripPost.countries.${code}`) }))
-          .sort((left, right) => left.label.localeCompare(right.label, locale))
-          .map((item) => (
-            <option key={item.code} value={item.code}>
-              {item.label}
-            </option>
-          ))}
-      </select>
-      {error ? (
-        <p id={errorId} className="text-danger">
-          {error}
-        </p>
-      ) : null}
-    </div>
   )
 }
 

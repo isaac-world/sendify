@@ -142,7 +142,60 @@
   },
   "sender": {
     "title": "Sender",
-    "body": "This page is a placeholder. Posting a send request is not in this version."
+    "body": "Post a send request with your route, deadline, and parcel details. The list of your requests is not in this version.",
+    "postRequestLink": "Post a send request",
+    "posted": "Send request posted. Travelers on the same route can match it."
+  },
+  "sendRequest": {
+    "mode": "Sender",
+    "title": "Post a send request",
+    "body": "Enter the route, deadline, parcel type, and weight. Dimensions and notes are optional.",
+    "routeLegend": "Route",
+    "fromCity": "Origin city",
+    "toCity": "Destination city",
+    "fromCountry": "Origin country",
+    "toCountry": "Destination country",
+    "cityHint": "Start typing a city name. You can also enter a city that is not in the list.",
+    "deadline": "Deadline",
+    "deadlineHint": "Choose today or a later date. A traveler must arrive on or before this date.",
+    "parcelType": "Parcel type",
+    "parcelTypeHint": "Choose one type.",
+    "parcel": {
+      "Documents": "Documents",
+      "Electronics": "Electronics",
+      "Clothing": "Clothing",
+      "Food": "Food",
+      "Fragile": "Fragile"
+    },
+    "weight": "Weight",
+    "weightUnit": "kg",
+    "dimensionsLegend": "Dimensions",
+    "dimensionsHint": "Optional. If you enter one side, enter length, width, and height.",
+    "length": "Length",
+    "width": "Width",
+    "height": "Height",
+    "dimensionUnit": "cm",
+    "notes": "Notes",
+    "notesHint": "Add restrictions or other details. Optional.",
+    "submit": "Post send request",
+    "submitting": "Posting send request",
+    "loading": "Posting your send request.",
+    "slow": "This is taking longer than usual. Keep this page open.",
+    "offline": "You appear to be offline. Reconnect and try again.",
+    "network": "The send request could not be posted. Check your connection and try again.",
+    "formError": "Check the highlighted fields and try again.",
+    "backToSender": "Back to sender",
+    "countries": {
+      "AZ": "Azerbaijan",
+      "GE": "Georgia",
+      "KZ": "Kazakhstan",
+      "PL": "Poland",
+      "RU": "Russia",
+      "TR": "Turkey",
+      "TM": "Turkmenistan",
+      "UA": "Ukraine",
+      "UZ": "Uzbekistan"
+    }
   },
   "errors": {
     "network": "The service could not be reached.",
@@ -211,6 +264,23 @@
     },
     "email": {
       "invalid": "Enter a valid email address."
+    },
+    "send_request": {
+      "from_city_required": "Enter an origin city.",
+      "to_city_required": "Enter a destination city.",
+      "from_country_required": "Choose an origin country.",
+      "to_country_required": "Choose a destination country.",
+      "country_invalid": "Choose a valid country.",
+      "deadline_required": "Enter a deadline.",
+      "deadline_in_past": "The deadline cannot be in the past.",
+      "parcel_type_required": "Choose a parcel type.",
+      "parcel_type_invalid": "Choose a valid parcel type.",
+      "weight_required": "Enter the parcel weight in kilograms.",
+      "weight_invalid": "The parcel weight must be greater than 0.",
+      "dimensions_invalid": "Enter length, width, and height greater than 0, or leave all three blank.",
+      "notes_too_long": "Notes must be 2000 characters or fewer.",
+      "sender_required": "Sign in to post a send request.",
+      "sender_not_found": "Your account could not be found. Sign in again."
     }
   },
   "theme": {

@@ -142,7 +142,60 @@
   },
   "sender": {
     "title": "Yuboruvchi",
-    "body": "Bu sahifa vaqtincha. Yuborish soʻrovi bu versiyada yoʻq."
+    "body": "Marshrut, muddat va posilka tafsilotlari bilan yuborish soʻrovini eʼlon qiling. Soʻrovlaringiz roʻyxati bu versiyada yoʻq.",
+    "postRequestLink": "Yuborish soʻrovini eʼlon qilish",
+    "posted": "Yuborish soʻrovi eʼlon qilindi. Xuddi shu marshrutdagi sayohatchilar uni moslashtira oladi."
+  },
+  "sendRequest": {
+    "mode": "Yuboruvchi",
+    "title": "Yuborish soʻrovini eʼlon qilish",
+    "body": "Marshrut, muddat, posilka turi va vaznni kiriting. Oʻlchamlar va izohlar ixtiyoriy.",
+    "routeLegend": "Marshrut",
+    "fromCity": "Jo‘nash shahri",
+    "toCity": "Manzil shahri",
+    "fromCountry": "Jo‘nash mamlakati",
+    "toCountry": "Manzil mamlakati",
+    "cityHint": "Shahar nomini yozishni boshlang. Ro‘yxatda yo‘q shaharni ham kiritishingiz mumkin.",
+    "deadline": "Muddat",
+    "deadlineHint": "Bugungi yoki keyinroq sanani tanlang. Sayohatchi shu sanada yoki undan oldin yetib kelishi kerak.",
+    "parcelType": "Posilka turi",
+    "parcelTypeHint": "Bitta turni tanlang.",
+    "parcel": {
+      "Documents": "Hujjatlar",
+      "Electronics": "Elektronika",
+      "Clothing": "Kiyim",
+      "Food": "Oziq-ovqat",
+      "Fragile": "Mo‘rt"
+    },
+    "weight": "Vazn",
+    "weightUnit": "kg",
+    "dimensionsLegend": "Oʻlchamlar",
+    "dimensionsHint": "Ixtiyoriy. Bitta tomonni kiritsangiz, uzunlik, kenglik va balandlikni kiriting.",
+    "length": "Uzunlik",
+    "width": "Kenglik",
+    "height": "Balandlik",
+    "dimensionUnit": "sm",
+    "notes": "Izohlar",
+    "notesHint": "Cheklovlar yoki boshqa tafsilotlarni qo‘shing. Ixtiyoriy.",
+    "submit": "Soʻrovni eʼlon qilish",
+    "submitting": "Soʻrov eʼlon qilinmoqda",
+    "loading": "Yuborish soʻrovingiz eʼlon qilinmoqda.",
+    "slow": "Bu odatdagidan uzoqroq davom etmoqda. Sahifani ochiq qoldiring.",
+    "offline": "Siz oflayn ko‘rinasiz. Qayta ulaning va urinib ko‘ring.",
+    "network": "Yuborish soʻrovi eʼlon qilinmadi. Ulanishni tekshiring va qayta urinib ko‘ring.",
+    "formError": "Belgilangan maydonlarni tekshiring va qayta urinib ko‘ring.",
+    "backToSender": "Yuboruvchiga qaytish",
+    "countries": {
+      "AZ": "Ozarbayjon",
+      "GE": "Gruziya",
+      "KZ": "Qozog‘iston",
+      "PL": "Polsha",
+      "RU": "Rossiya",
+      "TR": "Turkiya",
+      "TM": "Turkmaniston",
+      "UA": "Ukraina",
+      "UZ": "O‘zbekiston"
+    }
   },
   "errors": {
     "network": "Xizmatga ulanib boʻlmadi.",
@@ -211,6 +264,23 @@
     },
     "email": {
       "invalid": "To‘g‘ri email manzilini kiriting."
+    },
+    "send_request": {
+      "from_city_required": "Jo‘nash shahrini kiriting.",
+      "to_city_required": "Manzil shahrini kiriting.",
+      "from_country_required": "Jo‘nash mamlakatini tanlang.",
+      "to_country_required": "Manzil mamlakatini tanlang.",
+      "country_invalid": "To‘g‘ri mamlakatni tanlang.",
+      "deadline_required": "Muddatni kiriting.",
+      "deadline_in_past": "Muddat o‘tmishda bo‘lishi mumkin emas.",
+      "parcel_type_required": "Posilka turini tanlang.",
+      "parcel_type_invalid": "To‘g‘ri posilka turini tanlang.",
+      "weight_required": "Posilka vaznini kilogrammda kiriting.",
+      "weight_invalid": "Posilka vazni 0 dan katta bo‘lishi kerak.",
+      "dimensions_invalid": "Uzunlik, kenglik va balandlikni 0 dan katta kiriting yoki uchalasini ham bo‘sh qoldiring.",
+      "notes_too_long": "Izohlar 2000 belgidan oshmasligi kerak.",
+      "sender_required": "Yuborish soʻrovini eʼlon qilish uchun kiring.",
+      "sender_not_found": "Hisobingiz topilmadi. Qayta kiring."
     }
   },
   "theme": {
