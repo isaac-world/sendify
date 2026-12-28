@@ -7,6 +7,7 @@ import {
   createContactEvent,
   getSendRequest,
   getTrip,
+  listMyTrips,
   listSendRequestMatches,
   listTripMatches,
   logout,
@@ -142,6 +143,7 @@ describe('api client', () => {
     await refreshSession()
     await logout()
     await postTrip(tripBody)
+    await listMyTrips()
     await getTrip(id)
     await changeTripStatus(id, 'Occupied')
     await listTripMatches(id)
@@ -163,6 +165,7 @@ describe('api client', () => {
       'POST http://api.test/api/v1/auth/refresh',
       'POST http://api.test/api/v1/auth/logout',
       'POST http://api.test/api/v1/trips',
+      'GET http://api.test/api/v1/trips',
       `GET http://api.test/api/v1/trips/${id}`,
       `PUT http://api.test/api/v1/trips/${id}/status`,
       `GET http://api.test/api/v1/trips/${id}/matches`,
@@ -172,8 +175,8 @@ describe('api client', () => {
       `GET http://api.test/api/v1/send-requests/${id}/matches`,
       'POST http://api.test/api/v1/contact-events',
     ])
-    expect(JSON.parse(String(calls[6]?.body))).toEqual({ status: 'Occupied' })
-    expect(JSON.parse(String(calls[10]?.body))).toEqual({ status: 'Closed' })
+    expect(JSON.parse(String(calls[7]?.body))).toEqual({ status: 'Occupied' })
+    expect(JSON.parse(String(calls[11]?.body))).toEqual({ status: 'Closed' })
     expect(JSON.parse(String(calls[2]?.body))).toEqual({ refreshToken: 'refresh-token' })
   })
 

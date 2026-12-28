@@ -35,6 +35,10 @@ export function postTrip(body: PostTripBody): Promise<TripResponse> {
   return apiRequest<TripResponse>('/api/v1/trips', { method: 'POST', body })
 }
 
+export function listMyTrips(): Promise<TripResponse[]> {
+  return apiRequest<TripResponse[]>('/api/v1/trips')
+}
+
 export function getTrip(id: string): Promise<TripResponse> {
   return apiRequest<TripResponse>(`/api/v1/trips/${encodeURIComponent(id)}`)
 }

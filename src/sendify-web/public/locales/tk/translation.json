@@ -96,15 +96,49 @@
   },
   "dashboard": {
     "title": "Panel",
-    "body": "Bu sahypa wagtlaýyn. Syýahatçy paneli we iberiji paneli bu wersiýada ýok.",
+    "body": "Syýahatlary dolandyrmak üçin syýahatçy režimini, ibermek haýyşy üçin iberiji režimini saýlaň.",
     "linksLabel": "Wagtlaýyn sahypalar",
-    "travelerLink": "Syýahatçy sahypasy",
+    "travelerLink": "Syýahatçy paneli",
     "senderLink": "Iberiji sahypasy"
   },
   "traveler": {
-    "title": "Syýahatçy",
-    "body": "Ugur, senesi we sygym bilen syýahat bildirişi ýerleşdiriň. Syýahatçy paneli bu wersiýada ýok.",
-    "postTripLink": "Syýahat bildirişini ýerleşdir"
+    "mode": "Syýahatçy",
+    "title": "Syýahatlarym",
+    "body": "Ýerleşdiren syýahatlaryňyzy dolandyryň. Meşgul ýagdaýy syýahaty iberijilerden gizleýär. Ýatyrmagy yzyna alyp bolmaýar.",
+    "postTrip": "Syýahat bildirişini ýerleşdir",
+    "loading": "Syýahatlaryňyz ýüklenýär.",
+    "slow": "Bu adatdakydan has uzak dowam edýär. Sahypany açyk saklaň.",
+    "emptyTitle": "Entek syýahat ýok",
+    "emptyBody": "Şol bir ugurdaky iberijileriň sizi tapmagy üçin syýahat bildirişini ýerleşdiriň.",
+    "errorTitle": "Syýahatlar ýüklenmedi",
+    "errorBody": "Birikmäni barlaň we täzeden synanyşyň.",
+    "offlineTitle": "Siz oflaýnsyňyz",
+    "offlineBody": "Täzeden birigiň we synanyşyň.",
+    "retry": "Täzeden synanyş",
+    "listLabel": "Syýahatlaryňyz",
+    "date": "Syýahat senesi",
+    "capacity": "Sygym",
+    "price": "Baha",
+    "channels": "Aragatnaşyk kanallary",
+    "notes": "Bellikler",
+    "status": {
+      "Active": "Işjeň",
+      "Occupied": "Meşgul",
+      "Cancelled": "Ýatyryldy"
+    },
+    "expired": "Möhleti gutardy",
+    "expiredHint": "Bu syýahatyň möhleti gutardy. Iberijiler ony gabat getirip bilmez.",
+    "markOccupied": "Meşgul diýip belle",
+    "markActive": "Işjeň et",
+    "cancel": "Syýahaty ýatyr",
+    "cancelTitle": "Bu syýahat ýatyrylsynmy?",
+    "cancelBody": "Ýatyrmak hemişelikdir. Bu syýahat Işjeň ýa-da Meşgul ýagdaýyna gaýdyp bilmez.",
+    "cancelConfirm": "Syýahaty ýatyr",
+    "cancelKeep": "Syýahaty sakla",
+    "cancelDismiss": "Ýatyrmak tassyklamasyny ýap",
+    "cancelling": "Syýahat ýatyrylýar",
+    "cancelledNote": "Bu syýahat ýatyryldy.",
+    "statusNetwork": "Syýahat ýagdaýy täzelenmedi. Birikmäni barlaň we täzeden synanyşyň."
   },
   "sender": {
     "title": "Iberiji",
@@ -164,7 +198,13 @@
       "contact_channels_required": "Iň azyndan bir aragatnaşyk kanalyny saýlaň.",
       "contact_channel_invalid": "Dogry aragatnaşyk kanalyny saýlaň.",
       "email_required": "E-poçta salgysyny giriziň.",
-      "notes_too_long": "Bellikler 2000 nyşandan köp bolmaly däl."
+      "notes_too_long": "Bellikler 2000 nyşandan köp bolmaly däl.",
+      "traveler_required": "Syýahatçy gerek.",
+      "traveler_not_found": "Syýahatçy tapylmady.",
+      "not_found": "Syýahat tapylmady.",
+      "not_owner": "Syýahaty diňe ony ýerleşdiren syýahatçy üýtgedip biler.",
+      "invalid_status_transition": "Bu ýagdaý üýtgeşmesine rugsat berilmeýär.",
+      "status_change_invalid": "Ýagdaý üýtgeşmesi näbelli."
     },
     "city": {
       "too_long": "Şäher ady 120 nyşandan köp bolmaly däl."

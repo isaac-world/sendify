@@ -21,6 +21,15 @@ export function formatTravelDate(isoDate: string, locale: string): string {
   }).format(new Date(Date.UTC(year, month - 1, day)))
 }
 
+export function isTripExpired(expiresAt: string, now = new Date()): boolean {
+  const expiry = Date.parse(expiresAt)
+  if (Number.isNaN(expiry)) {
+    return false
+  }
+
+  return expiry <= now.getTime()
+}
+
 export function formatMoney(amount: number, currency: string, locale: string): string {
   try {
     return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount)
