@@ -99,7 +99,7 @@
     "body": "Sayohatlarni boshqarish uchun sayohatchi rejimini, yuborish so‘rovi uchun yuboruvchi rejimini tanlang.",
     "linksLabel": "Vaqtinchalik sahifalar",
     "travelerLink": "Sayohatchi paneli",
-    "senderLink": "Yuboruvchi sahifasi"
+    "senderLink": "Yuboruvchi paneli"
   },
   "traveler": {
     "mode": "Sayohatchi",
@@ -141,10 +141,43 @@
     "statusNetwork": "Sayohat holati yangilanmadi. Ulanishni tekshiring va qayta urinib ko‘ring."
   },
   "sender": {
-    "title": "Yuboruvchi",
-    "body": "Marshrut, muddat va posilka tafsilotlari bilan yuborish soʻrovini eʼlon qiling. Soʻrovlaringiz roʻyxati bu versiyada yoʻq.",
+    "mode": "Yuboruvchi",
+    "title": "Yuborish soʻrovlarim",
+    "body": "Eʼlon qilgan yuborish soʻrovlaringizni boshqaring. Yopishni bekor qilib boʻlmaydi.",
     "postRequestLink": "Yuborish soʻrovini eʼlon qilish",
-    "posted": "Yuborish soʻrovi eʼlon qilindi. Xuddi shu marshrutdagi sayohatchilar uni moslashtira oladi."
+    "posted": "Yuborish soʻrovi eʼlon qilindi. Xuddi shu marshrutdagi sayohatchilar uni moslashtira oladi.",
+    "loading": "Yuborish soʻrovlaringiz yuklanmoqda.",
+    "slow": "Bu odatdagidan uzoqroq davom etmoqda. Sahifani ochiq qoldiring.",
+    "emptyTitle": "Hali yuborish soʻrovi yoʻq",
+    "emptyBody": "Xuddi shu marshrutdagi sayohatchilar sizni topishi uchun yuborish soʻrovini eʼlon qiling.",
+    "errorTitle": "Yuborish soʻrovlari yuklanmadi",
+    "errorBody": "Ulanishni tekshiring va qayta urinib koʻring.",
+    "offlineTitle": "Siz oflaynsiz",
+    "offlineBody": "Qayta ulaning va urinib koʻring.",
+    "retry": "Qayta urinish",
+    "listLabel": "Yuborish soʻrovlaringiz",
+    "deadline": "Muddat",
+    "parcel": "Posilka",
+    "weight": "Vazn",
+    "dimensions": "Oʻlchamlar",
+    "notes": "Izohlar",
+    "routeValue": "{{fromCity}}, {{fromCountry}} — {{toCity}}, {{toCountry}}",
+    "weightValue": "{{weight}} kg",
+    "dimensionsValue": "{{length}} × {{width}} × {{height}} sm",
+    "status": {
+      "Open": "Ochiq",
+      "Matched": "Moslashtirilgan",
+      "Closed": "Yopilgan"
+    },
+    "close": "Soʻrovni yopish",
+    "closeTitle": "Bu soʻrov yopilsinmi?",
+    "closeBody": "Yopish doimiydir. Bu soʻrov Ochiq yoki Moslashtirilgan holatiga qayta olmaydi.",
+    "closeConfirm": "Soʻrovni yopish",
+    "closeKeep": "Soʻrovni saqlash",
+    "closeDismiss": "Yopish tasdigʻini yopish",
+    "closing": "Soʻrov yopilmoqda",
+    "closedNote": "Bu soʻrov yopilgan.",
+    "statusNetwork": "Soʻrov yopilmadi. Ulanishni tekshiring va qayta urinib koʻring."
   },
   "sendRequest": {
     "mode": "Yuboruvchi",
@@ -280,7 +313,11 @@
       "dimensions_invalid": "Uzunlik, kenglik va balandlikni 0 dan katta kiriting yoki uchalasini ham bo‘sh qoldiring.",
       "notes_too_long": "Izohlar 2000 belgidan oshmasligi kerak.",
       "sender_required": "Yuborish soʻrovini eʼlon qilish uchun kiring.",
-      "sender_not_found": "Hisobingiz topilmadi. Qayta kiring."
+      "sender_not_found": "Hisobingiz topilmadi. Qayta kiring.",
+      "not_found": "Yuborish soʻrovi topilmadi.",
+      "not_owner": "Soʻrovni faqat uni eʼlon qilgan yuboruvchi oʻzgartira oladi.",
+      "invalid_status_transition": "Bu holat oʻzgarishiga ruxsat berilmaydi.",
+      "not_open": "Bu yuborish soʻrovi ochiq emas."
     }
   },
   "theme": {

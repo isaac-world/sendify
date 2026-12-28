@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
-import { navLinkClass, primaryButtonClass } from '../ui/classes.ts'
+import { navLinkClass } from '../ui/classes.ts'
 
 function Placeholder({
   title,
@@ -38,29 +38,6 @@ export function DashboardPlaceholder() {
           {t('dashboard.senderLink')}
         </Link>
       </nav>
-    </Placeholder>
-  )
-}
-
-function requestPostedFromState(state: unknown): boolean {
-  return typeof state === 'object' && state !== null && 'requestPosted' in state && state.requestPosted === true
-}
-
-export function SenderPlaceholder() {
-  const { t } = useTranslation()
-  const location = useLocation()
-  const posted = requestPostedFromState(location.state)
-
-  return (
-    <Placeholder title={t('sender.title')} body={t('sender.body')}>
-      {posted ? (
-        <p role="status" className="text-body text-success">
-          {t('sender.posted')}
-        </p>
-      ) : null}
-      <Link to="/sender/requests/new" className={`${primaryButtonClass} w-full min-[600px]:w-fit`}>
-        {t('sender.postRequestLink')}
-      </Link>
     </Placeholder>
   )
 }

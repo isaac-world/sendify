@@ -7,6 +7,7 @@ import {
   createContactEvent,
   getSendRequest,
   getTrip,
+  listMySendRequests,
   listMyTrips,
   listSendRequestMatches,
   listTripMatches,
@@ -148,6 +149,7 @@ describe('api client', () => {
     await changeTripStatus(id, 'Occupied')
     await listTripMatches(id)
     await postSendRequest(sendRequestBody)
+    await listMySendRequests()
     await getSendRequest(id)
     await closeSendRequest(id)
     await listSendRequestMatches(id)
@@ -170,13 +172,14 @@ describe('api client', () => {
       `PUT http://api.test/api/v1/trips/${id}/status`,
       `GET http://api.test/api/v1/trips/${id}/matches`,
       'POST http://api.test/api/v1/send-requests',
+      'GET http://api.test/api/v1/send-requests',
       `GET http://api.test/api/v1/send-requests/${id}`,
       `PUT http://api.test/api/v1/send-requests/${id}/status`,
       `GET http://api.test/api/v1/send-requests/${id}/matches`,
       'POST http://api.test/api/v1/contact-events',
     ])
     expect(JSON.parse(String(calls[7]?.body))).toEqual({ status: 'Occupied' })
-    expect(JSON.parse(String(calls[11]?.body))).toEqual({ status: 'Closed' })
+    expect(JSON.parse(String(calls[12]?.body))).toEqual({ status: 'Closed' })
     expect(JSON.parse(String(calls[2]?.body))).toEqual({ refreshToken: 'refresh-token' })
   })
 

@@ -2,7 +2,7 @@ import { fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { postSendRequest } from '../../api/endpoints.ts'
+import { listMySendRequests, postSendRequest } from '../../api/endpoints.ts'
 import { ApiRequestError } from '../../api/errors.ts'
 import type { SendRequestResponse } from '../../api/types.ts'
 import i18n, { localeStorageKey } from '../../i18n/index.ts'
@@ -15,6 +15,7 @@ vi.mock('../../api/endpoints.ts', async (importOriginal) => {
   return {
     ...actual,
     postSendRequest: vi.fn(),
+    listMySendRequests: vi.fn(),
   }
 })
 
@@ -63,11 +64,13 @@ describe('send request form', () => {
     await i18n.changeLanguage('en')
     useAuthStore.setState({ status: 'authenticated', session: sessionFixture(), pendingOtp: null })
     vi.mocked(postSendRequest).mockReset()
+    vi.mocked(listMySendRequests).mockReset()
     vi.mocked(postSendRequest).mockResolvedValue(postedRequest)
+    vi.mocked(listMySendRequests).mockResolvedValue([postedRequest])
     Object.defineProperty(navigator, 'onLine', { configurable: true, value: true })
   })
 
-  it('links from the sender placeholder to the posting form', async () => {
+  it('links from the sender dashboard to the posting form', async () => {
     const user = userEvent.setup()
     renderApp('/sender')
 
@@ -114,7 +117,7 @@ describe('send request form', () => {
     await user.type(screen.getByLabelText('Notes'), 'Handle with care')
     await user.click(screen.getByRole('button', { name: 'Post send request' }))
 
-    expect(await screen.findByRole('heading', { name: 'Sender' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'My send requests' })).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent(
       'Send request posted. Travelers on the same route can match it.',
     )
@@ -200,6 +203,6 @@ describe('send request form', () => {
     expect(await screen.findByRole('button', { name: 'Posting send request' })).toBeDisabled()
     expect(screen.getByLabelText('Weight')).toBeDisabled()
     resolvePost?.(postedRequest)
-    expect(await screen.findByRole('heading', { name: 'Sender' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'My send requests' })).toBeInTheDocument()
   })
 })
