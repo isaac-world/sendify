@@ -71,7 +71,9 @@
       "UZ": "Өзбекстан"
     },
     "hintEmpty": "Елді таңдаңыз, содан кейін нөмірді ұлттық пішімде енгізіңіз.",
-    "back": "Артқа"
+    "back": "Артқа",
+    "telegramLinkNote": "Осы Telegram есептік жазбасын байланыстыру үшін телефон нөміріңізбен кіріңіз.",
+    "telegramBridgeError": "Telegram арқылы кіру аяқталмады. Телефон нөміріңізбен жалғастырыңыз."
   },
   "otp": {
     "title": "Кодты енгізіңіз",
@@ -356,6 +358,16 @@
       "traveler_required": "Жолаушы табылмады.",
       "trip_required": "Байланысу үшін сапарды таңдаңыз.",
       "send_request_required": "Байланысу үшін жөнелту сұрауын таңдаңыз."
+    },
+    "telegram": {
+      "init_data_required": "Telegram кіру деректері жоқ. Sendify-ді қайта Telegram-нан ашыңыз.",
+      "init_data_malformed": "Telegram кіру деректері жарамсыз. Sendify-ді қайта Telegram-нан ашыңыз.",
+      "init_data_invalid": "Telegram кіру деректерін тексеру мүмкін болмады. Sendify-ді қайта Telegram-нан ашыңыз.",
+      "init_data_expired": "Telegram кіру деректерінің мерзімі өтті. Sendify-ді қайта Telegram-нан ашыңыз.",
+      "not_configured": "Telegram арқылы кіру қазір қолжетімсіз.",
+      "already_linked": "Бұл Telegram есептік жазбасы басқа Sendify пайдаланушысына байланыстырылған.",
+      "user_already_linked": "Бұл Sendify есептік жазбасы басқа Telegram есептік жазбасына байланыстырылған.",
+      "user_id_invalid": "Telegram пайдаланушы идентификаторы жарамсыз."
     }
   },
   "theme": {

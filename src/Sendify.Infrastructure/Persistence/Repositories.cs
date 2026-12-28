@@ -29,6 +29,9 @@ public sealed class UserRepository : IUserRepository
             cancellationToken);
     }
 
+    public Task<User?> FindByTelegramUserIdAsync(long telegramUserId, CancellationToken cancellationToken) =>
+        _context.Users.SingleOrDefaultAsync(user => user.TelegramUserId == telegramUserId, cancellationToken);
+
     public Task<User?> GetByIdAsync(Guid id, CancellationToken cancellationToken) =>
         _context.Users.SingleOrDefaultAsync(user => user.Id == id, cancellationToken);
 
@@ -228,10 +231,19 @@ public sealed class EfUnitOfWork : IUnitOfWork
 
             throw new DuplicatePhoneException();
         }
+        catch (DbUpdateException exception) when (IsDuplicateTelegramUser(exception))
+        {
+            throw new DuplicateTelegramUserException();
+        }
     }
 
     private static bool IsDuplicatePhone(DbUpdateException exception) =>
         exception.InnerException is PostgresException postgres
         && postgres.SqlState == PostgresErrorCodes.UniqueViolation
         && postgres.ConstraintName == "ux_users_phone_lookup_hmac";
+
+    private static bool IsDuplicateTelegramUser(DbUpdateException exception) =>
+        exception.InnerException is PostgresException postgres
+        && postgres.SqlState == PostgresErrorCodes.UniqueViolation
+        && postgres.ConstraintName == "ux_users_telegram_user_id";
 }

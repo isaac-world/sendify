@@ -8,7 +8,18 @@ public sealed record SendOtpRequest(string? PhoneNumber);
 
 public sealed record SendOtpResponse(DateTimeOffset ExpiresAt);
 
-public sealed record VerifyOtpRequest(string? PhoneNumber, string? Code);
+public sealed record VerifyOtpRequest(string? PhoneNumber, string? Code, string? InitData = null);
+
+public sealed record TelegramAuthRequest(string? InitData);
+
+public sealed record TelegramAuthResponse(
+    bool Linked,
+    string? AccessToken,
+    string? RefreshToken,
+    DateTimeOffset? ExpiresAt,
+    DateTimeOffset? RefreshTokenExpiresAt,
+    Guid? UserId,
+    string? PhoneLast4);
 
 public sealed record RefreshSessionRequest(string? RefreshToken);
 

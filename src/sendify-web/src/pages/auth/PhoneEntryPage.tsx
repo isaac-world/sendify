@@ -26,6 +26,8 @@ export function PhoneEntryPage() {
   const location = useLocation()
   const locale = useUiStore((state) => state.locale)
   const startPending = useAuthStore((state) => state.startPending)
+  const telegramLinkPending = useAuthStore((state) => state.telegramLinkPending)
+  const telegramBridgeError = useAuthStore((state) => state.telegramBridgeError)
   const [country, setCountry] = useState<PhoneCountry | ''>(() =>
     defaultPhoneCountry({
       locale: useUiStore.getState().locale,
@@ -73,6 +75,12 @@ export function PhoneEntryPage() {
       <h1 className="text-title text-balance">{t('phone.title')}</h1>
       <p className="text-body">{t('phone.body', { length: otpCodeLength })}</p>
       <p className="text-body">{t('phone.accountNote')}</p>
+      {telegramLinkPending ? <p className="text-body">{t('phone.telegramLinkNote')}</p> : null}
+      {telegramBridgeError ? (
+        <p role="alert" className="text-danger">
+          {t(`errors.${telegramBridgeError}`, { defaultValue: t('phone.telegramBridgeError') })}
+        </p>
+      ) : null}
       <form className="flex flex-col gap-4" noValidate onSubmit={onSubmit}>
         <div className="flex flex-col gap-4 min-[600px]:flex-row min-[600px]:items-end min-[600px]:gap-0">
           <div className="flex min-w-0 flex-col gap-1 min-[600px]:w-56 min-[600px]:shrink-0">

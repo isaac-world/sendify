@@ -8,6 +8,18 @@ namespace Sendify.Api.Mapping;
 
 internal static class ApiMapper
 {
+    public static TelegramAuthResponse Telegram(TelegramSessionResult result) =>
+        result.Linked && result.Session is not null
+            ? new TelegramAuthResponse(
+                true,
+                result.Session.AccessToken,
+                result.Session.RefreshToken,
+                result.Session.AccessTokenExpiresAt,
+                result.Session.RefreshTokenExpiresAt,
+                result.Session.UserId,
+                result.Session.PhoneLast4)
+            : new TelegramAuthResponse(false, null, null, null, null, null, null);
+
     public static TokenResponse Token(RegistrationSession session) => new(
         session.AccessToken,
         session.RefreshToken,

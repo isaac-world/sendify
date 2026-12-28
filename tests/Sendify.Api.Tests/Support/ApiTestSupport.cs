@@ -46,6 +46,8 @@ public static class TestKeys
     public static string Lookup { get; } = Convert.ToBase64String(Encoding.ASCII.GetBytes("abcdef0123456789abcdef0123456789"));
 
     public static string Jwt { get; } = Convert.ToBase64String(Encoding.ASCII.GetBytes("fedcba9876543210fedcba9876543210"));
+
+    public static string TelegramBot { get; } = "123456:TEST-TELEGRAM-BOT-TOKEN";
 }
 
 public static class PhoneFactory
@@ -191,6 +193,8 @@ public sealed class SendifyApiFactory : WebApplicationFactory<Program>, IAsyncLi
         builder.UseSetting("SENDIFY_PHONE_ENCRYPTION_KEY", TestKeys.Phone);
         builder.UseSetting("SENDIFY_PHONE_LOOKUP_KEY", TestKeys.Lookup);
         builder.UseSetting("SENDIFY_JWT_SIGNING_KEY", TestKeys.Jwt);
+        builder.UseSetting("SENDIFY_TELEGRAM_BOT_TOKEN", TestKeys.TelegramBot);
+        builder.UseSetting("SENDIFY_TELEGRAM_INITDATA_MAX_AGE_SECONDS", "86400");
         builder.ConfigureTestServices(services =>
         {
             services.RemoveAll<IOtpSender>();

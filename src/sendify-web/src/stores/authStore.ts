@@ -3,6 +3,7 @@ import { create } from 'zustand'
 import { refreshSession } from '../api/client.ts'
 import { registerSessionBridge } from '../api/sessionBridge.ts'
 import type { TokenResponse } from '../api/types.ts'
+import { attemptTelegramSessionBridge } from '../telegram/sessionBridge.ts'
 
 export type Session = {
   accessToken: string
@@ -24,6 +25,8 @@ type AuthState = {
   status: AuthStatus
   session: Session | null
   pendingOtp: PendingOtp | null
+  telegramLinkPending: boolean
+  telegramBridgeError: string | null
   hydrate: () => Promise<boolean>
   applyTokens: (tokens: TokenResponse) => void
   clearLocalSession: () => void
@@ -48,6 +51,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   status: 'unknown',
   session: null,
   pendingOtp: null,
+  telegramLinkPending: false,
+  telegramBridgeError: null,
   hydrate: () => {
     if (!hydrateInFlight) {
       hydrateInFlight = restoreSession(set, get).finally(() => {
@@ -58,10 +63,21 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     return hydrateInFlight
   },
   applyTokens: (tokens) => {
-    set({ session: toSession(tokens), status: 'authenticated' })
+    set({
+      session: toSession(tokens),
+      status: 'authenticated',
+      telegramLinkPending: false,
+      telegramBridgeError: null,
+    })
   },
   clearLocalSession: () => {
-    set({ session: null, status: 'anonymous', pendingOtp: null })
+    set({
+      session: null,
+      status: 'anonymous',
+      pendingOtp: null,
+      telegramLinkPending: false,
+      telegramBridgeError: null,
+    })
   },
   startPending: (pending) => {
     set({ pendingOtp: pending })
@@ -100,7 +116,23 @@ async function restoreSession(
     await refreshSession()
     return true
   } catch {
-    set({ status: 'anonymous', session: null })
+    const bridge = await attemptTelegramSessionBridge()
+    if (bridge.status === 'linked') {
+      set({
+        session: toSession(bridge.tokens),
+        status: 'authenticated',
+        telegramLinkPending: false,
+        telegramBridgeError: null,
+      })
+      return true
+    }
+
+    set({
+      status: 'anonymous',
+      session: null,
+      telegramLinkPending: bridge.status === 'unlinked',
+      telegramBridgeError: bridge.status === 'error' ? bridge.code : null,
+    })
     return false
   }
 }

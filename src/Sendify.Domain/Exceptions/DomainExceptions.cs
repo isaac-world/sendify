@@ -46,3 +46,11 @@ public sealed class DuplicatePhoneException : Exception
     {
     }
 }
+
+public sealed class DuplicateTelegramUserException : Exception
+{
+    public DuplicateTelegramUserException()
+        : base(ErrorCodes.TelegramAlreadyLinked)
+    {
+    }
+}

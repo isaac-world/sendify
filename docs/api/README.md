@@ -19,7 +19,7 @@ Every route except the auth routes and the two public reads requires a bearer ac
 
 Phone numbers in responses are the last 4 digits. The contact deeplink is the exception: WhatsApp, Telegram, SMS, and Call links contain the traveler's E.164 number, and an email link contains the traveler's email. That is what the native app needs to open. Trip and send-request JSON never include the full number or the email.
 
-`POST /api/v1/auth/otp/send` and `POST /api/v1/auth/otp/verify` are the sign-in flow for a new phone and for an existing phone. There is no separate login route. Send returns the same `200` body for both. It does not say whether the number is already registered. Verify creates the user when the number is new, and signs in the existing user otherwise. Both receive a new access token and refresh token. The verify body does not add a field for that distinction. Verify and refresh also set the `sendify_refresh_token` httpOnly cookie (`SameSite=Lax`, `Path=/api/v1/auth`). `POST /api/v1/auth/refresh` continues a session. It reads `refreshToken` from the JSON body when that field is present, and otherwise from the cookie. An empty body with the cookie is valid. Missing both is 400 `refresh_token.required`. Reusing a refresh token that was already rotated revokes the remaining tokens in that family. A new sign-in does not revoke refresh tokens that are still active. Logout clears the cookie.
+`POST /api/v1/auth/otp/send` and `POST /api/v1/auth/otp/verify` are the sign-in flow for a new phone and for an existing phone. There is no separate login route. Send returns the same `200` body for both. It does not say whether the number is already registered. Verify creates the user when the number is new, and signs in the existing user otherwise. Both receive a new access token and refresh token. The verify body does not add a field for that distinction. Verify accepts optional `initData`. When that field is present the API re-verifies the Telegram Mini App payload and links the verified Telegram user id to the signed-in account. Verify and refresh also set the `sendify_refresh_token` httpOnly cookie (`SameSite=Lax`, `Path=/api/v1/auth`). `POST /api/v1/auth/telegram` accepts Mini App `initData`, checks the HMAC-SHA256 signature and `auth_date`, and never trusts a client-supplied Telegram user id. A linked Telegram user receives the same token response as OTP verify, plus the refresh cookie. An unlinked verified user receives `200` `{ "linked": false }` and no tokens. `POST /api/v1/auth/refresh` continues a session. It reads `refreshToken` from the JSON body when that field is present, and otherwise from the cookie. An empty body with the cookie is valid. Missing both is 400 `refresh_token.required`. Reusing a refresh token that was already rotated revokes the remaining tokens in that family. A new sign-in does not revoke refresh tokens that are still active. Logout clears the cookie.
 
 Status changes are last-write-wins. Two overlapping updates do not use a row version.
 
@@ -39,6 +39,7 @@ The HTTP response never includes the code. Outside Development the sender is `Un
 | --- | --- | --- | --- |
 | POST | `/api/v1/auth/otp/send` | anonymous | 200 `{ "expiresAt": "..." }` |
 | POST | `/api/v1/auth/otp/verify` | anonymous | 200 token response |
+| POST | `/api/v1/auth/telegram` | anonymous | 200 linked session or `{ "linked": false }` |
 | POST | `/api/v1/auth/refresh` | anonymous | 200 token response |
 | POST | `/api/v1/auth/logout` | bearer | 204 |
 
@@ -52,7 +53,15 @@ curl -s -X POST http://localhost:5048/api/v1/auth/otp/verify \
   -d '{"phoneNumber":"+48512345678","code":"123456"}'
 ```
 
-The verify body is `accessToken`, `refreshToken`, `expiresAt`, `refreshTokenExpiresAt`, `userId`, and `phoneLast4`. For an existing phone, `userId` is that account. The paths stay `/api/v1/auth/otp/send` and `/api/v1/auth/otp/verify`.
+The verify body is `accessToken`, `refreshToken`, `expiresAt`, `refreshTokenExpiresAt`, `userId`, and `phoneLast4`. For an existing phone, `userId` is that account. The paths stay `/api/v1/auth/otp/send` and `/api/v1/auth/otp/verify`. Optional verify field `initData` is the raw Telegram Mini App query string.
+
+```bash
+curl -s -X POST http://localhost:5048/api/v1/auth/telegram \
+  -H 'Content-Type: application/json' \
+  -d '{"initData":"query_id=...&user=...&auth_date=...&hash=..."}'
+```
+
+Telegram `initData` is checked with `secret_key = HMAC-SHA256("WebAppData", bot_token)` and a constant-time hash comparison. The bot token is `SENDIFY_TELEGRAM_BOT_TOKEN`. The freshness window is `SENDIFY_TELEGRAM_INITDATA_MAX_AGE_SECONDS` (default 86400). Missing `initData` is 400 `telegram.init_data_required`. A payload that cannot be parsed is 400 `telegram.init_data_malformed`. A bad signature is 401 `telegram.init_data_invalid`. An `auth_date` older than the freshness window is 401 `telegram.init_data_expired`. A missing bot token is 503 `telegram.not_configured`. Linking a Telegram user id that already belongs to another account is 409 `telegram.already_linked`. Linking a second Telegram id onto an account that already has one is 409 `telegram.user_already_linked`.
 
 Wrong, expired, reused, or unknown codes and refresh tokens are 401. A verify call with no code on file is 401 `otp.not_found` whether or not the phone has an account. The third wrong attempt, and a fourth send inside an hour, are 429. Those limits apply to a new phone and to an existing phone. Logout of an already-revoked refresh token is 401 `refresh_token.invalid`. Presenting a rotated refresh token again is 401 `refresh_token.reused` and revokes the family.
 

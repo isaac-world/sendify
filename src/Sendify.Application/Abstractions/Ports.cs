@@ -7,6 +7,8 @@ public interface IUserRepository
 {
     Task<User?> FindByPhoneAsync(PhoneNumber phoneNumber, CancellationToken cancellationToken);
 
+    Task<User?> FindByTelegramUserIdAsync(long telegramUserId, CancellationToken cancellationToken);
+
     Task<User?> GetByIdAsync(Guid id, CancellationToken cancellationToken);
 
     /// <summary>

@@ -71,7 +71,9 @@
       "UZ": "Özbegistan"
     },
     "hintEmpty": "Ýurt saýlaň, soňra belgini milli formatda giriziň.",
-    "back": "Yza"
+    "back": "Yza",
+    "telegramLinkNote": "Bu Telegram hasabyny birikdirmek üçin telefon belgiňiz bilen giriň.",
+    "telegramBridgeError": "Telegram arkaly giriş tamamlanmady. Telefon belgiňiz bilen dowam ediň."
   },
   "otp": {
     "title": "Kody giriziň",
@@ -356,6 +358,16 @@
       "traveler_required": "Syýahatçy tapylmady.",
       "trip_required": "Habarlaşmak üçin syýahat saýlaň.",
       "send_request_required": "Habarlaşmak üçin iberiş haýyşyny saýlaň."
+    },
+    "telegram": {
+      "init_data_required": "Telegram giriş maglumaty ýok. Sendify-ni ýene Telegramdan açyň.",
+      "init_data_malformed": "Telegram giriş maglumaty nädogry. Sendify-ni ýene Telegramdan açyň.",
+      "init_data_invalid": "Telegram giriş maglumaty barlanmady. Sendify-ni ýene Telegramdan açyň.",
+      "init_data_expired": "Telegram giriş maglumatynyň möhleti gutardy. Sendify-ni ýene Telegramdan açyň.",
+      "not_configured": "Telegram arkaly giriş häzir elýeterli däl.",
+      "already_linked": "Bu Telegram hasaby eýýäm başga Sendify ulanyjysyna birikdirilen.",
+      "user_already_linked": "Bu Sendify hasaby eýýäm başga Telegram hasabyna birikdirilen.",
+      "user_id_invalid": "Telegram ulanyjy belgisi nädogry."
     }
   },
   "theme": {

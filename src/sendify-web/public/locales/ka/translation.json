@@ -71,7 +71,9 @@
       "UZ": "უზბეკეთი"
     },
     "hintEmpty": "აირჩიეთ ქვეყანა, შემდეგ შეიყვანეთ ნომერი ეროვნულ ფორმატში.",
-    "back": "უკან"
+    "back": "უკან",
+    "telegramLinkNote": "ამ Telegram ანგარიშის დასაკავშირებლად შედით ტელეფონის ნომრით.",
+    "telegramBridgeError": "Telegram-ით შესვლა ვერ დასრულდა. გააგრძელეთ ტელეფონის ნომრით."
   },
   "otp": {
     "title": "შეიყვანეთ კოდი",
@@ -356,6 +358,16 @@
       "traveler_required": "მოგზაური ვერ მოიძებნა.",
       "trip_required": "კონტაქტისთვის აირჩიეთ მგზავრობა.",
       "send_request_required": "კონტაქტისთვის აირჩიეთ გაგზავნის მოთხოვნა."
+    },
+    "telegram": {
+      "init_data_required": "Telegram-ის შესვლის მონაცემები აკლია. გახსენით Sendify ისევ Telegram-იდან.",
+      "init_data_malformed": "Telegram-ის შესვლის მონაცემები არასწორია. გახსენით Sendify ისევ Telegram-იდან.",
+      "init_data_invalid": "Telegram-ის შესვლის მონაცემები ვერ შემოწმდა. გახსენით Sendify ისევ Telegram-იდან.",
+      "init_data_expired": "Telegram-ის შესვლის მონაცემებს ვადა გაუვიდა. გახსენით Sendify ისევ Telegram-იდან.",
+      "not_configured": "Telegram-ით შესვლა ამჟამად მიუწვდომელია.",
+      "already_linked": "ეს Telegram ანგარიში უკვე დაკავშირებულია სხვა Sendify მომხმარებელთან.",
+      "user_already_linked": "ეს Sendify ანგარიში უკვე დაკავშირებულია სხვა Telegram ანგარიშთან.",
+      "user_id_invalid": "Telegram მომხმარებლის იდენტიფიკატორი არასწორია."
     }
   },
   "theme": {

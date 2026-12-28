@@ -71,7 +71,9 @@
       "UZ": "Özbəkistan"
     },
     "hintEmpty": "Ölkə seçin, sonra nömrəni milli formatda daxil edin.",
-    "back": "Geri"
+    "back": "Geri",
+    "telegramLinkNote": "Bu Telegram hesabını bağlamaq üçün telefon nömrənizlə daxil olun.",
+    "telegramBridgeError": "Telegram girişi tamamlanmadı. Telefon nömrənizlə davam edin."
   },
   "otp": {
     "title": "Kodu daxil edin",
@@ -356,6 +358,16 @@
       "traveler_required": "Səyahətçi tapılmadı.",
       "trip_required": "Əlaqə üçün səfər seçin.",
       "send_request_required": "Əlaqə üçün göndəriş sorğusu seçin."
+    },
+    "telegram": {
+      "init_data_required": "Telegram giriş məlumatı yoxdur. Sendify-ni yenidən Telegram-dan açın.",
+      "init_data_malformed": "Telegram giriş məlumatı düzgün deyil. Sendify-ni yenidən Telegram-dan açın.",
+      "init_data_invalid": "Telegram giriş məlumatı təsdiqlənmədi. Sendify-ni yenidən Telegram-dan açın.",
+      "init_data_expired": "Telegram giriş məlumatının vaxtı bitib. Sendify-ni yenidən Telegram-dan açın.",
+      "not_configured": "Telegram girişi hazırda mümkün deyil.",
+      "already_linked": "Bu Telegram hesabı artıq başqa Sendify istifadəçisinə bağlıdır.",
+      "user_already_linked": "Bu Sendify hesabı artıq başqa Telegram hesabına bağlıdır.",
+      "user_id_invalid": "Telegram istifadəçi identifikatoru düzgün deyil."
     }
   },
   "theme": {

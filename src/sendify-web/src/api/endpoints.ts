@@ -6,6 +6,7 @@ import type {
   PostTripBody,
   SendOtpResponse,
   SendRequestResponse,
+  TelegramAuthResponse,
   TokenResponse,
   TripResponse,
   TripStatus,
@@ -19,10 +20,19 @@ export function sendRegistrationOtp(phoneNumber: string): Promise<SendOtpRespons
   })
 }
 
-export function verifyRegistrationOtp(phoneNumber: string, code: string): Promise<TokenResponse> {
+export function verifyRegistrationOtp(phoneNumber: string, code: string, initData?: string): Promise<TokenResponse> {
   return apiRequest<TokenResponse>('/api/v1/auth/otp/verify', {
     method: 'POST',
-    body: { phoneNumber, code },
+    body: initData ? { phoneNumber, code, initData } : { phoneNumber, code },
+    anonymous: true,
+    credentials: 'include',
+  })
+}
+
+export function signInWithTelegram(initData: string): Promise<TelegramAuthResponse> {
+  return apiRequest<TelegramAuthResponse>('/api/v1/auth/telegram', {
+    method: 'POST',
+    body: { initData },
     anonymous: true,
     credentials: 'include',
   })

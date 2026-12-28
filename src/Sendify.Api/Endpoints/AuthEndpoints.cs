@@ -41,7 +41,9 @@ internal static class AuthEndpoints
             HttpContext httpContext,
             CancellationToken cancellationToken) =>
         {
-            var result = await handler.Handle(new VerifyRegistrationOtpCommand(request.PhoneNumber, request.Code), cancellationToken);
+            var result = await handler.Handle(
+                new VerifyRegistrationOtpCommand(request.PhoneNumber, request.Code, request.InitData),
+                cancellationToken);
             if (!result.IsSuccess)
             {
                 return ApiResults.Problem(result.Errors);
@@ -53,6 +55,29 @@ internal static class AuthEndpoints
         .AllowAnonymous()
         .AddEndpointFilter<ValidatedBody<VerifyOtpRequest>>()
         .WithName("VerifyRegistrationOtp");
+
+        auth.MapPost("/telegram", async (
+            TelegramAuthRequest request,
+            TelegramSessionHandler handler,
+            HttpContext httpContext,
+            CancellationToken cancellationToken) =>
+        {
+            var result = await handler.Handle(new TelegramSessionCommand(request.InitData), cancellationToken);
+            if (!result.IsSuccess)
+            {
+                return ApiResults.Problem(result.Errors);
+            }
+
+            if (result.Value.Linked && result.Value.Session is not null)
+            {
+                RefreshTokenCookie.Set(httpContext, result.Value.Session);
+            }
+
+            return Results.Ok(ApiMapper.Telegram(result.Value));
+        })
+        .AllowAnonymous()
+        .AddEndpointFilter<ValidatedBody<TelegramAuthRequest>>()
+        .WithName("SignInWithTelegram");
 
         auth.MapPost("/refresh", async (
             [FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] RefreshSessionRequest? request,

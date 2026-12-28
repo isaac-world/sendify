@@ -31,7 +31,9 @@ public static class HttpStatus
             or ErrorCodes.SendRequestNotFound
             or ErrorCodes.TripTravelerNotFound
             or ErrorCodes.SendRequestSenderNotFound => NotFound,
-        ErrorCodes.UserPhoneAlreadyRegistered => Conflict,
+        ErrorCodes.UserPhoneAlreadyRegistered
+            or ErrorCodes.TelegramAlreadyLinked
+            or ErrorCodes.TelegramUserAlreadyLinked => Conflict,
         ErrorCodes.OtpRateLimited or ErrorCodes.OtpLocked => TooManyRequests,
         ErrorCodes.OtpIncorrect
             or ErrorCodes.OtpExpired
@@ -40,8 +42,12 @@ public static class HttpStatus
             or ErrorCodes.RefreshTokenInvalid
             or ErrorCodes.RefreshTokenExpired
             or ErrorCodes.RefreshTokenReused
-            or ErrorCodes.AuthRequired => Unauthorized,
-        ErrorCodes.OtpDeliveryUnavailable or ErrorCodes.ApiNotConfigured => ServiceUnavailable,
+            or ErrorCodes.AuthRequired
+            or ErrorCodes.TelegramInitDataInvalid
+            or ErrorCodes.TelegramInitDataExpired => Unauthorized,
+        ErrorCodes.OtpDeliveryUnavailable
+            or ErrorCodes.ApiNotConfigured
+            or ErrorCodes.TelegramNotConfigured => ServiceUnavailable,
         ErrorCodes.Unexpected => InternalServerError,
         _ => BadRequest,
     };

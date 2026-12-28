@@ -45,7 +45,13 @@ beforeEach(async () => {
   document.documentElement.style.colorScheme = ''
   delete document.documentElement.dataset.theme
   useUiStore.setState({ theme: 'system' })
-  useAuthStore.setState({ status: 'anonymous', session: null, pendingOtp: null })
+  useAuthStore.setState({
+    status: 'anonymous',
+    session: null,
+    pendingOtp: null,
+    telegramLinkPending: false,
+    telegramBridgeError: null,
+  })
   resetTelegramMockCounters()
   uninstallTelegramMock()
   await i18n.changeLanguage('en')

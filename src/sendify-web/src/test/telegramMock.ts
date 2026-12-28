@@ -30,7 +30,7 @@ export function installTelegramMock(options?: {
     safeAreaInset: options?.safeAreaInset ?? { ...zeroInset },
     contentSafeAreaInset: options?.contentSafeAreaInset ?? { ...zeroInset },
     platform: options?.platform ?? 'tdesktop',
-    initData: options?.initData ?? 'query_id=test',
+    initData: options?.initData ?? '',
     BackButton: {
       isVisible: false,
       show() {

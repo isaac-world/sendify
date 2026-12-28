@@ -1,6 +1,7 @@
 using Sendify.Application.Abstractions;
 using Sendify.Application.Common;
 using Sendify.Application.Localization;
+using Sendify.Application.Telegram;
 using Sendify.Domain.Common;
 using Sendify.Domain.Entities;
 using Sendify.Domain.Enums;
@@ -13,11 +14,11 @@ public sealed class VerifyRegistrationOtpHandler
 {
     private readonly IUserRepository _users;
     private readonly IOtpChallengeRepository _challenges;
-    private readonly IRefreshTokenRepository _refreshTokens;
-    private readonly IAccessTokenIssuer _accessTokens;
     private readonly IUnitOfWork _unitOfWork;
     private readonly IClock _clock;
     private readonly IErrorText _text;
+    private readonly SessionIssuer _sessions;
+    private readonly ITelegramInitDataVerifier _telegram;
 
     public VerifyRegistrationOtpHandler(
         IUserRepository users,
@@ -26,27 +27,41 @@ public sealed class VerifyRegistrationOtpHandler
         IAccessTokenIssuer accessTokens,
         IUnitOfWork unitOfWork,
         IClock clock,
-        IErrorText text)
+        IErrorText text,
+        ITelegramInitDataVerifier telegram)
     {
         _users = users;
         _challenges = challenges;
-        _refreshTokens = refreshTokens;
-        _accessTokens = accessTokens;
         _unitOfWork = unitOfWork;
         _clock = clock;
         _text = text;
+        _sessions = new SessionIssuer(refreshTokens, accessTokens, unitOfWork, clock);
+        _telegram = telegram;
     }
 
     /// <summary>
     /// Verifies a code. A new phone creates the user. An existing phone signs in. Both receive new access and refresh tokens.
+    /// When initData is present it is verified again and the Telegram user id is linked to the signed-in account.
     /// </summary>
-    /// <param name="command">The phone number and the code the person entered.</param>
+    /// <param name="command">The phone number, the code the person entered, and optional Telegram initData.</param>
     /// <param name="cancellationToken">Token that cancels the operation.</param>
     /// <returns>The user id and tokens. A missing, expired, wrong, or locked code returns a localised error. The success result does not say whether the account was just created.</returns>
     public async Task<AppResult<RegistrationSession>> Handle(
         VerifyRegistrationOtpCommand command,
         CancellationToken cancellationToken)
     {
+        VerifiedTelegramUser? telegramUser = null;
+        if (!string.IsNullOrWhiteSpace(command.InitData))
+        {
+            var verified = _telegram.Verify(command.InitData);
+            if (verified.IsFailure)
+            {
+                return AppResult<RegistrationSession>.Fail(verified.Errors);
+            }
+
+            telegramUser = verified.Value;
+        }
+
         var phone = PhoneNumber.Parse(command.PhoneNumber);
         if (phone.IsFailure)
         {
@@ -69,7 +84,7 @@ public sealed class VerifyRegistrationOtpHandler
         var existing = await _users.FindByPhoneAsync(phone.Value, cancellationToken);
         if (existing is not null)
         {
-            return await IssueSessionAsync(existing, cancellationToken);
+            return await CompleteAsync(existing, telegramUser, cancellationToken);
         }
 
         var created = User.Register(phone.Value, _clock.UtcNow);
@@ -81,7 +96,7 @@ public sealed class VerifyRegistrationOtpHandler
         try
         {
             await _users.AddAsync(created.Value, cancellationToken);
-            return await IssueSessionAsync(created.Value, cancellationToken);
+            return await CompleteAsync(created.Value, telegramUser, cancellationToken);
         }
         catch (DuplicatePhoneException)
         {
@@ -91,26 +106,54 @@ public sealed class VerifyRegistrationOtpHandler
                 return ApplicationErrors.Fail<RegistrationSession>(ErrorCodes.Unexpected, _text);
             }
 
-            return await IssueSessionAsync(raced, cancellationToken);
+            return await CompleteAsync(raced, telegramUser, cancellationToken);
         }
     }
 
-    private async Task<AppResult<RegistrationSession>> IssueSessionAsync(User user, CancellationToken cancellationToken)
+    private async Task<AppResult<RegistrationSession>> CompleteAsync(
+        User user,
+        VerifiedTelegramUser? telegramUser,
+        CancellationToken cancellationToken)
     {
-        var issuedAt = _clock.UtcNow;
-        var accessExpiresAt = issuedAt.Add(AuthPolicy.AccessTokenLifetime);
-        var accessToken = _accessTokens.Issue(user.Id, user.PhoneLast4, issuedAt, accessExpiresAt);
-        var rawRefresh = RefreshToken.GenerateRawToken();
-        var refresh = RefreshToken.Issue(user.Id, RefreshToken.Hash(rawRefresh), issuedAt);
-        await _refreshTokens.AddAsync(refresh, cancellationToken);
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
-        return AppResult<RegistrationSession>.Ok(new RegistrationSession(
-            user.Id,
-            user.PhoneLast4,
-            accessToken,
-            accessExpiresAt,
-            rawRefresh,
-            refresh.ExpiresAt));
+        if (telegramUser is not null)
+        {
+            var linked = await LinkTelegramAsync(user, telegramUser.TelegramUserId, cancellationToken);
+            if (linked.IsFailure)
+            {
+                return AppResult<RegistrationSession>.Fail(linked.Errors);
+            }
+        }
+
+        var session = await _sessions.IssueAsync(user, cancellationToken);
+        return AppResult<RegistrationSession>.Ok(session);
+    }
+
+    private async Task<AppResult<bool>> LinkTelegramAsync(
+        User user,
+        long telegramUserId,
+        CancellationToken cancellationToken)
+    {
+        var owner = await _users.FindByTelegramUserIdAsync(telegramUserId, cancellationToken);
+        if (owner is not null && owner.Id != user.Id)
+        {
+            return ApplicationErrors.Fail<bool>(ErrorCodes.TelegramAlreadyLinked, _text);
+        }
+
+        var linked = user.LinkTelegram(telegramUserId);
+        if (linked.IsFailure)
+        {
+            return ApplicationErrors.FromDomain<bool>(Result<bool>.Fail(linked.Errors), _text);
+        }
+
+        try
+        {
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            return AppResult<bool>.Ok(true);
+        }
+        catch (DuplicateTelegramUserException)
+        {
+            return ApplicationErrors.Fail<bool>(ErrorCodes.TelegramAlreadyLinked, _text);
+        }
     }
 
     private static string CodeFor(OtpVerifyStatus status) => status switch

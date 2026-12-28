@@ -67,7 +67,13 @@ describe('auth screens', () => {
     Object.defineProperty(navigator, 'languages', { configurable: true, value: ['en-US', 'en'] })
     localStorage.setItem(localeStorageKey, 'en')
     await i18n.changeLanguage('en')
-    useAuthStore.setState({ status: 'anonymous', session: null, pendingOtp: null })
+    useAuthStore.setState({
+      status: 'anonymous',
+      session: null,
+      pendingOtp: null,
+      telegramLinkPending: false,
+      telegramBridgeError: null,
+    })
     vi.mocked(sendRegistrationOtp).mockReset()
     vi.mocked(verifyRegistrationOtp).mockReset()
     vi.mocked(logout).mockReset()

@@ -11,6 +11,7 @@ import { resendCooldownSeconds, useSecondCountdown } from '../../auth/resendCool
 import { safeReturnPath } from '../../auth/returnPath.ts'
 import { translateApiError } from '../../i18n/translateError.ts'
 import { useAuthStore } from '../../stores/authStore.ts'
+import { telegramInitDataForLink } from '../../telegram/sessionBridge.ts'
 import { fieldClass, navLinkClass, primaryButtonClass, quietTextClass, secondaryButtonClass } from '../../ui/classes.ts'
 
 function useCountdown(expiresAt: string | undefined) {
@@ -94,7 +95,10 @@ export function OtpVerificationPage() {
         return Promise.reject(new ApiRequestError(400, 'otp.not_found', [{ code: 'otp.not_found', message: '' }]))
       }
 
-      return verifyRegistrationOtp(pending.phoneE164, nextCode)
+      const initData = telegramInitDataForLink(useAuthStore.getState().telegramLinkPending)
+      return initData
+        ? verifyRegistrationOtp(pending.phoneE164, nextCode, initData)
+        : verifyRegistrationOtp(pending.phoneE164, nextCode)
     },
     onSuccess: (tokens) => {
       applyTokens(tokens)

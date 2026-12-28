@@ -1,6 +1,6 @@
 # Entity relationship diagram
 
-The initial migration `20261111155411_InitialCreate` creates these tables. It lives in `src/Sendify.Infrastructure/Persistence/Migrations/`.
+The initial migration `20261111155411_InitialCreate` creates these tables. `20261228191918_AddUserTelegramUserId` adds the optional Telegram user id. Both live in `src/Sendify.Infrastructure/Persistence/Migrations/`.
 
 `USER.phoneNumber` is the encrypted E.164 value. A one-way hash is not enough, because OTP delivery and contact deeplinks need the real number. The UI shows only the last 4 digits.
 
@@ -17,6 +17,7 @@ erDiagram
         string email "Optional"
         string locale "BCP 47 locale"
         string timeZone "Default Asia/Baku"
+        long telegramUserId "Optional. Unique when present"
         datetime createdAt
     }
     TRIP {

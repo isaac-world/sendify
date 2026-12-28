@@ -48,6 +48,11 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(user => user.Locale).HasColumnName("locale").HasMaxLength(35).IsRequired();
         builder.Property(user => user.TimeZone).HasColumnName("time_zone").HasMaxLength(64).IsRequired();
         builder.Property(user => user.CreatedAt).HasColumnName("created_at").IsRequired();
+        builder.Property(user => user.TelegramUserId).HasColumnName("telegram_user_id");
+        builder.HasIndex(user => user.TelegramUserId)
+            .IsUnique()
+            .HasFilter("telegram_user_id IS NOT NULL")
+            .HasDatabaseName("ux_users_telegram_user_id");
     }
 }
 

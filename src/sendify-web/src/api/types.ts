@@ -23,6 +23,16 @@ export type TokenResponse = {
   phoneLast4: string
 }
 
+export type TelegramAuthResponse = {
+  linked: boolean
+  accessToken: string | null
+  refreshToken: string | null
+  expiresAt: string | null
+  refreshTokenExpiresAt: string | null
+  userId: string | null
+  phoneLast4: string | null
+}
+
 export type ParcelType = 'Documents' | 'Electronics' | 'Clothing' | 'Food' | 'Fragile'
 
 export type ContactChannel = 'Sms' | 'Call' | 'WhatsApp' | 'Telegram' | 'Email'

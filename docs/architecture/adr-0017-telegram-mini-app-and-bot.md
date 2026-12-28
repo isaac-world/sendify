@@ -8,7 +8,7 @@
 
 v1 is the web app in `src/sendify-web`. [ADR 0004](adr-0004-web-then-bot-then-native.md) places a Telegram client after that web MVP and before the native Android and iOS apps. Phase 4 now covers two Telegram surfaces: a Mini App that opens the same web screens inside Telegram, and a bot in `src/Sendify.Bot` for chat flows.
 
-The bot is not built yet. `src/Sendify.Bot` is a Worker that stays running and has no Telegram behaviour. The Mini App shell in `src/sendify-web` detects Telegram, syncs the Parcel Pine theme, applies safe-area insets, and wires `BackButton`. Telegram `initData` verification is still to be built.
+The bot is not built yet. `src/Sendify.Bot` is a Worker that stays running and has no Telegram behaviour. The Mini App shell in `src/sendify-web` detects Telegram, syncs the Parcel Pine theme, applies safe-area insets, and wires `BackButton`. `POST /api/v1/auth/telegram` verifies Mini App `initData` and issues a Sendify session when that Telegram user is already linked.
 
 Contact after a match stays off-platform. [ADR 0007](adr-0007-off-platform-contact.md) already opens `wa.me` and `t.me` deeplinks and logs a `ContactEvent`.
 
@@ -64,6 +64,6 @@ sequenceDiagram
 
 ## Consequences
 
-- Mini App, bot, API, security, and setup docs are updated when those surfaces land. The Mini App shell is in `src/sendify-web`. `initData` verification, the session bridge, the bot routes, and the BotFather steps are still to be built.
-- Linking a Telegram user id needs a stored association on the Sendify user. That data-model change belongs with the Mini App session work.
+- Mini App, bot, API, security, and setup docs are updated when those surfaces land. The Mini App shell is in `src/sendify-web`. `POST /api/v1/auth/telegram` verifies `initData` and issues a session for a linked user. The bot routes and the BotFather steps are still to be built.
+- Linking a Telegram user id needs a stored association on the Sendify user. `users.telegram_user_id` is that association. It is optional and unique when present.
 - [ADR 0004](adr-0004-web-then-bot-then-native.md) still orders the web app, then Telegram, then the native apps. Phase 4 is the Mini App and the bot together.

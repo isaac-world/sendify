@@ -71,7 +71,9 @@
       "UZ": "Oʻzbekiston"
     },
     "hintEmpty": "Mamlakatni tanlang, soʻng raqamni milliy formatda kiriting.",
-    "back": "Orqaga"
+    "back": "Orqaga",
+    "telegramLinkNote": "Bu Telegram hisobini ulash uchun telefon raqamingiz bilan kiring.",
+    "telegramBridgeError": "Telegram orqali kirish yakunlanmadi. Telefon raqamingiz bilan davom eting."
   },
   "otp": {
     "title": "Kodni kiriting",
@@ -356,6 +358,16 @@
       "traveler_required": "Sayohatchi topilmadi.",
       "trip_required": "Aloqa uchun sayohatni tanlang.",
       "send_request_required": "Aloqa uchun yuborish soʻrovini tanlang."
+    },
+    "telegram": {
+      "init_data_required": "Telegram kirish ma’lumoti yo‘q. Sendify’ni yana Telegramdan oching.",
+      "init_data_malformed": "Telegram kirish ma’lumoti yaroqsiz. Sendify’ni yana Telegramdan oching.",
+      "init_data_invalid": "Telegram kirish ma’lumoti tasdiqlanmadi. Sendify’ni yana Telegramdan oching.",
+      "init_data_expired": "Telegram kirish ma’lumoti muddati tugagan. Sendify’ni yana Telegramdan oching.",
+      "not_configured": "Telegram orqali kirish hozir mavjud emas.",
+      "already_linked": "Bu Telegram hisobi allaqachon boshqa Sendify foydalanuvchisiga ulangan.",
+      "user_already_linked": "Bu Sendify hisobi allaqachon boshqa Telegram hisobiga ulangan.",
+      "user_id_invalid": "Telegram foydalanuvchi identifikatori yaroqsiz."
     }
   },
   "theme": {

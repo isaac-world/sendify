@@ -37,6 +37,8 @@ public sealed class User
 
     public DateTimeOffset CreatedAt { get; private set; }
 
+    public long? TelegramUserId { get; private set; }
+
     public string PhoneLast4 => PhoneNumber.Last4;
 
     public static Result<User> Register(PhoneNumber phoneNumber, DateTimeOffset createdAt, string? displayName = null)
@@ -48,6 +50,22 @@ public sealed class User
         }
 
         return Result<User>.Ok(new User(Guid.CreateVersion7(), phoneNumber, name.Value, createdAt));
+    }
+
+    public Result<bool> LinkTelegram(long telegramUserId)
+    {
+        if (telegramUserId <= 0)
+        {
+            return Result<bool>.Fail(ErrorCodes.TelegramUserIdInvalid);
+        }
+
+        if (TelegramUserId is long existing && existing != telegramUserId)
+        {
+            return Result<bool>.Fail(ErrorCodes.TelegramUserAlreadyLinked);
+        }
+
+        TelegramUserId = telegramUserId;
+        return Result<bool>.Ok(true);
     }
 
     public Result<EmailAddress> SetEmail(string email)
