@@ -203,7 +203,8 @@
     "closeDismiss": "Kapatma onayını kapat",
     "closing": "İstek kapatılıyor",
     "closedNote": "Bu istek kapatıldı.",
-    "statusNetwork": "İstek kapatılamadı. Bağlantınızı kontrol edin ve yeniden deneyin."
+    "statusNetwork": "İstek kapatılamadı. Bağlantınızı kontrol edin ve yeniden deneyin.",
+    "viewMatches": "Eşleşmeleri gör"
   },
   "sendRequest": {
     "mode": "Gönderen",
@@ -344,6 +345,17 @@
       "not_owner": "İsteği yalnızca onu yayınlayan gönderen değiştirebilir.",
       "invalid_status_transition": "Bu durum değişikliğine izin verilmiyor.",
       "not_open": "Bu gönderi isteği açık değil."
+    },
+    "contact": {
+      "channel_invalid": "Geçerli bir iletişim kanalı seçin.",
+      "channel_not_offered": "Bu gezgin o kanalı sunmuyor.",
+      "forbidden": "Bu istek için bu gezginle iletişim kuramazsınız.",
+      "trip_unavailable": "Bu yolculuk artık iletişim için kullanılamıyor.",
+      "email_missing": "Bu gezginin iletişim için e-posta adresi yok.",
+      "sender_required": "Bir gezginle iletişim için giriş yapın.",
+      "traveler_required": "Gezgin bulunamadı.",
+      "trip_required": "İletişim için bir yolculuk seçin.",
+      "send_request_required": "İletişim için bir gönderi isteği seçin."
     }
   },
   "theme": {
@@ -433,5 +445,50 @@
       "UA": "Ukrayna",
       "UZ": "Özbekistan"
     }
+  },
+  "senderMatches": {
+    "mode": "Gönderen",
+    "title": "Eşleşen gezginler",
+    "body": "Yolculukları bu gönderi isteğiyle eşleşen gezginler, en erken yolculuk tarihinden başlayarak.",
+    "backToSender": "Gönderene dön",
+    "loading": "Eşleşen gezginler yükleniyor.",
+    "slow": "Bu işlem her zamankinden uzun sürüyor. Bu sayfayı açık tutun.",
+    "emptyTitle": "Henüz eşleşen gezgin yok",
+    "emptyBody": "Bir gezgin bu isteğe uyan bir yolculuk yayınladığında burada görünür.",
+    "errorTitle": "Eşleşen gezginler yüklenemedi",
+    "errorBody": "Bağlantınızı kontrol edin ve yeniden deneyin.",
+    "offlineTitle": "Çevrimdışısınız",
+    "offlineBody": "Yeniden bağlanın ve tekrar deneyin.",
+    "retry": "Yeniden dene",
+    "notFoundTitle": "Bu gönderi isteği kullanılamıyor",
+    "notFoundBody": "Gönderi isteği bulunamadı veya eşleşmelerini görüntüleyemezsiniz.",
+    "listLabel": "Eşleşen gezginler",
+    "requestContext": "Gönderi isteği",
+    "deadline": "Son tarih",
+    "parcel": "Paket",
+    "weight": "Ağırlık",
+    "date": "Yolculuk tarihi",
+    "capacity": "Kapasite",
+    "price": "Fiyat",
+    "phone": "Telefon",
+    "phoneValue": "Numara {{last4}} ile bitiyor",
+    "notes": "Notlar",
+    "free": "Ücretsiz",
+    "contact": "İletişim",
+    "contactUnavailable": "Bu gezginin iletişim kanalı yok.",
+    "closedContact": "Bu istek kapatıldı. İletişim kullanılamaz."
+  },
+  "contact": {
+    "title": "Gezginle iletişim",
+    "body": "Bir kanal seçin. Sendify iletişimi kaydeder ve o uygulamayı açar.",
+    "channelsLabel": "Kullanılabilir iletişim kanalları",
+    "close": "Kapat",
+    "dismiss": "İletişim sayfasını kapat",
+    "pending": "{{channel}} açılıyor",
+    "openChannel": "{{channel}} uygulamasını aç",
+    "opened": "Uygulama açılmadıysa {{channel}} uygulamasını aç bağlantısını kullanın.",
+    "invalidDeeplink": "İletişim bağlantısı açılamadı.",
+    "offline": "Çevrimdışısınız. Yeniden bağlanın ve tekrar deneyin.",
+    "network": "İletişim kaydedilemedi. Bağlantınızı kontrol edin ve yeniden deneyin."
   }
 }

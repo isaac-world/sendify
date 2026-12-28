@@ -203,7 +203,8 @@
     "closeDismiss": "Ýapmak tassyklamasyny ýap",
     "closing": "Haýyş ýapylýar",
     "closedNote": "Bu haýyş ýapyldy.",
-    "statusNetwork": "Haýyş ýapylmady. Birikmäni barlaň we täzeden synanyşyň."
+    "statusNetwork": "Haýyş ýapylmady. Birikmäni barlaň we täzeden synanyşyň.",
+    "viewMatches": "Gabat gelmeleri gör"
   },
   "sendRequest": {
     "mode": "Iberiji",
@@ -344,6 +345,17 @@
       "not_owner": "Haýyşy diňe ony ýerleşdiren iberiji üýtgedip biler.",
       "invalid_status_transition": "Bu ýagdaý üýtgeşmesine rugsat berilmeýär.",
       "not_open": "Bu iberiş haýyşy açyk däl."
+    },
+    "contact": {
+      "channel_invalid": "Dogry habarlaşyk kanalyny saýlaň.",
+      "channel_not_offered": "Bu syýahatçy şol kanaly hödürlemeýär.",
+      "forbidden": "Bu haýyş üçin bu syýahatçy bilen habarlaşyp bilmersiňiz.",
+      "trip_unavailable": "Bu syýahat indi habarlaşyk üçin elýeterli däl.",
+      "email_missing": "Bu syýahatçynyň habarlaşyk üçin e-poçta salgysy ýok.",
+      "sender_required": "Syýahatçy bilen habarlaşmak üçin giriň.",
+      "traveler_required": "Syýahatçy tapylmady.",
+      "trip_required": "Habarlaşmak üçin syýahat saýlaň.",
+      "send_request_required": "Habarlaşmak üçin iberiş haýyşyny saýlaň."
     }
   },
   "theme": {
@@ -433,5 +445,50 @@
       "UA": "Ukraina",
       "UZ": "Özbegistan"
     }
+  },
+  "senderMatches": {
+    "mode": "Iberiji",
+    "title": "Gabat gelýän syýahatçylar",
+    "body": "Syýahaty bu iberiş haýyşyna gabat gelýän syýahatçylar, iň irki syýahat senesinden başlap.",
+    "backToSender": "Iberijä dolan",
+    "loading": "Gabat gelýän syýahatçylar ýüklenýär.",
+    "slow": "Bu adatdakydan has uzak dowam edýär. Sahypany açyk saklaň.",
+    "emptyTitle": "Entek gabat gelýän syýahatçy ýok",
+    "emptyBody": "Syýahatçy bu haýyşa gabat gelýän syýahat ýerleşdirende, ol şu ýerde görner.",
+    "errorTitle": "Gabat gelýän syýahatçylar ýüklenmedi",
+    "errorBody": "Birikmäni barlaň we täzeden synanyşyň.",
+    "offlineTitle": "Siz oflaýnsyňyz",
+    "offlineBody": "Täzeden birigiň we synanyşyň.",
+    "retry": "Täzeden synanyş",
+    "notFoundTitle": "Bu iberiş haýyşy elýeterli däl",
+    "notFoundBody": "Iberiş haýyşy tapylmady ýa-da onuň gabat gelmelerini görüp bilmersiňiz.",
+    "listLabel": "Gabat gelýän syýahatçylar",
+    "requestContext": "Iberiş haýyşy",
+    "deadline": "Möhlet",
+    "parcel": "Paket",
+    "weight": "Agram",
+    "date": "Syýahat senesi",
+    "capacity": "Sygym",
+    "price": "Baha",
+    "phone": "Telefon",
+    "phoneValue": "Belginiň soňy {{last4}}",
+    "notes": "Bellikler",
+    "free": "Mugt",
+    "contact": "Habarlaş",
+    "contactUnavailable": "Bu syýahatçynyň habarlaşyk kanaly ýok.",
+    "closedContact": "Bu haýyş ýapyldy. Habarlaşmak mümkin däl."
+  },
+  "contact": {
+    "title": "Syýahatçy bilen habarlaş",
+    "body": "Kanal saýlaň. Sendify habarlaşygy ýazga alýar we şol programmany açýar.",
+    "channelsLabel": "Elýeterli habarlaşyk kanallary",
+    "close": "Ýap",
+    "dismiss": "Habarlaşyk sahypasyny ýap",
+    "pending": "{{channel}} açylýar",
+    "openChannel": "{{channel}} aç",
+    "opened": "Programma açylmasa, {{channel}} aç baglanyşygyny ulanyň.",
+    "invalidDeeplink": "Habarlaşyk baglanyşygy açylmady.",
+    "offline": "Siz oflaýnsyňyz. Täzeden birigiň we synanyşyň.",
+    "network": "Habarlaşyk ýazga alynmady. Birikmäni barlaň we täzeden synanyşyň."
   }
 }

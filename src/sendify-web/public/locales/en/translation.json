@@ -203,7 +203,53 @@
     "closeDismiss": "Close confirmation",
     "closing": "Closing request",
     "closedNote": "This request is closed.",
-    "statusNetwork": "The request could not be closed. Check your connection and try again."
+    "statusNetwork": "The request could not be closed. Check your connection and try again.",
+    "viewMatches": "View matches"
+  },
+  "senderMatches": {
+    "mode": "Sender",
+    "title": "Matching travelers",
+    "body": "Travelers whose trips match this send request, listed by earliest travel date.",
+    "backToSender": "Back to sender",
+    "loading": "Loading matching travelers.",
+    "slow": "This is taking longer than usual. Keep this page open.",
+    "emptyTitle": "No matching travelers yet",
+    "emptyBody": "When a traveler posts a trip that fits this request, it will appear here.",
+    "errorTitle": "Matching travelers could not be loaded",
+    "errorBody": "Check your connection and try again.",
+    "offlineTitle": "You are offline",
+    "offlineBody": "Reconnect and try again.",
+    "retry": "Retry",
+    "notFoundTitle": "This send request is not available",
+    "notFoundBody": "The send request was not found, or you cannot view its matches.",
+    "listLabel": "Matching travelers",
+    "requestContext": "Send request",
+    "deadline": "Deadline",
+    "parcel": "Parcel",
+    "weight": "Weight",
+    "date": "Travel date",
+    "capacity": "Capacity",
+    "price": "Price",
+    "phone": "Phone",
+    "phoneValue": "Number ending {{last4}}",
+    "notes": "Notes",
+    "free": "Free",
+    "contact": "Contact",
+    "contactUnavailable": "This traveler has no contact channels.",
+    "closedContact": "This request is closed. Contact is not available."
+  },
+  "contact": {
+    "title": "Contact traveler",
+    "body": "Choose a channel. Sendify records the contact and opens that app.",
+    "channelsLabel": "Available contact channels",
+    "close": "Close",
+    "dismiss": "Close contact sheet",
+    "pending": "Opening {{channel}}",
+    "openChannel": "Open {{channel}}",
+    "opened": "If the app did not open, use Open {{channel}}.",
+    "invalidDeeplink": "The contact link could not be opened.",
+    "offline": "You appear to be offline. Reconnect and try again.",
+    "network": "The contact could not be recorded. Check your connection and try again."
   },
   "sendRequest": {
     "mode": "Sender",
@@ -344,6 +390,17 @@
       "not_owner": "Only the sender who posted the request can change it.",
       "invalid_status_transition": "That status change is not allowed.",
       "not_open": "This send request is not open."
+    },
+    "contact": {
+      "channel_invalid": "Choose a valid contact channel.",
+      "channel_not_offered": "This traveler does not offer that channel.",
+      "forbidden": "You cannot contact this traveler for this request.",
+      "trip_unavailable": "This trip is no longer available for contact.",
+      "email_missing": "This traveler has no email address for contact.",
+      "sender_required": "Sign in to contact a traveler.",
+      "traveler_required": "The traveler could not be found.",
+      "trip_required": "Choose a trip to contact.",
+      "send_request_required": "Choose a send request to contact from."
     }
   },
   "theme": {
