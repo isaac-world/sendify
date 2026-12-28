@@ -99,7 +99,7 @@
     "body": "Choose traveler mode to manage trips, or sender mode to post a send request.",
     "linksLabel": "Placeholder pages",
     "travelerLink": "Traveler dashboard",
-    "senderLink": "Sender placeholder"
+    "senderLink": "Sender dashboard"
   },
   "traveler": {
     "mode": "Traveler",
@@ -141,10 +141,43 @@
     "statusNetwork": "The trip status could not be updated. Check your connection and try again."
   },
   "sender": {
-    "title": "Sender",
-    "body": "Post a send request with your route, deadline, and parcel details. The list of your requests is not in this version.",
+    "mode": "Sender",
+    "title": "My send requests",
+    "body": "Manage the send requests you posted. Closed cannot be undone.",
     "postRequestLink": "Post a send request",
-    "posted": "Send request posted. Travelers on the same route can match it."
+    "posted": "Send request posted. Travelers on the same route can match it.",
+    "loading": "Loading your send requests.",
+    "slow": "This is taking longer than usual. Keep this page open.",
+    "emptyTitle": "No send requests yet",
+    "emptyBody": "Post a send request so travelers on the same route can find you.",
+    "errorTitle": "Send requests could not be loaded",
+    "errorBody": "Check your connection and try again.",
+    "offlineTitle": "You are offline",
+    "offlineBody": "Reconnect and try again.",
+    "retry": "Retry",
+    "listLabel": "Your send requests",
+    "deadline": "Deadline",
+    "parcel": "Parcel",
+    "weight": "Weight",
+    "dimensions": "Dimensions",
+    "notes": "Notes",
+    "routeValue": "{{fromCity}}, {{fromCountry}} to {{toCity}}, {{toCountry}}",
+    "weightValue": "{{weight}} kg",
+    "dimensionsValue": "{{length}} × {{width}} × {{height}} cm",
+    "status": {
+      "Open": "Open",
+      "Matched": "Matched",
+      "Closed": "Closed"
+    },
+    "close": "Close request",
+    "closeTitle": "Close this request?",
+    "closeBody": "Closing is permanent. This request cannot return to Open or Matched.",
+    "closeConfirm": "Close request",
+    "closeKeep": "Keep request",
+    "closeDismiss": "Close confirmation",
+    "closing": "Closing request",
+    "closedNote": "This request is closed.",
+    "statusNetwork": "The request could not be closed. Check your connection and try again."
   },
   "sendRequest": {
     "mode": "Sender",
@@ -280,7 +313,11 @@
       "dimensions_invalid": "Enter length, width, and height greater than 0, or leave all three blank.",
       "notes_too_long": "Notes must be 2000 characters or fewer.",
       "sender_required": "Sign in to post a send request.",
-      "sender_not_found": "Your account could not be found. Sign in again."
+      "sender_not_found": "Your account could not be found. Sign in again.",
+      "not_found": "Send request was not found.",
+      "not_owner": "Only the sender who posted the request can change it.",
+      "invalid_status_transition": "That status change is not allowed.",
+      "not_open": "This send request is not open."
     }
   },
   "theme": {

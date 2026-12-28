@@ -58,6 +58,10 @@ export function postSendRequest(body: PostSendRequestBody): Promise<SendRequestR
   return apiRequest<SendRequestResponse>('/api/v1/send-requests', { method: 'POST', body })
 }
 
+export function listMySendRequests(): Promise<SendRequestResponse[]> {
+  return apiRequest<SendRequestResponse[]>('/api/v1/send-requests')
+}
+
 export function getSendRequest(id: string): Promise<SendRequestResponse> {
   return apiRequest<SendRequestResponse>(`/api/v1/send-requests/${encodeURIComponent(id)}`)
 }

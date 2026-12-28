@@ -99,7 +99,7 @@
     "body": "Yolculukları yönetmek için gezgin modunu, gönderi isteği için gönderen modunu seçin.",
     "linksLabel": "Yer tutucu sayfalar",
     "travelerLink": "Gezgin panosu",
-    "senderLink": "Gönderen yer tutucusu"
+    "senderLink": "Gönderen paneli"
   },
   "traveler": {
     "mode": "Gezgin",
@@ -141,10 +141,43 @@
     "statusNetwork": "Yolculuk durumu güncellenemedi. Bağlantınızı kontrol edin ve yeniden deneyin."
   },
   "sender": {
-    "title": "Gönderen",
-    "body": "Rota, son tarih ve paket bilgileriyle bir gönderi isteği yayınlayın. İsteklerinizin listesi bu sürümde yoktur.",
+    "mode": "Gönderen",
+    "title": "Gönderi isteklerim",
+    "body": "Yayınladığınız gönderi isteklerini yönetin. Kapatma geri alınamaz.",
     "postRequestLink": "Gönderi isteği yayınla",
-    "posted": "Gönderi isteği yayınlandı. Aynı rotadaki gezginler bunu eşleştirebilir."
+    "posted": "Gönderi isteği yayınlandı. Aynı rotadaki gezginler bunu eşleştirebilir.",
+    "loading": "Gönderi istekleriniz yükleniyor.",
+    "slow": "Bu işlem her zamankinden uzun sürüyor. Bu sayfayı açık tutun.",
+    "emptyTitle": "Henüz gönderi isteği yok",
+    "emptyBody": "Aynı rotadaki gezginlerin sizi bulabilmesi için bir gönderi isteği yayınlayın.",
+    "errorTitle": "Gönderi istekleri yüklenemedi",
+    "errorBody": "Bağlantınızı kontrol edin ve yeniden deneyin.",
+    "offlineTitle": "Çevrimdışısınız",
+    "offlineBody": "Yeniden bağlanın ve tekrar deneyin.",
+    "retry": "Yeniden dene",
+    "listLabel": "Gönderi istekleriniz",
+    "deadline": "Son tarih",
+    "parcel": "Paket",
+    "weight": "Ağırlık",
+    "dimensions": "Ölçüler",
+    "notes": "Notlar",
+    "routeValue": "{{fromCity}}, {{fromCountry}} — {{toCity}}, {{toCountry}}",
+    "weightValue": "{{weight}} kg",
+    "dimensionsValue": "{{length}} × {{width}} × {{height}} cm",
+    "status": {
+      "Open": "Açık",
+      "Matched": "Eşleşti",
+      "Closed": "Kapalı"
+    },
+    "close": "İsteği kapat",
+    "closeTitle": "Bu istek kapatılsın mı?",
+    "closeBody": "Kapatma kalıcıdır. Bu istek Açık veya Eşleşti durumuna dönemez.",
+    "closeConfirm": "İsteği kapat",
+    "closeKeep": "İsteği tut",
+    "closeDismiss": "Kapatma onayını kapat",
+    "closing": "İstek kapatılıyor",
+    "closedNote": "Bu istek kapatıldı.",
+    "statusNetwork": "İstek kapatılamadı. Bağlantınızı kontrol edin ve yeniden deneyin."
   },
   "sendRequest": {
     "mode": "Gönderen",
@@ -280,7 +313,11 @@
       "dimensions_invalid": "Uzunluk, genişlik ve yüksekliği 0’dan büyük girin veya üçünü de boş bırakın.",
       "notes_too_long": "Notlar en fazla 2000 karakter olabilir.",
       "sender_required": "Gönderi isteği yayınlamak için giriş yapın.",
-      "sender_not_found": "Hesabınız bulunamadı. Yeniden giriş yapın."
+      "sender_not_found": "Hesabınız bulunamadı. Yeniden giriş yapın.",
+      "not_found": "Gönderi isteği bulunamadı.",
+      "not_owner": "İsteği yalnızca onu yayınlayan gönderen değiştirebilir.",
+      "invalid_status_transition": "Bu durum değişikliğine izin verilmiyor.",
+      "not_open": "Bu gönderi isteği açık değil."
     }
   },
   "theme": {

@@ -99,7 +99,7 @@
     "body": "Səfərləri idarə etmək üçün səyahətçi rejimini, göndəriş sorğusu üçün göndərən rejimini seçin.",
     "linksLabel": "Müvəqqəti səhifələr",
     "travelerLink": "Səyahətçi paneli",
-    "senderLink": "Göndərən səhifəsi"
+    "senderLink": "Göndərən paneli"
   },
   "traveler": {
     "mode": "Səyahətçi",
@@ -141,10 +141,43 @@
     "statusNetwork": "Səfər statusu yenilənmədi. Bağlantını yoxlayın və yenidən cəhd edin."
   },
   "sender": {
-    "title": "Göndərən",
-    "body": "Marşrut, son tarix və bağlama məlumatı ilə göndəriş sorğusu elan edin. Sorğularınızın siyahısı bu versiyada yoxdur.",
+    "mode": "Göndərən",
+    "title": "Göndəriş sorğularım",
+    "body": "Elan etdiyiniz göndəriş sorğularını idarə edin. Bağlanmış sorğu geri qaytarılmır.",
     "postRequestLink": "Göndəriş sorğusu elan et",
-    "posted": "Göndəriş sorğusu elan olundu. Eyni marşrutdakı səyahətçilər onu uyğunlaşdıra bilər."
+    "posted": "Göndəriş sorğusu elan olundu. Eyni marşrutdakı səyahətçilər onu uyğunlaşdıra bilər.",
+    "loading": "Göndəriş sorğularınız yüklənir.",
+    "slow": "Bu, adətən olduğundan daha uzun çəkir. Bu səhifəni açıq saxlayın.",
+    "emptyTitle": "Hələ göndəriş sorğusu yoxdur",
+    "emptyBody": "Eyni marşrutdakı səyahətçilərin sizi tapa bilməsi üçün göndəriş sorğusu elan edin.",
+    "errorTitle": "Göndəriş sorğuları yüklənmədi",
+    "errorBody": "Bağlantını yoxlayın və yenidən cəhd edin.",
+    "offlineTitle": "İnternet bağlantınız yoxdur",
+    "offlineBody": "Yenidən qoşulun və cəhd edin.",
+    "retry": "Yenidən cəhd et",
+    "listLabel": "Göndəriş sorğularınız",
+    "deadline": "Son tarix",
+    "parcel": "Bağlama",
+    "weight": "Çəki",
+    "dimensions": "Ölçülər",
+    "notes": "Qeydlər",
+    "routeValue": "{{fromCity}}, {{fromCountry}} — {{toCity}}, {{toCountry}}",
+    "weightValue": "{{weight}} kq",
+    "dimensionsValue": "{{length}} × {{width}} × {{height}} sm",
+    "status": {
+      "Open": "Açıq",
+      "Matched": "Uyğunlaşdırılıb",
+      "Closed": "Bağlanıb"
+    },
+    "close": "Sorğunu bağla",
+    "closeTitle": "Bu sorğu bağlansın?",
+    "closeBody": "Bağlama daimidir. Bu sorğu Açıq və ya Uyğunlaşdırılıb statusuna qayıda bilməz.",
+    "closeConfirm": "Sorğunu bağla",
+    "closeKeep": "Sorğunu saxla",
+    "closeDismiss": "Bağlama təsdiqini bağla",
+    "closing": "Sorğu bağlanır",
+    "closedNote": "Bu sorğu bağlanıb.",
+    "statusNetwork": "Sorğu bağlanmadı. Bağlantını yoxlayın və yenidən cəhd edin."
   },
   "sendRequest": {
     "mode": "Göndərən",
@@ -280,7 +313,11 @@
       "dimensions_invalid": "Uzunluq, en və hündürlüyü 0-dan böyük daxil edin və ya hər üçünü boş saxlayın.",
       "notes_too_long": "Qeydlər 2000 simvoldan çox olmamalıdır.",
       "sender_required": "Göndəriş sorğusu elan etmək üçün daxil olun.",
-      "sender_not_found": "Hesabınız tapılmadı. Yenidən daxil olun."
+      "sender_not_found": "Hesabınız tapılmadı. Yenidən daxil olun.",
+      "not_found": "Göndəriş sorğusu tapılmadı.",
+      "not_owner": "Sorğunu yalnız onu elan edən göndərən dəyişə bilər.",
+      "invalid_status_transition": "Bu status dəyişikliyinə icazə verilmir.",
+      "not_open": "Bu göndəriş sorğusu açıq deyil."
     }
   },
   "theme": {

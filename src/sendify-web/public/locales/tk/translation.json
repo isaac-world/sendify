@@ -99,7 +99,7 @@
     "body": "Syýahatlary dolandyrmak üçin syýahatçy režimini, ibermek haýyşy üçin iberiji režimini saýlaň.",
     "linksLabel": "Wagtlaýyn sahypalar",
     "travelerLink": "Syýahatçy paneli",
-    "senderLink": "Iberiji sahypasy"
+    "senderLink": "Iberiji paneli"
   },
   "traveler": {
     "mode": "Syýahatçy",
@@ -141,10 +141,43 @@
     "statusNetwork": "Syýahat ýagdaýy täzelenmedi. Birikmäni barlaň we täzeden synanyşyň."
   },
   "sender": {
-    "title": "Iberiji",
-    "body": "Ugur, möhlet we paket maglumatlary bilen iberiş haýyşyny ýerleşdiriň. Haýyşlaryňyzyň sanawy bu wersiýada ýok.",
+    "mode": "Iberiji",
+    "title": "Iberiş haýyşlarym",
+    "body": "Ýerleşdiren iberiş haýyşlaryňyzy dolandyryň. Ýapmak yzyna gaýtarylmaýar.",
     "postRequestLink": "Iberiş haýyşyny ýerleşdir",
-    "posted": "Iberiş haýyşy ýerleşdirildi. Şol bir ugurdaky syýahatçylar ony gabat getirip biler."
+    "posted": "Iberiş haýyşy ýerleşdirildi. Şol bir ugurdaky syýahatçylar ony gabat getirip biler.",
+    "loading": "Iberiş haýyşlaryňyz ýüklenýär.",
+    "slow": "Bu adatdakydan has köp wagt alýar. Bu sahypany açyk saklaň.",
+    "emptyTitle": "Entek iberiş haýyşy ýok",
+    "emptyBody": "Şol bir ugurdaky syýahatçylaryň sizi tapmagy üçin iberiş haýyşyny ýerleşdiriň.",
+    "errorTitle": "Iberiş haýyşlary ýüklenmedi",
+    "errorBody": "Birikmäni barlaň we täzeden synanyşyň.",
+    "offlineTitle": "Siz oflaýnsyňyz",
+    "offlineBody": "Täzeden birigiň we synanyşyň.",
+    "retry": "Täzeden synanyş",
+    "listLabel": "Iberiş haýyşlaryňyz",
+    "deadline": "Möhlet",
+    "parcel": "Paket",
+    "weight": "Agram",
+    "dimensions": "Ölçegler",
+    "notes": "Bellikler",
+    "routeValue": "{{fromCity}}, {{fromCountry}} — {{toCity}}, {{toCountry}}",
+    "weightValue": "{{weight}} kg",
+    "dimensionsValue": "{{length}} × {{width}} × {{height}} sm",
+    "status": {
+      "Open": "Açyk",
+      "Matched": "Gabat geldi",
+      "Closed": "Ýapyk"
+    },
+    "close": "Haýyşy ýap",
+    "closeTitle": "Bu haýyş ýapylsynmy?",
+    "closeBody": "Ýapmak hemişelikdir. Bu haýyş Açyk ýa-da Gabat geldi ýagdaýyna gaýdyp bilmez.",
+    "closeConfirm": "Haýyşy ýap",
+    "closeKeep": "Haýyşy sakla",
+    "closeDismiss": "Ýapmak tassyklamasyny ýap",
+    "closing": "Haýyş ýapylýar",
+    "closedNote": "Bu haýyş ýapyldy.",
+    "statusNetwork": "Haýyş ýapylmady. Birikmäni barlaň we täzeden synanyşyň."
   },
   "sendRequest": {
     "mode": "Iberiji",
@@ -280,7 +313,11 @@
       "dimensions_invalid": "Uzynlygy, ini we beýikligi 0-dan uly giriziň ýa-da üçüsini hem boş goýuň.",
       "notes_too_long": "Bellikler 2000 nyşandan köp bolmaly däl.",
       "sender_required": "Iberiş haýyşyny ýerleşdirmek üçin giriň.",
-      "sender_not_found": "Hasabyňyz tapylmady. Täzeden giriň."
+      "sender_not_found": "Hasabyňyz tapylmady. Täzeden giriň.",
+      "not_found": "Iberiş haýyşy tapylmady.",
+      "not_owner": "Haýyşy diňe ony ýerleşdiren iberiji üýtgedip biler.",
+      "invalid_status_transition": "Bu ýagdaý üýtgeşmesine rugsat berilmeýär.",
+      "not_open": "Bu iberiş haýyşy açyk däl."
     }
   },
   "theme": {

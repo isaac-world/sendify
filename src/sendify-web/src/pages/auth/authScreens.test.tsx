@@ -2,7 +2,7 @@ import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { logout, sendRegistrationOtp, verifyRegistrationOtp } from '../../api/endpoints.ts'
+import { listMySendRequests, logout, sendRegistrationOtp, verifyRegistrationOtp } from '../../api/endpoints.ts'
 import { ApiRequestError } from '../../api/errors.ts'
 import { resendCooldownSeconds } from '../../auth/resendCooldown.ts'
 import i18n, { fallbackLocale, localeStorageKey } from '../../i18n/index.ts'
@@ -14,6 +14,7 @@ vi.mock('../../api/endpoints.ts', () => ({
   sendRegistrationOtp: vi.fn(),
   verifyRegistrationOtp: vi.fn(),
   logout: vi.fn(),
+  listMySendRequests: vi.fn(),
 }))
 
 const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString()
@@ -72,8 +73,10 @@ describe('auth screens', () => {
     vi.mocked(sendRegistrationOtp).mockReset()
     vi.mocked(verifyRegistrationOtp).mockReset()
     vi.mocked(logout).mockReset()
+    vi.mocked(listMySendRequests).mockReset()
     vi.mocked(sendRegistrationOtp).mockResolvedValue({ expiresAt })
     vi.mocked(logout).mockResolvedValue(undefined)
+    vi.mocked(listMySendRequests).mockResolvedValue([])
   })
 
   it('falls back to English when the browser language is not a launch locale', () => {
@@ -417,7 +420,7 @@ describe('auth screens', () => {
 
     useAuthStore.setState({ status: 'authenticated', session: sessionFixture() })
     renderApp('/sender')
-    expect(await screen.findByRole('heading', { name: 'Sender' })).toBeInTheDocument()
-    expect(screen.getByText('Placeholder')).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'My send requests' })).toBeInTheDocument()
+    expect(screen.getByText('Sender')).toBeInTheDocument()
   })
 })
