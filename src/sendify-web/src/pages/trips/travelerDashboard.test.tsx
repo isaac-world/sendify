@@ -143,6 +143,10 @@ describe('traveler dashboard', () => {
     expect(within(list).getByText('Negotiable')).toBeInTheDocument()
     expect(within(list).getAllByText(/WhatsApp, Call/).length).toBeGreaterThan(0)
     expect(within(list).getAllByRole('button', { name: 'Mark occupied' })[0]).toBeEnabled()
+    expect(within(list).getAllByRole('link', { name: 'View matches' })[0]).toHaveAttribute(
+      'href',
+      '/traveler/trips/trip-active/matches',
+    )
   })
 
   it('hides status actions on a cancelled trip and disables the toggle when expired', async () => {

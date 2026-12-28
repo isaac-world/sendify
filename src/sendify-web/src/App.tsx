@@ -11,6 +11,7 @@ import { DashboardPlaceholder } from './pages/placeholders.tsx'
 import { SendRequestFormPage } from './pages/sendRequests/SendRequestFormPage.tsx'
 import { SenderDashboardPage } from './pages/sendRequests/SenderDashboardPage.tsx'
 import { TravelerDashboardPage } from './pages/trips/TravelerDashboardPage.tsx'
+import { TripMatchesPage } from './pages/trips/TripMatchesPage.tsx'
 import { TripPostingPage } from './pages/trips/TripPostingPage.tsx'
 
 export function AppRoutes() {
@@ -27,6 +28,7 @@ export function AppRoutes() {
           <Route path="dashboard" element={<DashboardPlaceholder />} />
           <Route path="traveler" element={<TravelerDashboardPage />} />
           <Route path="traveler/trips/new" element={<TripPostingPage />} />
+          <Route path="traveler/trips/:id/matches" element={<TripMatchesPage />} />
           <Route path="sender" element={<SenderDashboardPage />} />
           <Route path="sender/requests/new" element={<SendRequestFormPage />} />
         </Route>
