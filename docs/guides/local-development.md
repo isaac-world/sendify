@@ -44,7 +44,7 @@ The first visit follows the browser language and falls back to English. The lang
 
 ## Playwright end-to-end tests
 
-From `src/sendify-web`, install Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. By default the suite starts `Sendify.Api` in Development on port 5048 and the Vite app on port 5173. PostgreSQL must already accept the connection string from the environment or the repository `.env`. The tests read the code from the Development log line `Development OTP for phone ending {Last4} is {Code}`. The HTTP response does not contain the code. The starter writes that log to `src/sendify-web/e2e/.otp-api.log` and refuses to run when the environment is Production.
+From `src/sendify-web`, install Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. By default the suite starts `Sendify.Api` in Development on port 5048 and the Vite app on port 5173. PostgreSQL must already accept the connection string from the environment or the repository `.env`. The tests read the code from the Development log line `Development OTP for phone ending {Last4} is {Code}`. The HTTP response does not contain the code. The starter writes that log to `src/sendify-web/e2e/.otp-api.log` and refuses to run when the environment is Production. When the phone and JWT keys are unset, it reuses the local development keys in `src/sendify-web/e2e/.dev-keys.json` so a later run can still read phones stored by an earlier run. That file is gitignored.
 
 Set `E2E_BASE_URL` to run the same suite against a deployed site, for example staging once it exists. Also set `E2E_OTP_LOG_PATH` to a Development API log for that environment. Do not point the suite at Production, and do not add an OTP value to any HTTP response.
 

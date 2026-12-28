@@ -490,6 +490,7 @@ playwright-report/
 blob-report/
 playwright/.cache/
 src/sendify-web/e2e/.otp-api.log
+src/sendify-web/e2e/.dev-keys.json
 
 # Local tool and test output
 TestResults/
