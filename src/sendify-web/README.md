@@ -47,6 +47,10 @@ Playwright covers the same path, and a sender contacting a matching traveler. Th
 
 The same phone and code create an account or sign in an existing account. The send response is the same in both cases. There is no separate login route. After **Sign out**, enter the same number and a new code from the API log. A reload calls `POST /api/v1/auth/refresh` with the httpOnly cookie and keeps the session.
 
+## Telegram Mini App
+
+The same screens run inside Telegram. On boot the app reads `window.Telegram?.WebApp`. When that object is a Mini App (`initData` is present, or `platform` is a Telegram client), it calls `ready()` and `expand()`, follows Telegram `colorScheme` while `sendify.theme` is `system`, applies Telegram safe-area and viewport insets, and shows Telegram `BackButton` on every route except `/`. An explicit **Light** or **Dark** choice stays in force. A standalone browser keeps the current shell. Telegram `initData` is not sent to the API yet.
+
 ## Scripts
 
 | Command | What it does |

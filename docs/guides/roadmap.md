@@ -51,7 +51,7 @@ The web app shipped in this phase is v1.
 
 This phase stays before native mobile (Phase 5). The launch is not limited to Azerbaijan. v1 remains the web app. The Mini App wraps `src/sendify-web`. The bot lives in `src/Sendify.Bot` and calls `/api/v1/`. WhatsApp Flows and Meta Messenger are permanently skipped. Contact stays the off-platform `wa.me` and `t.me` deeplinks, with a logged `ContactEvent`. The decision is [ADR 0017](../architecture/adr-0017-telegram-mini-app-and-bot.md).
 
-- [ ] Mini App shell: Telegram WebApp adapter, Parcel Pine theme sync, and safe-area layout
+- [x] Mini App shell: Telegram WebApp adapter, Parcel Pine theme sync, and safe-area layout
 - [ ] Mini App `initData` HMAC-SHA256 verification, `auth_date` freshness check, and Sendify JWT session bridge
 - [ ] Bot registration flow
 - [ ] Post trip via bot

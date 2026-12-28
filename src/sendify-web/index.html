@@ -13,7 +13,23 @@
         try {
           prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
         } catch (e) {}
-        var dark = choice === 'dark' || (choice === 'system' && prefersDark)
+        var telegramDark = null
+        try {
+          var webApp = window.Telegram && window.Telegram.WebApp
+          var inMiniApp = webApp && (
+            (typeof webApp.initData === 'string' && webApp.initData.length > 0) ||
+            webApp.platform === 'android' ||
+            webApp.platform === 'android_x' ||
+            webApp.platform === 'ios' ||
+            webApp.platform === 'macos' ||
+            webApp.platform === 'tdesktop' ||
+            webApp.platform === 'weba' ||
+            webApp.platform === 'webk' ||
+            webApp.platform === 'unigram'
+          )
+          if (inMiniApp) telegramDark = webApp.colorScheme === 'dark'
+        } catch (e) {}
+        var dark = choice === 'dark' || (choice === 'system' && (telegramDark === null ? prefersDark : telegramDark))
         var root = document.documentElement
         root.dataset.theme = choice
         root.classList.toggle('dark', dark)
@@ -22,7 +38,7 @@
     </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Sendify</title>
   </head>
   <body>

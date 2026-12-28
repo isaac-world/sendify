@@ -86,6 +86,11 @@ html {
   color-scheme: light;
   background-color: var(--sf-color-canvas);
   color: var(--sf-color-ink);
+  --sf-safe-area-top: env(safe-area-inset-top, 0px);
+  --sf-safe-area-right: env(safe-area-inset-right, 0px);
+  --sf-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --sf-safe-area-left: env(safe-area-inset-left, 0px);
+  --sf-viewport-stable-height: 100svh;
 }
 
 html.dark {
@@ -95,6 +100,41 @@ html.dark {
 body {
   margin: 0;
   font-family: var(--sf-font-ui);
+}
+
+.app-shell {
+  min-height: var(--sf-viewport-stable-height);
+  padding-right: var(--sf-safe-area-right);
+  padding-left: var(--sf-safe-area-left);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: var(--sf-safe-area-top);
+  background-color: var(--sf-color-canvas);
+}
+
+.app-main {
+  padding-bottom: var(--sf-safe-area-bottom);
+}
+
+.overlay-scrim {
+  padding-top: var(--sf-safe-area-top);
+  padding-right: var(--sf-safe-area-right);
+  padding-bottom: var(--sf-safe-area-bottom);
+  padding-left: var(--sf-safe-area-left);
+}
+
+.overlay-dialog-panel {
+  max-height: calc(
+    var(--sf-viewport-stable-height) - var(--sf-safe-area-top) - var(--sf-safe-area-bottom) - var(--sf-space-8)
+  );
+}
+
+.overlay-sheet-panel {
+  max-height: calc(var(--sf-viewport-stable-height) - var(--sf-safe-area-top));
 }
 
 h1,

@@ -5,6 +5,9 @@ import { createRoot } from 'react-dom/client'
 import { App } from './App.tsx'
 import './i18n/index.ts'
 import './index.css'
+import { bootTelegramMiniApp } from './telegram/boot.ts'
+
+bootTelegramMiniApp()
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -33,10 +33,10 @@ export const skeletonBarClass = 'h-4 rounded-sm bg-surface-2'
 export const statusBadgeClass =
   'inline-flex min-h-8 items-center rounded-full border px-3 text-label'
 
-export const overlayScrimClass = 'fixed inset-0 z-40 bg-ink/40'
+export const overlayScrimClass = 'overlay-scrim fixed inset-0 z-40 bg-ink/40'
 
 export const dialogPanelClass =
-  'relative z-50 flex max-h-svh w-full max-w-lg flex-col gap-4 overflow-y-auto rounded-xl border border-line bg-surface-1 p-4 min-[600px]:p-6'
+  'overlay-dialog-panel relative z-50 flex w-full max-w-lg flex-col gap-4 overflow-y-auto rounded-xl border border-line bg-surface-1 p-4 min-[600px]:p-6'
 
 export const sheetPanelClass =
-  'relative z-50 flex max-h-svh w-full flex-col gap-4 overflow-y-auto rounded-t-xl border border-line bg-surface-1 p-4'
+  'overlay-sheet-panel relative z-50 flex w-full flex-col gap-4 overflow-y-auto rounded-t-xl border border-line bg-surface-1 p-4'
