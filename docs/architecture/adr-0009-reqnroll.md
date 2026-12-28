@@ -15,7 +15,7 @@ Business and domain behaviour uses Reqnroll (`Reqnroll.xUnit` 3.3.4) on the xUni
 - Feature files live in `tests/Sendify.Application.Tests/Features/`.
 - `reqnroll.json` sets the language to `en`.
 - `dotnet test` runs these scenarios with the other xUnit tests. They are not a separate CI job.
-- Playwright and TypeScript remain the web end-to-end layer. Reqnroll does not replace Playwright, and Playwright does not replace Reqnroll. No Playwright tests are in the tree yet.
+- Playwright and TypeScript remain the web end-to-end layer. Reqnroll does not replace Playwright, and Playwright does not replace Reqnroll. Playwright tests live in `src/sendify-web/e2e/`.
 
 The feature files in the tree are listed in [tests/Sendify.Application.Tests/Features/README.md](../../tests/Sendify.Application.Tests/Features/README.md).
 
@@ -27,4 +27,4 @@ The feature files in the tree are listed in [tests/Sendify.Application.Tests/Fea
 ## Consequences
 
 - A new use case starts with a `.feature` file in the application test project.
-- CI already runs Reqnroll inside the `backend tests` job on pull requests to `main`. A Playwright job is still planned for the main branch and is not in `.github/workflows/`.
+- CI already runs Reqnroll inside the `backend tests` job on pull requests to `main`. The `web e2e` job runs Playwright on those same pull requests.

@@ -27,12 +27,13 @@ flowchart TD
 - `backend build and lint`: `dotnet build Sendify.slnx` and `dotnet format Sendify.slnx --verify-no-changes`
 - `backend tests`: `dotnet test Sendify.slnx --configuration Release`, which runs the xUnit and Reqnroll suites and the API integration tests against PostgreSQL in Testcontainers (`postgres:16.15-alpine`)
 - `web lint and build`: oxlint, a check that every other locale contains every English translation key, Vitest, and `tsc` plus the Vite build
+- `web e2e`: Chromium Playwright tests against PostgreSQL, `Sendify.Api` in Development, and `sendify-web`
 
 Both .NET jobs install the SDK with `actions/setup-dotnet@v4` and `global-json-file: global.json`. The workflow does not hard-code a .NET version. `global.json` asks for SDK `10.0.404` and rolls forward to the latest .NET 10 feature band (`rollForward` is `latestFeature`).
 
 Reqnroll runs inside `backend tests` on the pull request. It is not a separate job, and it does not wait for a merge to `main`.
 
-The only workflow file is `.github/workflows/pr.yml`. It does not run on a push to `main`. There is no Playwright project yet. `tests/Sendify.E2E.Tests/README.md` says those tests come in Phase 3.
+The only workflow file is `.github/workflows/pr.yml`. It does not run on a push to `main`. Playwright tests live in `src/sendify-web/e2e/` and run in the `web e2e` job. `tests/Sendify.E2E.Tests/README.md` points at that suite.
 
 Branch protection on `main` requires the check names `backend build and lint` and `web lint and build`. `backend tests` runs on pull requests to `main` and is not in that required list. The branch protection rule is a GitHub repository setting. It is not changed by the workflow file.
 
@@ -58,7 +59,7 @@ PR → [lint + build + unit tests + integration tests]
      [deploy to production]
 ```
 
-That block is the target pipeline. The workflow in the repository today is `.github/workflows/pr.yml`, and it runs only on pull requests to `main`. Reqnroll runs inside the `backend tests` job on that pull request. There is no Playwright job and no deploy job yet. Details are in `docs/architecture/cicd-pipeline.md`.
+That block is the target pipeline. The workflow in the repository today is `.github/workflows/pr.yml`, and it runs only on pull requests to `main`. Reqnroll runs inside the `backend tests` job on that pull request. Playwright runs in the `web e2e` job on that same pull request. There is no deploy job yet. Details are in `docs/architecture/cicd-pipeline.md`.
 
 ### 9.3 Environments
 

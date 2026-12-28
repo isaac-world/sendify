@@ -42,6 +42,12 @@ From `src/sendify-web`, `npm run dev` serves the app on port 5173 and proxies `/
 
 The first visit follows the browser language and falls back to English. The language menu shows each language in its own name (English, Azərbaycan, Русский, Українська, ქართული, Türkçe, Oʻzbekcha, Türkmen, Қазақша). The choice is stored in `localStorage` under `sendify.locale`. The theme control stores `system`, `light`, or `dark` under `sendify.theme`. Strings live in `public/locales/{lang}/translation.json`. `npm run lint` fails when a key in `en` is missing from another locale. `npm test` runs Vitest.
 
+## Playwright end-to-end tests
+
+From `src/sendify-web`, install Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. By default the suite starts `Sendify.Api` in Development on port 5048 and the Vite app on port 5173. PostgreSQL must already accept the connection string from the environment or the repository `.env`. The tests read the code from the Development log line `Development OTP for phone ending {Last4} is {Code}`. The HTTP response does not contain the code. The starter writes that log to `src/sendify-web/e2e/.otp-api.log` and refuses to run when the environment is Production.
+
+Set `E2E_BASE_URL` to run the same suite against a deployed site, for example staging once it exists. Also set `E2E_OTP_LOG_PATH` to a Development API log for that environment. Do not point the suite at Production, and do not add an OTP value to any HTTP response.
+
 ## Dev Container
 
 Follow the [Open in a Dev Container](../../README.md#open-in-a-dev-container) checklist in the README. Clone into the Ubuntu home directory and open that folder from Ubuntu. The Docker host in these notes is Ubuntu, where Docker Engine runs, not Windows.

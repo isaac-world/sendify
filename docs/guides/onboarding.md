@@ -384,7 +384,7 @@ Feature files:
 - `Features/Trips/TripPosting.feature`
 - `Features/Trips/TripStatusTransitions.feature`
 
-`tests/Sendify.E2E.Tests/` has a README and no Playwright tests. No workflow runs Playwright.
+Playwright tests live in `src/sendify-web/e2e/`. From `src/sendify-web`, run `npx playwright install chromium` and `npm run test:e2e`. The suite starts the Development API and Vite unless `E2E_BASE_URL` is set. It reads OTP codes from the Development log only.
 
 ### Testcontainers
 
@@ -433,25 +433,27 @@ sequenceDiagram
 
 `.github/workflows/pr.yml` runs on a pull request whose base branch is `main`. It does not run on a push, and it does not run when the pull request targets another branch.
 
-Three jobs start with no `needs` link. They use `ubuntu-latest`.
+Four jobs start with no `needs` link. They use `ubuntu-latest`.
 
 | Job name | What it runs | Required on `main` |
 | --- | --- | --- |
 | `backend build and lint` | `dotnet restore`, `dotnet build Sendify.slnx` Release, `dotnet format Sendify.slnx --verify-no-changes` | Yes |
 | `backend tests` | `dotnet test Sendify.slnx --configuration Release` | No |
 | `web lint and build` | In `src/sendify-web`: `npm ci`, `npm run lint`, `npm test`, `npm run build`. Node.js 22. | Yes |
+| `web e2e` | PostgreSQL service, `Sendify.Api`, Chromium, and `npm run test:e2e` in `src/sendify-web`. | No |
 
 The required names come from the branch protection summary on `main`. `backend tests` is not in that list. Both .NET jobs install the SDK with `actions/setup-dotnet` and `global-json-file: global.json`. The workflow does not hard-code a .NET version. The workflow file does not install Docker and does not start Compose. The API tests start their own container, so that job needs a Docker daemon on the runner. The same job has succeeded on `ubuntu-latest`.
 
-`npm run lint` is oxlint plus a check that every English key exists in each other locale. `npm test` runs Vitest. `npm run build` is `tsc -b` and the Vite build.
+`npm run lint` is oxlint plus a check that every English key exists in each other locale. `npm test` runs Vitest. `npm run build` is `tsc -b` and the Vite build. `npm run test:e2e` runs Playwright.
 
-There is no second workflow file. Reqnroll is part of `dotnet test` on the pull request. It is not a job that waits for `main`. Playwright is not in the workflow. The diagram in [docs/architecture/cicd-pipeline.md](../architecture/cicd-pipeline.md) includes later deploy steps. Those steps are the target pipeline. They are not jobs in the repository today.
+There is no second workflow file. Reqnroll is part of `dotnet test` on the pull request. It is not a job that waits for `main`. Playwright runs in the `web e2e` job on the pull request. The diagram in [docs/architecture/cicd-pipeline.md](../architecture/cicd-pipeline.md) includes later deploy steps. Those steps are the target pipeline. They are not jobs in the repository today.
 
 ```mermaid
 flowchart TD
   pr["Pull request to main"] --> build["backend build and lint. Required check"]
   pr --> tests["backend tests. dotnet test. Not a required check"]
   pr --> web["web lint and build. Required check"]
+  pr --> e2e["web e2e. Playwright Chromium. Not a required check"]
 ```
 
 ## 6. OTP limits
