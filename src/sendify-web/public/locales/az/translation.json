@@ -142,7 +142,60 @@
   },
   "sender": {
     "title": "Göndərən",
-    "body": "Bu səhifə müvəqqətidir. Göndəriş sorğusu bu versiyada yoxdur."
+    "body": "Marşrut, son tarix və bağlama məlumatı ilə göndəriş sorğusu elan edin. Sorğularınızın siyahısı bu versiyada yoxdur.",
+    "postRequestLink": "Göndəriş sorğusu elan et",
+    "posted": "Göndəriş sorğusu elan olundu. Eyni marşrutdakı səyahətçilər onu uyğunlaşdıra bilər."
+  },
+  "sendRequest": {
+    "mode": "Göndərən",
+    "title": "Göndəriş sorğusu elan et",
+    "body": "Marşrutu, son tarixi, bağlama növünü və çəkini daxil edin. Ölçülər və qeydlər istəyə bağlıdır.",
+    "routeLegend": "Marşrut",
+    "fromCity": "Çıxış şəhəri",
+    "toCity": "Təyinat şəhəri",
+    "fromCountry": "Çıxış ölkəsi",
+    "toCountry": "Təyinat ölkəsi",
+    "cityHint": "Şəhər adını yazmağa başlayın. Siyahıda olmayan şəhəri də daxil edə bilərsiniz.",
+    "deadline": "Son tarix",
+    "deadlineHint": "Bu günü və ya daha sonrakı tarixi seçin. Səyahətçi bu tarixdə və ya ondan əvvəl çatmalıdır.",
+    "parcelType": "Bağlama növü",
+    "parcelTypeHint": "Bir növ seçin.",
+    "parcel": {
+      "Documents": "Sənədlər",
+      "Electronics": "Elektronika",
+      "Clothing": "Geyim",
+      "Food": "Qida",
+      "Fragile": "Kövrək"
+    },
+    "weight": "Çəki",
+    "weightUnit": "kq",
+    "dimensionsLegend": "Ölçülər",
+    "dimensionsHint": "İstəyə bağlıdır. Bir tərəfi daxil etsəniz, uzunluq, en və hündürlüyü daxil edin.",
+    "length": "Uzunluq",
+    "width": "En",
+    "height": "Hündürlük",
+    "dimensionUnit": "sm",
+    "notes": "Qeydlər",
+    "notesHint": "Məhdudiyyətlər və ya digər məlumat əlavə edin. İstəyə bağlıdır.",
+    "submit": "Sorğunu elan et",
+    "submitting": "Sorğu elan olunur",
+    "loading": "Göndəriş sorğunuz elan olunur.",
+    "slow": "Bu, adətən olduğundan daha uzun çəkir. Bu səhifəni açıq saxlayın.",
+    "offline": "İnternet bağlantınız yoxdur. Yenidən qoşulun və cəhd edin.",
+    "network": "Göndəriş sorğusu elan olunmadı. Bağlantını yoxlayın və yenidən cəhd edin.",
+    "formError": "İşarələnmiş sahələri yoxlayın və yenidən cəhd edin.",
+    "backToSender": "Göndərənə qayıt",
+    "countries": {
+      "AZ": "Azərbaycan",
+      "GE": "Gürcüstan",
+      "KZ": "Qazaxıstan",
+      "PL": "Polşa",
+      "RU": "Rusiya",
+      "TR": "Türkiyə",
+      "TM": "Türkmənistan",
+      "UA": "Ukrayna",
+      "UZ": "Özbəkistan"
+    }
   },
   "errors": {
     "network": "Xidmətə qoşulmaq olmadı.",
@@ -211,6 +264,23 @@
     },
     "email": {
       "invalid": "Düzgün e-poçt ünvanı daxil edin."
+    },
+    "send_request": {
+      "from_city_required": "Çıxış şəhərini daxil edin.",
+      "to_city_required": "Təyinat şəhərini daxil edin.",
+      "from_country_required": "Çıxış ölkəsini seçin.",
+      "to_country_required": "Təyinat ölkəsini seçin.",
+      "country_invalid": "Düzgün ölkə seçin.",
+      "deadline_required": "Son tarixi daxil edin.",
+      "deadline_in_past": "Son tarix keçmişdə ola bilməz.",
+      "parcel_type_required": "Bağlama növünü seçin.",
+      "parcel_type_invalid": "Düzgün bağlama növü seçin.",
+      "weight_required": "Bağlamanın çəkisini kiloqramla daxil edin.",
+      "weight_invalid": "Bağlamanın çəkisi 0-dan böyük olmalıdır.",
+      "dimensions_invalid": "Uzunluq, en və hündürlüyü 0-dan böyük daxil edin və ya hər üçünü boş saxlayın.",
+      "notes_too_long": "Qeydlər 2000 simvoldan çox olmamalıdır.",
+      "sender_required": "Göndəriş sorğusu elan etmək üçün daxil olun.",
+      "sender_not_found": "Hesabınız tapılmadı. Yenidən daxil olun."
     }
   },
   "theme": {

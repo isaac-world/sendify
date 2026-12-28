@@ -142,7 +142,60 @@
   },
   "sender": {
     "title": "Gönderen",
-    "body": "Bu sayfa bir yer tutucudur. Gönderi isteği bu sürümde yoktur."
+    "body": "Rota, son tarih ve paket bilgileriyle bir gönderi isteği yayınlayın. İsteklerinizin listesi bu sürümde yoktur.",
+    "postRequestLink": "Gönderi isteği yayınla",
+    "posted": "Gönderi isteği yayınlandı. Aynı rotadaki gezginler bunu eşleştirebilir."
+  },
+  "sendRequest": {
+    "mode": "Gönderen",
+    "title": "Gönderi isteği yayınla",
+    "body": "Rotayı, son tarihi, paket türünü ve ağırlığı girin. Ölçüler ve notlar isteğe bağlıdır.",
+    "routeLegend": "Rota",
+    "fromCity": "Kalkış şehri",
+    "toCity": "Varış şehri",
+    "fromCountry": "Kalkış ülkesi",
+    "toCountry": "Varış ülkesi",
+    "cityHint": "Bir şehir adı yazmaya başlayın. Listede olmayan bir şehri de girebilirsiniz.",
+    "deadline": "Son tarih",
+    "deadlineHint": "Bugünü veya daha sonraki bir tarihi seçin. Gezgin bu tarihte veya daha önce varmalıdır.",
+    "parcelType": "Paket türü",
+    "parcelTypeHint": "Bir tür seçin.",
+    "parcel": {
+      "Documents": "Belgeler",
+      "Electronics": "Elektronik",
+      "Clothing": "Giysi",
+      "Food": "Yiyecek",
+      "Fragile": "Kırılgan"
+    },
+    "weight": "Ağırlık",
+    "weightUnit": "kg",
+    "dimensionsLegend": "Ölçüler",
+    "dimensionsHint": "İsteğe bağlıdır. Bir kenarı girerseniz uzunluk, genişlik ve yüksekliği girin.",
+    "length": "Uzunluk",
+    "width": "Genişlik",
+    "height": "Yükseklik",
+    "dimensionUnit": "cm",
+    "notes": "Notlar",
+    "notesHint": "Kısıtlamalar veya diğer ayrıntıları ekleyin. İsteğe bağlıdır.",
+    "submit": "Gönderi isteğini yayınla",
+    "submitting": "Gönderi isteği yayınlanıyor",
+    "loading": "Gönderi isteğiniz yayınlanıyor.",
+    "slow": "Bu işlem her zamankinden uzun sürüyor. Bu sayfayı açık tutun.",
+    "offline": "Çevrimdışı görünüyorsunuz. Yeniden bağlanın ve tekrar deneyin.",
+    "network": "Gönderi isteği yayınlanamadı. Bağlantınızı kontrol edin ve tekrar deneyin.",
+    "formError": "İşaretlenen alanları kontrol edin ve tekrar deneyin.",
+    "backToSender": "Gönderene dön",
+    "countries": {
+      "AZ": "Azerbaycan",
+      "GE": "Gürcistan",
+      "KZ": "Kazakistan",
+      "PL": "Polonya",
+      "RU": "Rusya",
+      "TR": "Türkiye",
+      "TM": "Türkmenistan",
+      "UA": "Ukrayna",
+      "UZ": "Özbekistan"
+    }
   },
   "errors": {
     "network": "Hizmete ulaşılamadı.",
@@ -211,6 +264,23 @@
     },
     "email": {
       "invalid": "Geçerli bir e-posta adresi girin."
+    },
+    "send_request": {
+      "from_city_required": "Kalkış şehrini girin.",
+      "to_city_required": "Varış şehrini girin.",
+      "from_country_required": "Kalkış ülkesini seçin.",
+      "to_country_required": "Varış ülkesini seçin.",
+      "country_invalid": "Geçerli bir ülke seçin.",
+      "deadline_required": "Son tarihi girin.",
+      "deadline_in_past": "Son tarih geçmişte olamaz.",
+      "parcel_type_required": "Bir paket türü seçin.",
+      "parcel_type_invalid": "Geçerli bir paket türü seçin.",
+      "weight_required": "Paket ağırlığını kilogram olarak girin.",
+      "weight_invalid": "Paket ağırlığı 0’dan büyük olmalıdır.",
+      "dimensions_invalid": "Uzunluk, genişlik ve yüksekliği 0’dan büyük girin veya üçünü de boş bırakın.",
+      "notes_too_long": "Notlar en fazla 2000 karakter olabilir.",
+      "sender_required": "Gönderi isteği yayınlamak için giriş yapın.",
+      "sender_not_found": "Hesabınız bulunamadı. Yeniden giriş yapın."
     }
   },
   "theme": {

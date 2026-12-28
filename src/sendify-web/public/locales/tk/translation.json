@@ -142,7 +142,60 @@
   },
   "sender": {
     "title": "Iberiji",
-    "body": "Bu sahypa wagtlaýyn. Iberiş haýyşy bu wersiýada ýok."
+    "body": "Ugur, möhlet we paket maglumatlary bilen iberiş haýyşyny ýerleşdiriň. Haýyşlaryňyzyň sanawy bu wersiýada ýok.",
+    "postRequestLink": "Iberiş haýyşyny ýerleşdir",
+    "posted": "Iberiş haýyşy ýerleşdirildi. Şol bir ugurdaky syýahatçylar ony gabat getirip biler."
+  },
+  "sendRequest": {
+    "mode": "Iberiji",
+    "title": "Iberiş haýyşyny ýerleşdir",
+    "body": "Ugry, möhleti, paket görnüşini we agramy giriziň. Ölçegler we bellikler hökman däl.",
+    "routeLegend": "Ugur",
+    "fromCity": "Ugraýan şäher",
+    "toCity": "Barýan şäher",
+    "fromCountry": "Ugraýan ýurt",
+    "toCountry": "Barýan ýurt",
+    "cityHint": "Şäher adyny ýazyp başlaň. Sanawda ýok şäheri hem girizip bilersiňiz.",
+    "deadline": "Möhlet",
+    "deadlineHint": "Şu güni ýa-da soňraky senäni saýlaň. Syýahatçy şu senede ýa-da ondan öň ýetmeli.",
+    "parcelType": "Paket görnüşi",
+    "parcelTypeHint": "Bir görnüş saýlaň.",
+    "parcel": {
+      "Documents": "Resminamalar",
+      "Electronics": "Elektronika",
+      "Clothing": "Egin-eşik",
+      "Food": "Iýmit",
+      "Fragile": "Döwülýän"
+    },
+    "weight": "Agram",
+    "weightUnit": "kg",
+    "dimensionsLegend": "Ölçegler",
+    "dimensionsHint": "Hökman däl. Bir tarapy girizseňiz, uzynlygy, ini we beýikligi giriziň.",
+    "length": "Uzynlyk",
+    "width": "Ini",
+    "height": "Beýiklik",
+    "dimensionUnit": "sm",
+    "notes": "Bellikler",
+    "notesHint": "Çäklendirmeleri ýa-da beýleki maglumatlary goşuň. Hökman däl.",
+    "submit": "Haýyşy ýerleşdir",
+    "submitting": "Haýyş ýerleşdirilýär",
+    "loading": "Iberiş haýyşyňyz ýerleşdirilýär.",
+    "slow": "Bu adatdakydan has uzak dowam edýär. Bu sahypany açyk saklaň.",
+    "offline": "Siz oflaýn ýaly görünýärsiňiz. Täzeden birigiň we synanyşyň.",
+    "network": "Iberiş haýyşy ýerleşdirilmedi. Birikmäni barlaň we täzeden synanyşyň.",
+    "formError": "Bellenen meýdançalary barlaň we täzeden synanyşyň.",
+    "backToSender": "Iberijä dolan",
+    "countries": {
+      "AZ": "Azerbaýjan",
+      "GE": "Gruziýa",
+      "KZ": "Gazagystan",
+      "PL": "Polşa",
+      "RU": "Russiýa",
+      "TR": "Türkiýe",
+      "TM": "Türkmenistan",
+      "UA": "Ukraina",
+      "UZ": "Özbegistan"
+    }
   },
   "errors": {
     "network": "Hyzmata birigip bolmady.",
@@ -211,6 +264,23 @@
     },
     "email": {
       "invalid": "Dogry e-poçta salgysyny giriziň."
+    },
+    "send_request": {
+      "from_city_required": "Ugraýan şäheri giriziň.",
+      "to_city_required": "Barýan şäheri giriziň.",
+      "from_country_required": "Ugraýan ýurdy saýlaň.",
+      "to_country_required": "Barýan ýurdy saýlaň.",
+      "country_invalid": "Dogry ýurt saýlaň.",
+      "deadline_required": "Möhleti giriziň.",
+      "deadline_in_past": "Möhlet geçmişde bolup bilmez.",
+      "parcel_type_required": "Paket görnüşini saýlaň.",
+      "parcel_type_invalid": "Dogry paket görnüşini saýlaň.",
+      "weight_required": "Paketiň agramyny kilogramda giriziň.",
+      "weight_invalid": "Paketiň agramy 0-dan uly bolmaly.",
+      "dimensions_invalid": "Uzynlygy, ini we beýikligi 0-dan uly giriziň ýa-da üçüsini hem boş goýuň.",
+      "notes_too_long": "Bellikler 2000 nyşandan köp bolmaly däl.",
+      "sender_required": "Iberiş haýyşyny ýerleşdirmek üçin giriň.",
+      "sender_not_found": "Hasabyňyz tapylmady. Täzeden giriň."
     }
   },
   "theme": {
