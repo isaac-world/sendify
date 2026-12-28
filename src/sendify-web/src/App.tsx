@@ -8,8 +8,9 @@ import { AboutPage } from './pages/AboutPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { DashboardPlaceholder } from './pages/placeholders.tsx'
-import { SendRequestFormPage } from './pages/sendRequests/SendRequestFormPage.tsx'
 import { SenderDashboardPage } from './pages/sendRequests/SenderDashboardPage.tsx'
+import { SenderMatchesPage } from './pages/sendRequests/SenderMatchesPage.tsx'
+import { SendRequestFormPage } from './pages/sendRequests/SendRequestFormPage.tsx'
 import { TravelerDashboardPage } from './pages/trips/TravelerDashboardPage.tsx'
 import { TripMatchesPage } from './pages/trips/TripMatchesPage.tsx'
 import { TripPostingPage } from './pages/trips/TripPostingPage.tsx'
@@ -31,6 +32,7 @@ export function AppRoutes() {
           <Route path="traveler/trips/:id/matches" element={<TripMatchesPage />} />
           <Route path="sender" element={<SenderDashboardPage />} />
           <Route path="sender/requests/new" element={<SendRequestFormPage />} />
+          <Route path="sender/requests/:id/matches" element={<SenderMatchesPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

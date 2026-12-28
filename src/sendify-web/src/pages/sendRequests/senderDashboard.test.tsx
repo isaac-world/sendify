@@ -139,6 +139,10 @@ describe('sender dashboard', () => {
     expect(within(list).getByText('20 × 10 × 4 cm')).toBeInTheDocument()
     expect(within(list).getByText('Handle with care.')).toBeInTheDocument()
     expect(within(list).getAllByRole('button', { name: 'Close request' })[0]).toBeEnabled()
+    expect(within(list).getAllByRole('link', { name: 'View matches' })[0]).toHaveAttribute(
+      'href',
+      '/sender/requests/request-open/matches',
+    )
   })
 
   it('hides the close action on a closed request', async () => {
@@ -148,6 +152,10 @@ describe('sender dashboard', () => {
     const closed = screen.getByText('This request is closed.').closest('article')
     expect(closed).not.toBeNull()
     expect(within(closed as HTMLElement).queryByRole('button', { name: 'Close request' })).not.toBeInTheDocument()
+    expect(within(closed as HTMLElement).getByRole('link', { name: 'View matches' })).toHaveAttribute(
+      'href',
+      '/sender/requests/request-closed/matches',
+    )
   })
 
   it('shows a skeleton while requests load', async () => {
@@ -263,11 +271,15 @@ describe('sender dashboard', () => {
     expect(within(openCard as HTMLElement).getByText('Open')).toBeInTheDocument()
   })
 
-  it('does not show matching travelers or a contact action', async () => {
+  it('links each send request to its matching travelers', async () => {
     renderApp('/sender')
     await screen.findByRole('list', { name: 'Your send requests' })
 
     expect(screen.queryByRole('button', { name: /contact/i })).not.toBeInTheDocument()
-    expect(screen.queryByText(/matching traveler/i)).not.toBeInTheDocument()
+    const openCard = screen.getByText(/Bakı, Azerbaijan to Gəncə, Azerbaijan/).closest('article')
+    expect(within(openCard as HTMLElement).getByRole('link', { name: 'View matches' })).toHaveAttribute(
+      'href',
+      '/sender/requests/request-open/matches',
+    )
   })
 })

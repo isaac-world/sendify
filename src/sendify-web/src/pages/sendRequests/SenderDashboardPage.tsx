@@ -278,8 +278,14 @@ function RequestCard({
         </p>
       ) : null}
       {closed ? <p className={quietTextClass}>{t('sender.closedNote')}</p> : null}
-      {canClose ? (
-        <div className="flex flex-col gap-3 min-[600px]:flex-row">
+      <div className="flex flex-col gap-3 min-[600px]:flex-row">
+        <Link
+          to={`/sender/requests/${request.id}/matches`}
+          className={`${secondaryButtonClass} w-full min-[600px]:w-fit`}
+        >
+          {t('sender.viewMatches')}
+        </Link>
+        {canClose ? (
           <button
             type="button"
             className={`${secondaryButtonClass} w-full min-[600px]:w-fit`}
@@ -288,8 +294,8 @@ function RequestCard({
           >
             {t('sender.close')}
           </button>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
     </article>
   )
 }

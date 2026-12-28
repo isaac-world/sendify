@@ -203,7 +203,8 @@
     "closeDismiss": "Bağlama təsdiqini bağla",
     "closing": "Sorğu bağlanır",
     "closedNote": "Bu sorğu bağlanıb.",
-    "statusNetwork": "Sorğu bağlanmadı. Bağlantını yoxlayın və yenidən cəhd edin."
+    "statusNetwork": "Sorğu bağlanmadı. Bağlantını yoxlayın və yenidən cəhd edin.",
+    "viewMatches": "Uyğunlaşmalara bax"
   },
   "sendRequest": {
     "mode": "Göndərən",
@@ -344,6 +345,17 @@
       "not_owner": "Sorğunu yalnız onu elan edən göndərən dəyişə bilər.",
       "invalid_status_transition": "Bu status dəyişikliyinə icazə verilmir.",
       "not_open": "Bu göndəriş sorğusu açıq deyil."
+    },
+    "contact": {
+      "channel_invalid": "Düzgün əlaqə kanalı seçin.",
+      "channel_not_offered": "Bu səyahətçi həmin kanalı təklif etmir.",
+      "forbidden": "Bu sorğu üçün bu səyahətçi ilə əlaqə saxlaya bilməzsiniz.",
+      "trip_unavailable": "Bu səfər artıq əlaqə üçün əlçatan deyil.",
+      "email_missing": "Bu səyahətçinin əlaqə üçün e-poçt ünvanı yoxdur.",
+      "sender_required": "Səyahətçi ilə əlaqə üçün daxil olun.",
+      "traveler_required": "Səyahətçi tapılmadı.",
+      "trip_required": "Əlaqə üçün səfər seçin.",
+      "send_request_required": "Əlaqə üçün göndəriş sorğusu seçin."
     }
   },
   "theme": {
@@ -433,5 +445,50 @@
       "UA": "Ukrayna",
       "UZ": "Özbəkistan"
     }
+  },
+  "senderMatches": {
+    "mode": "Göndərən",
+    "title": "Uyğun səyahətçilər",
+    "body": "Bu göndəriş sorğusuna uyğun səfərləri olan səyahətçilər, ən yaxın səfər tarixindən başlayaraq.",
+    "backToSender": "Göndərənə qayıt",
+    "loading": "Uyğun səyahətçilər yüklənir.",
+    "slow": "Bu, adətən olduğundan daha uzun çəkir. Bu səhifəni açıq saxlayın.",
+    "emptyTitle": "Hələ uyğun səyahətçi yoxdur",
+    "emptyBody": "Bu sorğuya uyğun səfər elan olunanda burada görünəcək.",
+    "errorTitle": "Uyğun səyahətçilər yüklənmədi",
+    "errorBody": "Bağlantını yoxlayın və yenidən cəhd edin.",
+    "offlineTitle": "İnternet bağlantınız yoxdur",
+    "offlineBody": "Yenidən qoşulun və cəhd edin.",
+    "retry": "Yenidən cəhd et",
+    "notFoundTitle": "Bu göndəriş sorğusu əlçatan deyil",
+    "notFoundBody": "Göndəriş sorğusu tapılmadı və ya uyğunlaşmalarına baxa bilməzsiniz.",
+    "listLabel": "Uyğun səyahətçilər",
+    "requestContext": "Göndəriş sorğusu",
+    "deadline": "Son tarix",
+    "parcel": "Bağlama",
+    "weight": "Çəki",
+    "date": "Səfər tarixi",
+    "capacity": "Tutum",
+    "price": "Qiymət",
+    "phone": "Telefon",
+    "phoneValue": "Nömrənin sonu {{last4}}",
+    "notes": "Qeydlər",
+    "free": "Pulsuz",
+    "contact": "Əlaqə",
+    "contactUnavailable": "Bu səyahətçinin əlaqə kanalı yoxdur.",
+    "closedContact": "Bu sorğu bağlanıb. Əlaqə mümkün deyil."
+  },
+  "contact": {
+    "title": "Səyahətçi ilə əlaqə",
+    "body": "Kanal seçin. Sendify əlaqəni qeyd edir və həmin tətbiqi açır.",
+    "channelsLabel": "Mövcud əlaqə kanalları",
+    "close": "Bağla",
+    "dismiss": "Əlaqə vərəqini bağla",
+    "pending": "{{channel}} açılır",
+    "openChannel": "{{channel}} aç",
+    "opened": "Tətbiq açılmadısa, {{channel}} aç düyməsindən istifadə edin.",
+    "invalidDeeplink": "Əlaqə keçidi açıla bilmədi.",
+    "offline": "İnternet bağlantınız yoxdur. Yenidən qoşulun və cəhd edin.",
+    "network": "Əlaqə qeydə alınmadı. Bağlantını yoxlayın və yenidən cəhd edin."
   }
 }

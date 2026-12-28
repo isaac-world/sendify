@@ -203,7 +203,8 @@
     "closeDismiss": "Yopish tasdigʻini yopish",
     "closing": "Soʻrov yopilmoqda",
     "closedNote": "Bu soʻrov yopilgan.",
-    "statusNetwork": "Soʻrov yopilmadi. Ulanishni tekshiring va qayta urinib koʻring."
+    "statusNetwork": "Soʻrov yopilmadi. Ulanishni tekshiring va qayta urinib koʻring.",
+    "viewMatches": "Mosliklarni koʻrish"
   },
   "sendRequest": {
     "mode": "Yuboruvchi",
@@ -344,6 +345,17 @@
       "not_owner": "Soʻrovni faqat uni eʼlon qilgan yuboruvchi oʻzgartira oladi.",
       "invalid_status_transition": "Bu holat oʻzgarishiga ruxsat berilmaydi.",
       "not_open": "Bu yuborish soʻrovi ochiq emas."
+    },
+    "contact": {
+      "channel_invalid": "Toʻgʻri aloqa kanalini tanlang.",
+      "channel_not_offered": "Bu sayohatchi bu kanalni taklif qilmaydi.",
+      "forbidden": "Bu soʻrov uchun bu sayohatchi bilan bogʻlana olmaysiz.",
+      "trip_unavailable": "Bu sayohat endi aloqa uchun mavjud emas.",
+      "email_missing": "Bu sayohatchining aloqa uchun elektron pochtasi yoʻq.",
+      "sender_required": "Sayohatchi bilan bogʻlanish uchun kiring.",
+      "traveler_required": "Sayohatchi topilmadi.",
+      "trip_required": "Aloqa uchun sayohatni tanlang.",
+      "send_request_required": "Aloqa uchun yuborish soʻrovini tanlang."
     }
   },
   "theme": {
@@ -433,5 +445,50 @@
       "UA": "Ukraina",
       "UZ": "O‘zbekiston"
     }
+  },
+  "senderMatches": {
+    "mode": "Yuboruvchi",
+    "title": "Mos sayohatchilar",
+    "body": "Sayohati bu yuborish soʻroviga mos sayohatchilar, eng erta sayohat sanasidan boshlab.",
+    "backToSender": "Yuboruvchiga qaytish",
+    "loading": "Mos sayohatchilar yuklanmoqda.",
+    "slow": "Bu odatdagidan uzoqroq davom etmoqda. Sahifani ochiq qoldiring.",
+    "emptyTitle": "Hali mos sayohatchi yoʻq",
+    "emptyBody": "Sayohatchi bu soʻrovga mos sayohat eʼlon qilganda, u shu yerda chiqadi.",
+    "errorTitle": "Mos sayohatchilar yuklanmadi",
+    "errorBody": "Ulanishni tekshiring va qayta urinib koʻring.",
+    "offlineTitle": "Siz oflaynsiz",
+    "offlineBody": "Qayta ulaning va yana urinib koʻring.",
+    "retry": "Qayta urinish",
+    "notFoundTitle": "Bu yuborish soʻrovi mavjud emas",
+    "notFoundBody": "Yuborish soʻrovi topilmadi yoki uning mosliklarini koʻra olmaysiz.",
+    "listLabel": "Mos sayohatchilar",
+    "requestContext": "Yuborish soʻrovi",
+    "deadline": "Muddat",
+    "parcel": "Posilka",
+    "weight": "Vazn",
+    "date": "Sayohat sanasi",
+    "capacity": "Sigʻim",
+    "price": "Narx",
+    "phone": "Telefon",
+    "phoneValue": "Raqam {{last4}} bilan tugaydi",
+    "notes": "Izohlar",
+    "free": "Bepul",
+    "contact": "Aloqa",
+    "contactUnavailable": "Bu sayohatchining aloqa kanali yoʻq.",
+    "closedContact": "Bu soʻrov yopilgan. Aloqa mavjud emas."
+  },
+  "contact": {
+    "title": "Sayohatchi bilan aloqa",
+    "body": "Kanalni tanlang. Sendify aloqani yozadi va shu ilovani ochadi.",
+    "channelsLabel": "Mavjud aloqa kanallari",
+    "close": "Yopish",
+    "dismiss": "Aloqa varagʻini yopish",
+    "pending": "{{channel}} ochilmoqda",
+    "openChannel": "{{channel}}ni ochish",
+    "opened": "Ilova ochilmasa, {{channel}}ni ochish havolasidan foydalaning.",
+    "invalidDeeplink": "Aloqa havolasi ochilmadi.",
+    "offline": "Siz oflaynsiz. Qayta ulaning va yana urinib koʻring.",
+    "network": "Aloqa yozilmadi. Ulanishni tekshiring va qayta urinib koʻring."
   }
 }
